@@ -139,6 +139,7 @@ footer b{color:var(--acc);font-weight:700}
       <option value="us">Englisch (US)</option>
       <option value="uk">Englisch (UK)</option>
       <option value="fr">Französisch</option>
+      <option value="nl">Niederländisch</option>
     </select>
     <select id="craft" aria-label="Stricken oder Häkeln"><option value="auto">Stricken/Häkeln: automatisch</option><option value="k">Stricken</option><option value="h">Häkeln</option></select>
   </div>
@@ -176,7 +177,7 @@ footer b{color:var(--acc);font-weight:700}
   <div class="row" style="margin-top:0">
     <button class="ghost tg on" id="gc">Diese Übersetzung</button><button class="ghost tg" id="ga">Gesamtglossar</button>
     <input type="search" id="gq" placeholder="Suchen …" aria-label="Glossar durchsuchen"><button id="gs">Suchen</button>
-    <select id="gl2" class="hide" aria-label="Sprache filtern"><option value="">Alle Sprachen</option><option value="EN">Englisch</option><option value="FR">Französisch</option></select>
+    <select id="gl2" class="hide" aria-label="Sprache filtern"><option value="">Alle Sprachen</option><option value="EN">Englisch</option><option value="FR">Französisch</option><option value="NL">Niederländisch</option></select>
   </div>
   <div class="gwrap" style="margin-top:10px"><table><thead><tr><th>Original</th><th>Deutsch</th><th>Bedeutung</th></tr></thead><tbody id="gl"></tbody></table></div>
   <p class="hint" id="gn"></p>
@@ -214,7 +215,7 @@ footer b{color:var(--acc);font-weight:700}
     <h3>So geht’s in drei Schritten</h3>
     <ul>
       <li><b>1. Anleitung einfügen:</b> Kopiere den englischen oder französischen Text in das Feld oder tippe ihn ab. Du kannst auch ein Foto (📷) machen oder auswählen.</li>
-      <li><b>2. „Übersetzen“ antippen:</b> Die Seite erkennt selbst, ob die Anleitung englisch (US oder UK) oder französisch ist und ob sie zum Stricken oder Häkeln gehört. Das Ergebnis steht dann ganz oben.</li>
+      <li><b>2. „Übersetzen“ antippen:</b> Die Seite erkennt selbst, ob die Anleitung englisch (US oder UK), französisch oder niederländisch ist und ob sie zum Stricken oder Häkeln gehört. Das Ergebnis steht dann ganz oben.</li>
       <li><b>3. Abarbeiten:</b> Setze bei jeder fertigen Reihe einen Haken. Die nächste offene Reihe ist hervorgehoben, und dein Stand bleibt gespeichert.</li>
     </ul>
 
@@ -277,6 +278,7 @@ footer b{color:var(--acc);font-weight:700}
 
 <script>
 const CHANGES=[
+["5.0","11.10.2026","Niederländisch als neue Eingabesprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenlabels (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
 ["4.9","11.10.2026","Neues, ruhigeres Design (andere Hintergrundmotive als im Header, runde Haken, Symbol-Chips), Akzente werden beim Übersetzen ignoriert."],
 ["4.8","11.10.2026","Glossar stark erweitert (u. a. Randmasche / maille lisière, Anschläge, Zöpfe, Häkelstiche, Kleidungsteile). Das Datum unten folgt jetzt automatisch der Version."],
 ["4.7","","Hilfe & FAQ, automatische Reihennummerierung, Beispieltext im Feld entfernt."],
@@ -306,6 +308,13 @@ const GEN=[
 ...W([["devant gauche","linkes Vorderteil","devant gauche"],["devant droit","rechtes Vorderteil","devant droit"],["devant","Vorderteil","devant"],["dos","Rückenteil","dos"],["manches?","Ärmel","manche"],["encolure","Halsausschnitt","encolure"],["emmanchures?","Armloch","emmanchure"],["[ée]paules?","Schulter(n)","épaule"],["col","Kragen","col"],["bande de boutonnage|bande de boutons","Knopfleiste","bande de boutonnage"],["boutonni[èe]res?","Knopfloch / Knopflöcher","boutonnière"],["empi[èe]cement","Passe","empiècement"],["talon","Ferse","talon"],["pointe","Spitze","pointe"],["pied","Fuß","pied"],["jambe","Bein","jambe"],["poignets?","Bündchen (Handgelenk)","poignet"],["ourlet","Saum","ourlet"],["bordure|bord c[ôo]te","Blende / Rand","bordure"],["bonnet","Mütze","bonnet"],["[ée]charpe","Schal","écharpe"],["gilet","Strickjacke","gilet"],["pull","Pullover","pull"],["ch[âa]le","Tuch","châle"],["chaussettes?","Socke(n)","chaussette"],["moufles?","Fäustling(e)","moufle"],["pouce","Daumen","pouce"],["gousset","Zwickel","gousset"],["cheville","Knöchel","cheville"],["semelle","Sohle","semelle"],["boutons?","Knopf / Knöpfe","bouton"],["fermeture [ée]clair","Reißverschluss","fermeture éclair"]],"Teil des Kleidungsstücks","fr"),
 ...W([["laine","Wolle","laine"],["coton","Baumwolle","coton"],["fil","Faden","fil"],["pelotes?","Knäuel","pelote"],["aiguilles? circulaires?","Rundstricknadel","aiguille circulaire"],["aiguilles? doubles? pointes?|a\\.?d\\.?p\\.?","Nadelspiel","aiguilles doubles pointes"],["aiguille [àa] laine|aiguille [àa] canevas|aiguille [àa] bout rond","Wollnadel","aiguille à laine"],["aiguilles?","Nadel(n)","aiguille"],["crochet","Häkelnadel","crochet"],["[ée]pingles?","Stecknadel(n)","épingle"],["ciseaux","Schere","ciseaux"],["compteur de rangs","Reihenzähler","compteur de rangs"],["marqueurs? de mailles?|marqueurs?","Maschenmarkierer","marqueur de mailles"],["arr[êe]ts? de mailles?|arr[êe]te-mailles?","Maschenraffer","arrêt de mailles"]],"Material / Zubehör","fr"),
 ];
+const nlh=s=>{s=s.toLowerCase();return/^v/.test(s)?"fM":/^hs/.test(s)?"hStb":/^ds/.test(s)?"DStb":"Stb"};
+const NUMN={een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12};
+GEN.push(
+...W([["alle","alle","alle"],["beide","beide","beide"],["elke|iedere","jede(r)","elke"],["andere","andere","andere"],["laatste","letzte","laatste"],["eerste","erste","eerste"],["tweede","zweite","tweede"],["derde","dritte","derde"],["vierde","vierte","vierde"],["volgende","nächste","volgende"],["vorige","vorherige","vorige"],["overige|resterende|rest","übrige","overige"],["dezelfde","dieselbe","dezelfde"],["kant|zijde","Seite","kant"],["rand","Rand","rand"],["midden","Mitte","midden"],["voor","vor / für","voor"],["na","nach","na"],["tussen","zwischen","tussen"],["langs","entlang","langs"],["naar","zu / nach","naar"],["links","links","links"],["rechts","rechts","rechts"],["onder","unter","onder"],["boven","oben","boven"],["naast","neben","naast"],["rondom|rond","rundum","rondom"],["en","und","en"],["of","oder","of"],["met","mit","met"],["dan|vervolgens","dann","dan"],["daarna|hierna","danach","daarna"],["nu","nun","nu"],["tot|totdat","bis","tot"],["door","durch","door"],["over","über","over"],["steeds","immer","steeds"],["ook","auch","ook"],["niet","nicht","niet"],["geen","kein","geen"],["zonder","ohne","zonder"],["verder","weiter","verder"],["ongeveer|circa|ca\\.?","ca.","ongeveer"],["totaal|in totaal","insgesamt","in totaal"],["lengte","Länge","lengte"],["breedte","Breite","breedte"],["hoogte","Höhe","hoogte"],["bijv\\.?|bv\\.?|bijvoorbeeld","z. B.","bijvoorbeeld"],["zoals","wie","zoals"],["zie","siehe","zie"],["let op","Achtung","let op"],["werk","Arbeit","werk"],["st(?:eken|eek)?|sts?","M","steek (st)","nl"]],"Allgemeines Wort","nl"),
+...W([["linkervoorpand|linker voorpand","linkes Vorderteil","linkervoorpand"],["rechtervoorpand|rechter voorpand","rechtes Vorderteil","rechtervoorpand"],["voorpand","Vorderteil","voorpand"],["achterpand","Rückenteil","achterpand"],["mouwen|mouw","Ärmel","mouw"],["halsboord|halsrand|halsopening|halsgat|hals","Halsausschnitt / Halsblende","hals"],["kraag","Kragen","kraag"],["armsgat|armsgaten","Armloch","armsgat"],["schouders?","Schulter(n)","schouder"],["manchet","Bündchen (Ärmel)","manchet"],["zoom","Saum","zoom"],["knoopsgaten|knoopsgat","Knopfloch / Knopflöcher","knoopsgat"],["knoopsrand|knoopboord","Knopfleiste","knoopsrand"],["knopen|knoop","Knopf / Knöpfe","knoop"],["ritssluiting|rits","Reißverschluss","ritssluiting"],["passe","Passe","passe"],["kruin","Mützenkrone","kruin"],["hiel","Ferse","hiel"],["teen|tenen","Spitze (Fuß)","teen"],["wreef","Spann","wreef"],["voet","Fuß","voet"],["zool","Sohle","zool"],["duim","Daumen","duim"],["schacht","Schaft (Socke)","schacht"],["enkel","Knöchel","enkel"],["pols","Handgelenk","pols"],["muts","Mütze","muts"],["sjaal","Schal","sjaal"],["trui","Pullover","trui"],["vest","Strickjacke","vest"],["sokken|sok","Socke(n)","sok"],["wanten|want|handschoen(?:en)?","Fäustling(e) / Handschuh(e)","want"],["borstomtrek","Brustumfang","borstomtrek"],["taille","Taille","taille"],["heupomtrek|heup","Hüfte","heup"],["maten|maat","Größe(n)","maat"]],"Teil des Kleidungsstücks / Maß","nl"),
+...W([["wol","Wolle","wol"],["katoen","Baumwolle","katoen"],["garen","Garn","garen"],["draad","Faden","draad"],["bollen|bol","Knäuel","bol"],["kluwen","Knäuel","kluwen"],["strengetje|streng","Strang","streng"],["breinaalden|breinaald","Stricknadel(n)","breinaald"],["rondbreinaalden|rondbreinaald|rondnaald","Rundstricknadel","rondbreinaald"],["sokkennaalden|naaldspel|naaldenspel","Nadelspiel","sokkennaalden"],["haaknaalden|haaknaald","Häkelnadel","haaknaald"],["stopnaald|wolnaald|tapijtnaald|garennaald","Wollnadel (Stopfnadel)","stopnaald"],["schaar","Schere","schaar"],["steekhouder|stekenhouder","Maschenraffer","steekhouder"],["rijenteller|rijteller","Reihenzähler","rijenteller"],["stekenmarkeerders?|markeerders?|merkdraad|merkertje","Maschenmarkierer","markeerder"],["veiligheidsspeld(?:en)?","Sicherheitsnadel","veiligheidsspeld"],["blokspelden|spelden","Stecknadeln","spelden"],["hulpdraad","Hilfsfaden","hulpdraad"],["stekenproef|proeflapje|steekproef|proef","Maschenprobe","stekenproef"],["telpatroon|werktekening|legenda|schema|diagram","Strickschrift / Legende","telpatroon"],["dun|fijn","dünn","dun"],["dik|extra dik","dick","dik"],["ogen|oogjes","Augen","ogen"],["naden|naad","Naht","naad"],["naaien","nähen","naaien"]],"Material / Zubehör","nl")
+);
 const V=[...GEN,
 
 // ---- Stricken EN ----
@@ -525,6 +534,178 @@ const V=[...GEN,
 ["through (?:the )?front loops?|tfl|thru fl","im vorderen Maschenglied","through front loop","Ins vordere Maschenglied einstechen","en"],
 ["two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|one",m=>String(NUMS[m[0].toLowerCase()]||m[0]),"two","Zahlwort (one bis twelve)","en"],
 ["(\\d+)(?:st|nd|rd|th)",m=>m[1]+".","2nd","Ordnungszahl","en"],
+// ---- Niederländisch (NL): Stricken ----
+["(\\d+) ?r(?:echts?)?",m=>`${m[1]} re`,"2 r","n rechte Maschen (recht)","nl","k"],
+["(\\d+) ?av(?:erechts?)?",m=>`${m[1]} li`,"2 av","n linke Maschen (averecht)","nl","k"],
+["recht|r","re","r","Rechte Masche (recht)","nl","k"],
+["averecht|averechts|av","li","av","Linke Masche (averecht)","nl","k"],
+["omslag(?:en)?|omsl\\.?","U","omslag","Umschlag","nl"],
+["(\\d+) ?(?:st(?:eken)? )?(?:r(?:echt)? )?samen(?:breien)?",m=>`${m[1]} M re zusammenstr.`,"2 samen","n Maschen rechts zusammenstricken (Abnahme)","nl","k"],
+["(\\d+) ?(?:st(?:eken)? )?av(?:erecht)? samen(?:breien)?",m=>`${m[1]} M li zusammenstr.`,"2 av samen","n Maschen links zusammenstricken","nl","k"],
+["samen(?:breien)?","zusammenstr.","samenbreien","Zusammenstricken","nl","k"],
+["(\\d+) ?(?:st(?:eken)? )?afhalen",m=>`${m[1]} M abheben`,"1 st afhalen","n Maschen abheben","nl","k"],
+["afhalen|afgehaald","abheben","afhalen","Masche abheben, ohne sie zu stricken","nl","k"],
+["(?:de )?afgehaalde (?:st(?:eek)? )?overhalen|(?:afgehaalde )?st(?:eek)? overhalen|overhalen","abgehobene M überziehen","overhalen","Abgehobene Masche über die gestrickte ziehen","nl","k"],
+["zet (\\d+) st(?:eken)? op",m=>`${m[1]} M anschlagen`,"zet n st op","n Maschen anschlagen","nl"],
+["opzetten|opz\\.?|aanzetten|opgezet","anschlagen","opzetten","Maschen anschlagen","nl"],
+["kant (?:de |alle )?(?:overige |resterende )?st(?:eken)? af|afkanten|afk\\.?|afkant|kant af","abketten","afkanten","Maschen abketten","nl"],
+["in patroon afkanten|afkanten in patroon","im Muster abketten","in patroon afkanten","Im Muster abketten","nl"],
+["rechts afkanten|afkanten op rechts","rechts abketten","rechts afkanten","Rechts abketten","nl","k"],
+["averecht afkanten","links abketten","averecht afkanten","Links abketten","nl","k"],
+["(?:elastisch|los|losjes) afkanten","elastisch/locker abketten","elastisch afkanten","Locker bzw. elastisch abketten","nl"],
+["3-naalds afkanten|afkanten met 3 naalden","mit 3 Nadeln abketten","3-naalds afkanten","Maschen zweier Nadeln zusammen abketten","nl","k"],
+["neem (\\d+) st(?:eken)? op|(\\d+) st(?:eken)? opnemen",m=>`${m[1]||m[2]} M auffassen`,"neem n st op","n Maschen auffassen","nl","k"],
+["opnemen en breien|neem op en brei","Maschen auffassen und stricken","opnemen en breien","Maschen aus der Kante auffassen und stricken","nl","k"],
+["(?:1 ?st\\.? )?(?:opnemen|meerderen) uit (?:de |het )?(?:dwarsdraad(?:je)?|draad(?:je)? tussen (?:2|twee) st(?:eken)?)","1 M aus dem Querfaden aufnehmen","uit het dwarsdraadje","Zunahme aus dem Querfaden","nl","k"],
+["opnemen|opgenomen","auffassen","opnemen","Maschen aus Rand/Ausschnitt auffassen","nl"],
+["(\\d+) st(?:eken)? (?:meerderen)",m=>`${m[1]} M zunehmen`,"n st meerderen","n Maschen zunehmen","nl"],
+["(\\d+) st(?:eken)? (?:minderen|afnemen)",m=>`${m[1]} M abnehmen`,"n st minderen","n Maschen abnehmen","nl"],
+["(\\d+) st(?:eken)? uit (\\d+) st(?:eek)?(?: breien)?",m=>`${m[1]} M aus ${m[2]} M stricken`,"2 st uit 1 st","Zunahme: n Maschen aus einer Masche","nl","k"],
+["meerderen|meerdering(?:en)?|meerd\\.?","zunehmen","meerderen","Zunahme","nl"],
+["minderen|vermindering(?:en)?|minder\\.?|afnemen|afname","abnehmen","minderen","Abnahme","nl"],
+["kabelnaald|hulpnaald","Zopfnadel","kabelnaald","Hilfsnadel für Zöpfe","nl","k"],
+["(\\d+) st(?:eken)? op (?:een |de )?(?:kabel|hulp)naald (voor|achter)(?: het werk)?",m=>`${m[1]} M auf Zopfnadel ${/voor/i.test(m[2])?"vor":"hinter"} die Arbeit legen`,"n st op kabelnaald voor/achter","Maschen auf der Zopfnadel stilllegen","nl","k"],
+["kruis(?:en)? naar rechts|rechts kruisen","nach rechts kreuzen","kruis naar rechts","Zopfkreuzung nach rechts","nl","k"],
+["kruis(?:en)? naar links|links kruisen","nach links kreuzen","kruis naar links","Zopfkreuzung nach links","nl","k"],
+["kabel(?:s|steek|patroon)?","Zopf / Zöpfe","kabel","Zopfmuster","nl","k"],
+["averechts tricot|averechte tricot|omgekeerd tricot|averechte tricotsteek","links glatt","averechts tricot","Links glatt (verkehrt glatt)","nl","k"],
+["tricotsteek|glad rechts|glad tricot|tricot","glatt rechts","tricotsteek","Rechts auf Hinreihe, links auf Rückreihe","nl","k"],
+["ribbelsteek|ribbelpatroon","kraus rechts","ribbelsteek","Alle Reihen rechts","nl","k"],
+["ribbels?|ribbelrij(?:en)?|ribbelnaald(?:en)?","Rippe(n) im Kraus rechts","ribbel","Eine Ribbel = 2 Reihen kraus rechts","nl","k"],
+["(\\d) ?x ?(\\d) ?(?:boord(?:steek)?|elastiek)",m=>`${m[1]} re, ${m[2]} li im Wechsel (Rippenmuster)`,"1x1 boord","Rippenmuster","nl","k"],
+["boordsteek|boordpatroon|boord|elastiek(?:en)?|ribboord","Rippenmuster (Bündchen)","boordsteek","Rippenmuster aus rechten und linken Maschen","nl","k"],
+["dubbele (?:gerstekorrel|rijstkorrel)(?:steek)?","doppeltes Perlmuster","dubbele gerstekorrelsteek","Perlmuster, alle 2 Reihen versetzt","nl","k"],
+["gerstekorrel(?:steek)?|rijstkorrel(?:steek)?|parelsteek|parelpatroon","Perlmuster","gerstekorrelsteek","1 re, 1 li im Wechsel, versetzt","nl","k"],
+["patentsteek|patent(?:boord)?|engelse boord|engels boord","Patentmuster","patentsteek","Patentmuster (Fisherman's Rib)","nl","k"],
+["kantpatroon|gaatjespatroon|kantsteek","Lochmuster","kantpatroon","Lochmuster / Spitzenmuster","nl","k"],
+["gaatjes?","Loch / Löcher","gaatje","Loch (z. B. durch Umschlag und Abnahme)","nl"],
+["jacquard|fair isle|meerkleurig breien|kleurenpatroon","Mehrfarbenstricken (Jacquard)","jacquard","Mehrfarbiges Muster, Fäden mitführen","nl","k"],
+["intarsia","Intarsia","intarsia","Farbflächen mit getrennten Knäueln","nl","k"],
+["verkorte (?:naalden|rijen|toeren|naald)","verkürzte Reihen","verkorte naalden","Verkürzte Reihen (Keilformung)","nl","k"],
+["keer(?:en)? (?:en|&) wikkel(?:en)?|wikkel en keer|wrap en keer|w ?& ?k","wenden mit Umschlingen (verkürzte Reihe)","wikkel en keer","Wrap & Turn: Masche abheben, Faden umlegen, wenden","nl","k"],
+["hielflap","Fersenwand","hielflap","Fersenwand","nl","k"],
+["hielkap(?:je)?","Fersenkäppchen","hielkap","Fersenrundung","nl","k"],
+["wigje|hielwig|zijwig|wig","Zwickel (Keil)","wigje","Zwickel/Keil beim Socken","nl","k"],
+["draad voor(?: het werk)?|draad naar voren","Faden vor die Arbeit","draad voor","Faden vor der Arbeit","nl"],
+["draad achter(?: het werk)?|draad naar achteren","Faden hinter die Arbeit","draad achter","Faden hinter der Arbeit","nl"],
+["(?:stekenmarkeerder|markeerder|merkdraad|merkertje) (?:plaatsen|aanbrengen|erin)","Markierer setzen","markeerder plaatsen","Maschenmarkierer setzen","nl"],
+["markeerder (?:overhalen|verplaatsen|overzetten)","Markierer umhängen","markeerder overhalen","Maschenmarkierer umhängen","nl"],
+["markeerder verwijderen","Markierer entfernen","markeerder verwijderen","Maschenmarkierer entfernen","nl"],
+["vingeropzet|duimopzet|dubbele opzet","Kreuzanschlag (Long-Tail)","vingeropzet","Doppelfaden- bzw. Kreuzanschlag","nl"],
+["kabelopzet|gebreide opzet","Strickanschlag (gestrickter Anschlag)","kabelopzet","Gestrickter Anschlag","nl","k"],
+["tijdelijke opzet|provisorische opzet|provisch opzet","provisorischer Anschlag","tijdelijke opzet","Provisorischer Anschlag","nl"],
+["buisopzet|elastische opzet|italiaanse opzet","elastischer Anschlag (Schlauch)","buisopzet","Elastischer Anschlag","nl"],
+["maaisteek|maasteek|kitchener(?:steek)?|mazen aan elkaar zetten","Maschenstich (Kitchener-Stich)","maaisteek","Maschen unsichtbar zusammennähen","nl","k"],
+["i-?cord|gebreid koordje|koordje","I-Cord (Strickschnur)","i-cord","Gestrickte Schnur mit wenigen Maschen","nl","k"],
+["brei|breien|breit","stricken","breien","Stricken","nl","k"],
+["gebreid","gestrickt","gebreid","Gestrickt","nl","k"],
+// ---- NL: Reihen, Runden, Wiederholungen ----
+["rij(?:en)?|naald(?:en)?|nld\\.?",m=>/en$/i.test(m[0].replace(/\.$/,""))?"Reihen":"Reihe","rij / naald","Reihe (in niederländischen Anleitungen steht 'naald' oft für Reihe)","nl"],
+["toer(?:en)?|ronden?|rondes?|rondje","Runde(n)","ronde / toer","Runde","nl"],
+["(?:op )?(?:de )?heengaande naald|heenronde|heennaald","Hinr.","heengaande naald","Hinreihe (rechte Seite)","nl"],
+["(?:op )?(?:de )?teruggaande naald|terugronde|terugnaald","Rückr.","teruggaande naald","Rückreihe (linke Seite)","nl"],
+["rechte kant|goede kant|goede zijde|voorkant","rechte Seite (Hinr.)","rechte kant","Rechte Seite der Arbeit","nl"],
+["verkeerde kant|averechte kant|achterkant|verkeerde zijde","linke Seite (Rückr.)","verkeerde kant","Linke Seite der Arbeit","nl"],
+["herhaal van \\* tot (?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|herhaal \\* tot (?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|herhaal van \\* tot einde",m=>/ronde|toer/i.test(m[0])?"ab * bis Rundenende wdh.":"ab * bis Reihenende wdh.","herhaal van * tot einde","Ab * bis zum Ende wiederholen","nl"],
+["herhaal van \\* tot (?:de )?laatste (\\d+) st(?:eken)?|herhaal van \\* tot (\\d+) st(?:eken)? voor (?:het )?(?:einde|eind)",m=>`ab * wdh. bis ${m[1]||m[2]} M vor Reihenende`,"herhaal van * tot n st voor einde","Wiederholen, n Maschen vor Ende stoppen","nl"],
+["herhaal van \\* tot (?:aan )?(?:de )?markeerder","ab * wdh. bis zum Markierer","herhaal van * tot markeerder","Wiederholen bis zum Markierer","nl"],
+["herhaal tussen \\* en \\*|herhaal tussen de \\*|herhaal van \\* tot \\*","zwischen den * wiederholen","herhaal tussen * en *","Zwischen den Sternchen wiederholen","nl"],
+["herhaal van \\*","ab * wdh.","herhaal van *","Ab dem Sternchen wiederholen","nl"],
+["herhaal (?:wat )?tussen (?:de )?haakjes|herhaal tussen \\[ ?\\]","Klammerinhalt wiederholen","herhaal tussen haakjes","Anweisung in Klammern wiederholen","nl"],
+["herhaal (rij|naald|nld|toer|ronde)(?:en)? (\\d+) ?(t/m|tot en met|tot|-|–|en) ?(\\d+)",m=>`${/toer|rond/i.test(m[1])?"Runden":"Reihen"} ${m[2]}${/^en$/i.test(m[3])?" und ":"–"}${m[4]} wiederholen`,"herhaal naald n t/m m","Reihen/Runden n bis m wiederholen","nl"],
+["(?:nog )?(\\d+) (?:keer|maal|x) herhalen|herhaal (?:nog )?(\\d+) (?:keer|maal|x)",m=>`${/nog/i.test(m[0])?"noch ":""}${m[1]||m[2]}-mal wiederholen`,"herhaal n keer","n-mal wiederholen","nl"],
+["herhaal|herh\\.?|herhalen|herhaling","wiederholen","herhaal","Wiederholen","nl"],
+["(\\d+) (?:keer|maal)|(\\d+) ?x",m=>`${m[1]||m[2]}-mal`,"2 keer","n-mal","nl"],
+["tweemaal|twee keer|dubbel","2-mal","tweemaal","Zweimal","nl"],
+["eenmaal|een keer","1-mal","eenmaal","Einmal","nl"],
+["driemaal|drie keer","3-mal","driemaal","Dreimal","nl"],
+["tot (?:aan )?(?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|tot einde naald|tot aan het eind",m=>/ronde|toer/i.test(m[0])?"bis Rundenende":"bis Reihenende","tot het einde","Bis zum Ende der Reihe/Runde","nl"],
+["tot (?:aan )?de laatste (\\d+) st(?:eken)?|tot (\\d+) st(?:eken)? voor (?:het )?(?:einde|eind)",m=>`bis ${m[1]||m[2]} M vor Reihenende`,"tot n st voor het einde","Bis n Maschen vor dem Ende","nl"],
+["tot (\\d+) st(?:eken)? voor (?:de )?markeerder",m=>`bis ${m[1]} M vor dem Markierer`,"tot n st voor markeerder","Bis n Maschen vor dem Markierer","nl"],
+["tot (?:aan )?(?:de )?markeerder","bis zum Markierer","tot de markeerder","Bis zum Maschenmarkierer","nl"],
+["tot (?:de )?laatste st(?:eek)?","bis 1 M vor Reihenende","tot de laatste st","Bis 1 Masche vor dem Ende","nl"],
+["in (?:elke|iedere|alle) st(?:eek|eken)?","in jede M","in elke st","In jede Masche","nl"],
+["in (?:de )?volgende (\\d+) st(?:eken)?",m=>`in die nächsten ${m[1]} M`,"in de volgende n st","In die nächsten n Maschen","nl"],
+["in (?:de )?volgende st(?:eek)?","in die nächste M","in de volgende st","In die nächste Masche","nl"],
+["in (?:de )?volgende (?:losse|l)\\b","in die nächste Lm","in de volgende losse","In die nächste Luftmasche","nl","h"],
+["in (?:de )?volgende boog","in den nächsten Lm-Bogen","in de volgende boog","In den nächsten Luftmaschenbogen","nl","h"],
+["in (?:de )?boog","in den Lm-Bogen","in de boog","In den Luftmaschenbogen","nl","h"],
+["in dezelfde st(?:eek)?","in dieselbe M","in dezelfde st","In dieselbe Masche","nl"],
+["in (?:de )?eerste st(?:eek)?","in die erste M","in de eerste st","In die erste Masche","nl"],
+["in (?:de )?laatste st(?:eek)?","in die letzte M","in de laatste st","In die letzte Masche","nl"],
+["in (?:de )?(\\d+)(?:e|de|ste) (?:losse|l) (?:vanaf|van) (?:de )?(?:haak|naald|haaknaald)",m=>`in die ${m[1]}. Lm von der Nadel`,"in de 2e losse vanaf de haak","In die n-te Luftmasche ab Nadel","nl","h"],
+["(\\d+)(?:e|de|ste) (?:losse|l) (?:vanaf|van) (?:de )?(?:haak|naald|haaknaald)",m=>`${m[1]}. Lm von der Nadel`,"2e losse vanaf de haak","n-te Luftmasche ab Nadel","nl","h"],
+["(?:de )?volgende (\\d+) st(?:eken)?",m=>`die nächsten ${m[1]} M`,"volgende n st","Die nächsten n Maschen","nl"],
+["(?:de )?volgende st(?:eek)?","nächste M","volgende st","Nächste Masche","nl"],
+["(\\d+) st(?:eken)? (?:over|resterend)|er (?:blijven|zijn) (\\d+) st(?:eken)? over",m=>`${m[1]||m[2]} M übrig`,"n st over","n Maschen übrig","nl"],
+["(?:alle|de overige|de resterende) st(?:eken)?|alle (\\d+) st(?:eken)?","alle M","alle st","Alle Maschen","nl"],
+["(?:sla )?(\\d+) (st(?:eken)?|lossen?|l)\\b(?: over(?:slaan)?)|sla (\\d+) (st(?:eken)?|lossen?|l) over",m=>{const g=m.slice(1).filter(Boolean);return `${g[0]} ${/^l/i.test(g[1])?"Lm":"M"} überspringen`},"sla n st over","n Maschen überspringen","nl"],
+["overslaan|sla over|oversl\\.?","überspringen","overslaan","Maschen überspringen","nl"],
+["keer(?:en)? (?:het )?werk(?: om)?|draai (?:het )?werk(?: om)?|werk keren|keren|keer|draaien","wenden","keer het werk","Arbeit wenden","nl"],
+["in (?:een )?spiraal|spiraalsgewijs|zonder te sluiten|niet sluiten|zonder (?:de )?ronde te sluiten|zonder opstaande losse","in Spiralrunden (ohne Schließen)","in spiraal","Ohne Rundenschluss weiterarbeiten","nl","h"],
+["doorgaan|ga door|ga verder|verder in patroon|doorbreien|doorwerken|werk door","weiterarbeiten","doorgaan","Weiterarbeiten","nl"],
+["in (?:het )?patroon|volgens (?:het )?patroon|zoals eerder|zoals voorheen|op dezelfde manier","im Muster / wie zuvor","in patroon","Im Muster weiterarbeiten","nl"],
+["rechtdoor|recht omhoog|zonder (?:te )?(?:minderen|meerderen)","gerade weiterarbeiten","rechtdoor","Ohne Zu-/Abnahmen weiterarbeiten","nl"],
+["eindig(?:end|en)? met","enden mit","eindigen met","Enden mit","nl"],
+["tegelijkertijd|tegelijk|ondertussen","gleichzeitig","tegelijkertijd","Gleichzeitig","nl"],
+["(\\d+) (?:cm|centimeter) (?:hoog|lang)","n cm hoch/lang","n cm hoog","Länge/Höhe in Zentimetern","nl"],
+// ---- NL: Häkeln ----
+["(?:ketting|keten) van (\\d+) (?:losse(?:n)?|lossen|l)\\b",m=>`Anschlagkette aus ${m[1]} Lm`,"ketting van n losse","Luftmaschenkette","nl","h"],
+["driedubbele stokjes?|driedubbel stokje|3dstk|tstk","Dreifach-Stb","driedubbel stokje","Dreifaches Stäbchen","nl","h"],
+["dubbele stokjes?|dubbel stokje|dubbele stk|dstk|dst","DStb","dubbel stokje (dstk)","Doppelstäbchen","nl","h"],
+["halve stokjes?|halve stk|hstk|hst","hStb","halve stokje (hstk)","Halbes Stäbchen","nl","h"],
+["stokjes?|stk","Stb","stokje (stk)","Stäbchen","nl","h"],
+["halve vaste(?:n)?|kettingsteken|kettingsteek|kettingst|halve steek|ks|hv","Km","kettingsteek (ks)","Kettmasche (auch 'halve vaste')","nl","h"],
+["vaste(?:n)?|vst|v","fM","vaste (v)","Feste Masche","nl","h"],
+["losse(?:n)?|lossen|lsk|ls|l","Lm","losse (l)","Luftmasche","nl","h"],
+["(\\d+) (v(?:aste)?|stk|stokjes?|hstk|dstk) samen(?:haken)?",m=>`${m[1]} ${nlh(m[2])} zusammen abmaschen`,"2 v samen","Maschen zusammen abmaschen (Abnahme)","nl","h"],
+["(\\d+) st(?:eken)? samen(?:haken)?",m=>`${m[1]} M zusammen abmaschen`,"2 st samen (häkeln)","Zwei Maschen zusammen abmaschen","nl","h"],
+["(?:de )?st(?:eken)? zoals (?:ze|zij) (?:verschijnen|zich voordoen|eruitzien)","Maschen wie sie erscheinen","zoals ze verschijnen","Maschen so stricken, wie sie sich zeigen","nl","k"],
+["samen ?haken","zusammen abmaschen","samenhaken","Maschen zusammen abmaschen","nl","h"],
+["magische (?:ring|kring)|toverring|draadring|beginring","Fadenring","magische ring","Magic Ring / Fadenring","nl","h"],
+["in (?:de )?(?:magische )?(?:ring|kring)|in (?:de )?toverring","in den Fadenring","in de ring","In den Fadenring","nl","h"],
+["sluit(?:en)?(?: de (?:ronde|toer|ring))?(?: met| door)? (?:een |1 )?(?:ks|kettingsteek|halve vaste|hv)","mit 1 Km schließen","sluit met een kettingsteek","Mit Kettmasche zur Runde schließen","nl","h"],
+["sluit(?:en)? de (?:ronde|toer|ring)|ronde sluiten|ring sluiten","zur Runde schließen","sluit de ronde","Zur Runde schließen","nl"],
+["keerlosse(?:n)?|keerl|opstaande losse(?:n)?|opstapsteek|opstaplosse(?:n)?|draailosse","Wende-Lm","keerlosse","Wendeluftmasche zu Reihenbeginn","nl","h"],
+["telt niet (?:mee|als (?:een )?st(?:eek)?)","zählt nicht als M","telt niet mee","Zählt nicht als Masche","nl","h"],
+["telt? (?:als )?(?:de |een |1 |1e |1ste )?(?:eerste )?(?:st(?:eek)?|stokje|stk|vaste|v|halve stokje|hstk|dubbel stokje|dstk)","zählt als erste Masche","telt als","Anfangs-Luftmaschen zählen als Masche","nl","h"],
+["beginlus|beginknoop|slipknoop|startlus|lus op (?:de )?(?:haak|naald)","Anfangsschlinge","beginlus","Erste Schlinge auf der Nadel","nl","h"],
+["(?:alleen )?(?:in|door) (?:het |de )?achterste lus(?:je|jes)?(?: alleen)?","nur ins hintere Maschenglied","alleen in de achterste lus","Nur ins hintere Maschenglied einstechen","nl","h"],
+["(?:alleen )?(?:in|door) (?:het |de )?voorste lus(?:je|jes)?(?: alleen)?","nur ins vordere Maschenglied","alleen in de voorste lus","Nur ins vordere Maschenglied einstechen","nl","h"],
+["achterste lus(?:je|jes)?|achterlus","hinteres Maschenglied","achterste lus","Hinteres Maschenglied","nl","h"],
+["voorste lus(?:je|jes)?|voorlus","vorderes Maschenglied","voorste lus","Vorderes Maschenglied","nl","h"],
+["reli[eë]f ?stokje ?(voor|achter)|reli[eë]fstk ?(voor|achter)",m=>`Relief-Stb ${/voor/i.test(m[1]||m[2])?"vorn":"hinten"}`,"reliëfstokje voor/achter","Reliefstäbchen vorn/hinten","nl","h"],
+["reli[eë]f(?:stokje|steek)?","Relief (Reliefmasche)","reliëf","Reliefmasche","nl","h"],
+["popcorn(?:steek)?|noppen?|bobbel","Popcorn-Masche / Noppe","popcornsteek","Mehrere Stäbchen in eine Masche, zusammen abgemascht","nl","h"],
+["waaier(?:tje)?|schelp(?:je)?|schelpensteek","Muschel","waaier","Mehrere Stäbchen in eine Masche (Muschel/Fächer)","nl","h"],
+["trosje|tros|bosje|cluster","Büschel","trosje","Zusammen abgemaschte Stäbchen","nl","h"],
+["picot(?:je)?|pikot(?:je)?","Picot (Pikot)","picot","Kleines Zäckchen aus Luftmaschen","nl","h"],
+["v-?steek","V-Muster","v-steek","V-förmiges Stäbchenmuster","nl","h"],
+["boog|bogen|lossenboog|losseboog","Lm-Bogen / Bogen","boog","Bogen aus Luftmaschen","nl","h"],
+["onzichtbaar minderen|onzichtbare (?:vermindering|afname)","unsichtbare Abnahme","onzichtbaar minderen","Nur vordere Maschenglieder zusammen abmaschen","nl","h"],
+["haak|haken|haakt","häkeln","haken","Häkeln","nl","h"],
+["gehaakt","gehäkelt","gehaakt","Gehäkelt","nl","h"],
+["opvullen|volstoppen|vullen|stoppen","ausstopfen","vullen","Mit Füllwatte füllen","nl"],
+["vulling|watten|polyesterwatten|vulmateriaal|fiberfill","Füllwatte","vulling","Füllmaterial","nl"],
+["veiligheidsogen|veiligheidsoogjes","Sicherheitsaugen","veiligheidsogen","Augen zum Einsetzen","nl"],
+// ---- NL: Farben, Abschluss ----
+["kleur (\\d+|[a-d])\\b",m=>`Farbe ${m[1].toUpperCase()}`,"kleur 1","Farbe Nr./Buchstabe","nl"],
+["hoofdkleur","Hauptfarbe","hoofdkleur","Hauptfarbe","nl"],
+["contrastkleur","Kontrastfarbe","contrastkleur","Kontrastfarbe","nl"],
+["(?:wissel|verwissel(?:en)?) (?:van |naar )?(?:de )?kleur|kleurwissel","Farbe wechseln","kleurwissel","Farbwechsel","nl"],
+["draad afknippen|knip (?:de )?draad af|draad doorhalen|afhechten|hecht af|werk afhechten|werk af","Faden abschneiden und durchziehen","afhechten","Arbeit beenden","nl"],
+["draden wegwerken|draadjes wegwerken|draden hechten|draden verstoppen|draadeinden wegwerken|restdraden wegwerken|draadeindjes wegwerken","Fäden vernähen","draden wegwerken","Fadenenden vernähen","nl"],
+["afknippen|knip af","abschneiden","afknippen","Faden abschneiden","nl"],
+["opspannen|natspannen|spannen|blokken|blocken","spannen","spannen","In Form spannen","nl"],
+["stomen","dämpfen","stomen","Mit Dampf in Form bringen","nl"],
+["matrassteek","Matratzenstich","matrassteek","Unsichtbare Naht","nl"],
+["overhandse steek","Überwendlichstich","overhandse steek","Überwendliche Naht","nl"],
+["rugsteek","Steppstich (Rückstich)","rugsteek","Fester Nähstich","nl"],
+["samennaaien|aan elkaar naaien|aaneennaaien|opnaaien|vastnaaien","zusammennähen","samennaaien","Zusammennähen","nl"],
+["(?:goede|rechte) kanten op elkaar","rechte Seiten aufeinander","rechte kanten op elkaar","Rechte Seiten aufeinanderlegen","nl"],
+["verkeerde kanten op elkaar","linke Seiten aufeinander","verkeerde kanten op elkaar","Linke Seiten aufeinanderlegen","nl"],
+["(\\d+)(?:ste|de|e)\\b",m=>m[1]+".","1e","Ordnungszahl","nl"],
+["(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)",m=>String(NUMN[fold(m[1].toLowerCase())]||m[1]),"twee","Zahlwort (een bis twaalf)","nl"],
 // ---- Häkeln EN ----
 ["(?:yo|yoh|yrh)(?: and|,)? (?:pull|draw)(?: it)? through (?:all |both |the )?(?:(\\d+) )?loops?(?: on (?:the )?hook)?",m=>`Umschlag, durch ${m[1]?m[1]+" ":"alle "}Schlingen auf der Nadel ziehen`,"yo, pull through n loops","Abmaschen: Umschlag, dann durch die Schlingen ziehen","en","h"],
 ["(?:pull|draw) through (?:all |both |the )?(?:(\\d+) )?loops?(?: on (?:the )?hook)?",m=>`durch ${m[1]?m[1]+" ":"alle "}Schlingen auf der Nadel ziehen`,"pull through n loops","Abmaschen: durch die Schlingen ziehen","en","h"],
@@ -730,17 +911,20 @@ const KS=new Set(["k2tog tbl","p2tog tbl","k2tog","p2tog","k1tbl","p1tbl","tbl",
 const HS=new Set(["sc2tog","ch 4","ch","sl st","sl st to first sc","sc","hdc / htr","dtr","dc","tr","mr","blo","flo","ch-sp","t-ch","in ring","ml 4","ml","mc","ms","mi-b","db","tb","b","anneau magique","magic loop","miss","into 2nd ch from hook","in back loop only of every st"]);
 V.forEach(e=>{e.c=e.c0||(KS.has(e.g)?"k":HS.has(e.g)?"h":"")});
 
-const ok=(e,l,c)=>(!e.t||e.t===l||(e.t==="en"&&l!=="fr"))&&(!e.c||e.c===c);
-const STOP=new Set("the and of to a an on at in le la les de du des et un une".split(" "));
+const ok=(e,l,c)=>(!e.t||e.t===l||(e.t==="en"&&(l==="us"||l==="uk")))&&(!e.c||e.c===c);
+const STOP=new Set("the and of to a an on at in le la les de du des et un une het een op te van aan bij er dat die dit".split(" "));
 const cnt=(t,w)=>(fold(t).match(new RegExp("(?<![\\p{L}\\d])(?:"+fold(w)+")(?![\\p{L}\\d])","giu"))||[]).length;
 const FRW="rangs?|tours?|m\\.?e|m\\.?end|m\\.?env|jeté|jt|ens|ensemble|rab|rabattre|monter|montage|mailles?|répéter|rép|endroit|envers|ml|ms|mi-b|bride|jusqu'à|jusqu'aux|jusqu'au|dans|chaque|suivantes?|fois|puis|fin|aug|dim|point mousse|jersey|surjet|tricoter|arrêter";
 const ENW="rows?|rnds?|rounds?|repeat|rep|each|next|to end|from|with|knit|purl|k\\d*|p\\d*|yo|sl|ch|sc|hdc|htr|dc|tr|inc|dec|sts?|stitch(?:es)?|together|until|across|even|cast|bind|off|turn|ssk";
-const CRW="ch ?\\d*|sc\\d*|sc\\d*tog|hdc|htr|dc\\d*|dtr|sl st|slip stitch|magic ring|magic circle|fasten off|blo|flo|ch-?sp|in ring|ml|ms|mc|mi-b|bride|tb|db|anneau magique|cercle magique|crochet|hook";
-const KNW="k\\d*|p\\d*|k\\d*tog|p\\d*tog|ssk|sl ?\\d+|psso|stockinette|garter|cast on|bind off|m1[lr]?|kfb|tbl|wyif|wyib|cdd|sk2p|s2kp|m\\.? ?e|m\\.? ?env|jersey|point mousse|rabattre|monter|surjet|sjs|needles?|knit|purl|tricoter|aiguilles?";
+const CRW="haak|haken|haaknaald|losse|lossen|vaste|stokje|stokjes|kettingsteek|magische ring|toverring|halve vaste|ch ?\\d*|sc\\d*|sc\\d*tog|hdc|htr|dc\\d*|dtr|sl st|slip stitch|magic ring|magic circle|fasten off|blo|flo|ch-?sp|in ring|ml|ms|mc|mi-b|bride|tb|db|anneau magique|cercle magique|crochet|hook";
+const KNW="breien|brei|breinaald|breinaalden|averecht|omslag|samenbreien|afhalen|overhalen|opzetten|afkanten|tricotsteek|boordsteek|ribbelsteek|gerstekorrel|av|r|k\\d*|p\\d*|k\\d*tog|p\\d*tog|ssk|sl ?\\d+|psso|stockinette|garter|cast on|bind off|m1[lr]?|kfb|tbl|wyif|wyib|cdd|sk2p|s2kp|m\\.? ?e|m\\.? ?env|jersey|point mousse|rabattre|monter|surjet|sjs|needles?|knit|purl|tricoter|aiguilles?";
+const NLW="rij|rijen|naald|naalden|nld|toer|toeren|ronde|ronden|averecht|av|omslag|omsl|samenbreien|afhalen|overhalen|opzetten|afkanten|herhaal|herhalen|herh|steek|steken|elke|iedere|volgende|laatste|eerste|breien|haken|brei|haak|losse|lossen|vaste|stokje|stokjes|kettingsteek|markeerder|meerderen|minderen|opnemen|boord|tricot|ribbel|kabel|keer|kant|kleur|draad|wol|bol|kluwen|het|een|met|naar|tot|niet|zonder";
 const UKW="htr|yrh|yrn|tension|colour|cast off|miss",USW="hdc|sc|sc\\d*tog|bind off|gauge|color";
 
 function detect(t){
   const fr=cnt(t,FRW),en=cnt(t,ENW),ch=cnt(t,CRW),kn=cnt(t,KNW),craft=ch>kn?"h":"k",cu=ch+kn===0;
+  const nl=cnt(t,NLW);
+  if(nl>fr&&nl>en)return{lang:"nl",craft,none:cu};
   if(fr>en)return{lang:"fr",craft,none:cu};
   const uk=cnt(t,UKW),us=cnt(t,USW);
   return{lang:uk>us?"uk":"us",craft,amb:uk===us&&cnt(t,"dc|tr|dtr")>0,none:fr+en===0||cu};
@@ -779,13 +963,13 @@ function tr(text,lang,used,cr,stt){
   return o;
 }
 
-const LAB=/^\s*(rows?|rnds?|rounds?|rangs?|rg|tours?)\.?\s*(\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and)\s*\d+)*)\s*(?:\(([^)]*)\))?\s*[:.\-–]\s*/i;
+const LAB=/^\s*(rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*(\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and|t\/m|tot|en)\s*\d+)*)\s*(?:\(([^)]*)\))?\s*[:.\-–]\s*/i;
 function row(line,lang,used,cr){
   let lb="",rest=line;
   const m=line.match(LAB);
   if(m){
-    const typ=/^(rnd|round|tour)/i.test(m[1])?"Runde":"Reihe";
-    const n=m[2].replace(/\s*(?:[-–—]|to|à)\s*/gi,"–").replace(/\s*(?:&|and|et)\s*/gi," + ").replace(/\s*,\s*/g,", ");
+    const typ=/^(rnd|round|tour|rond|toer)/i.test(m[1])?"Runde":"Reihe";
+    const n=m[2].replace(/\s*(?:[-–—]|to|[àa]|t\/m|tot)\s*/gi,"–").replace(/\s*(?:&|and|et|en)\s*/gi," + ").replace(/\s*,\s*/g,", ");
     lb=/^\d+$/.test(n)?`${n}. ${typ}`:`${typ==="Runde"?"Runden":"Reihen"} ${n}`;
     if(m[3]){const s=m[3].trim();
       lb+=` (${/^(rs|right side|endroit|end\.?)$/i.test(s)?"Hinr.":/^(ws|wrong side|envers|env\.?)$/i.test(s)?"Rückr.":esc(s)})`}
@@ -798,11 +982,11 @@ function row(line,lang,used,cr){
   return li;
 }
 
-const LABS=/^\s*(?:rows?|rnds?|rounds?|rangs?|rg|tours?)\.?\s*\d/i;
-const SPL=/(?<=^|[\s.)])(?:rows?|rnds?|rounds?|rangs?|rg|tours?)\.?\s*\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and)\s*\d+)*\s*(?:\([^)]*\))?\s*:/gi;
+const LABS=/^\s*(?:rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*\d/i;
+const SPL=/(?<=^|[\s.)])(?:rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and|t\/m|tot|en)\s*\d+)*\s*(?:\([^)]*\))?\s*:/gi;
 const FRE=re=>new RegExp(fold(re.source),re.flags);
-const HEADZ=FRE(/^(pattern|patterns|instructions?|directions?|method|anleitung|explications?|r[ée]alisation)$/i);
-const STOPH=FRE(/^(designed by|about me|about the (?:designer|author)|abbreviations?|special abbreviations|materials?|notes?|measurements?|sizes?|what you(?:'ll)? need|you will need|tension|gauge|abkürzungen|materialien|fournitures|matériel)$/i);
+const HEADZ=FRE(/^(pattern|patterns|instructions?|directions?|method|anleitung|explications?|r[ée]alisation|patroon|werkwijze|werkbeschrijving|beschrijving|instructies?|handleiding|uitleg|haakpatroon|breipatroon)$/i);
+const STOPH=FRE(/^(designed by|about me|about the (?:designer|author)|abbreviations?|special abbreviations|materials?|notes?|measurements?|sizes?|what you(?:'ll)? need|you will need|tension|gauge|abkürzungen|materialien|fournitures|matériel|materiaal|materialen|benodigdheden|afkortingen|steken|stekenproef|opmerkingen?|ontwerp(?:er)?|ontworpen door|over de ontwerper|let op|legenda|telpatroon|maten)$/i);
 const norm=u=>fold(u).replace(/[^\p{L}\s']/gu," ").replace(/\s+/g," ").trim();
 const isHead=(u,z)=>{const t=u.trim(),n=t.split(/\s+/).length;return n<=4&&t.length<=40&&t===t.toUpperCase()&&new RegExp("\\p{L}{"+(z?3:4)+"}","u").test(t)&&!/\d/.test(t)};
 function chunks(u){
@@ -840,11 +1024,11 @@ function build(units,lang,cr,used,rg){
     if(units.length>=3&&!kinds.includes("ins"))unc=true;
   }
   const els=[];
-  const NONROW=/^(?:cast on|bind off|cast off|fasten off|weave in|break yarn|cut yarn|block|finish|monter|rabattre|arr[êe]ter|rentrer|couper|co|bo|fo)\b/i;
+  const NONROW=/^(?:cast on|bind off|cast off|fasten off|weave in|break yarn|cut yarn|block|finish|monter|rabattre|arr[êe]ter|rentrer|couper|opzetten|opz|zet \d+|afkanten|afk|kant|draad afknippen|knip|hecht|afhechten|draden|werk af|afwerken|naai|spannen|stomen|vul|co|bo|fo)\b/i;
   const anyLab=units.some((u,i)=>kinds[i]==="ins"&&(LABS.test(u)||chunks(u).length>1));
   const cand=units.map((u,i)=>kinds[i]==="ins"&&!NONROW.test(u));
   const auto=!anyLab&&cand.filter(Boolean).length>=2;
-  const rd=/(\brnds?\b|\brounds?\b|magic (?:ring|loop|circle)|in (?:the )?ring|to join|\baround\b|\btours?\b|anneau magique|cercle magique|fermer en rond)/i.test(units.join(" "));
+  const rd=/(\brnds?\b|\brounds?\b|magic (?:ring|loop|circle)|in (?:the )?ring|to join|\baround\b|\btours?\b|anneau magique|cercle magique|fermer en rond|\bronden?\b|\btoeren?\b|magische ring|toverring|in de ring|sluit|kring|spiraal)/i.test(units.join(" "));
   let n=0;
   units.forEach((u,i)=>{
     const k=kinds[i];
@@ -860,14 +1044,14 @@ function run(){
   const raw=$("in").value.replace(/[’‘]/g,"'");
   const sel=$("mode").value,d=detect(raw);
   const lang=sel==="auto"?d.lang:sel;
-  const names={us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch"};
+  const names={us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch",nl:"Niederländisch"};
   const cr=$("craft").value==="auto"?d.craft:$("craft").value,cn={k:"Stricken",h:"Häkeln"},manual=sel!=="auto"||$("craft").value!=="auto";
   $("det").textContent=!raw.trim()?"Sprache und Stricken/Häkeln werden automatisch erkannt. Die Dropdowns sind nur für Fälle, in denen die Erkennung danebenliegt."
-    :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&lang!=="fr"&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
+    :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
   resetRb();
   const used=new Map(),out=$("out");
   out.innerHTML="";
-  const units=raw.split("\n").map(l=>l.trim()).filter(Boolean);
+  const units=raw.split("\n").map(l=>l.trim().replace(/\b(\d+)\s?(?:e|ste|de|er|re|[èe]re|[èe]me)\s+(naald|nld|rij|ronde|toer|rang|tour)\b(?=\s*[:.\-–])/gi,"$2 $1")).filter(Boolean);
   UNITS=units;if(rng&&rngN!==units.length)rng=null;
   const res=build(units,lang,cr,used,rng);
   res.els.forEach(li=>out.appendChild(li));
@@ -994,13 +1178,13 @@ function prep(img,sx,sy,sw,sh,k){
   x.putImageData(d,0,0);
   return new Promise(r=>c.toBlob(r,"image/png"));
 }
-async function ocrPage(f,say){
+async function ocrPage(f,say,langs){
   const img=await loadImg(f),W0=img.naturalWidth,H0=img.naturalHeight,k=Math.min(1,1200/W0),cw=Math.round(W0*k),ch=Math.round(H0*k);
   const c=document.createElement("canvas");c.width=cw;c.height=ch;
   const cx=c.getContext("2d");cx.drawImage(img,0,0,cw,ch);
   const px=cx.getImageData(0,0,cw,ch).data,g=new Uint8Array(cw*ch);
   for(let i=0;i<g.length;i++)g[i]=px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11;
-  const strips=findStrips(g,cw,ch),wk=await Tesseract.createWorker("eng+fra"),parts=[];
+  const strips=findStrips(g,cw,ch),wk=await Tesseract.createWorker(langs||"eng+fra+nld"),parts=[];
   if(strips.length>=2){
     await wk.setParameters({tessedit_pageseg_mode:"4"});
     for(let i=0;i<strips.length;i++){
@@ -1054,7 +1238,7 @@ $("pf").onchange=async e=>{
   shrink(f).then(b=>{photo=b});
   try{
     if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-    const parts=await ocrPage(f,t=>o.textContent=t);
+    const parts=await ocrPage(f,t=>o.textContent=t,{us:"eng",uk:"eng",fr:"fra",nl:"nld"}[$("mode").value]||"eng+fra+nld");
     const txt=parts.map(p=>unwrap(p).join("\n")).join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
     $("in").value=fixOcr(txt);rng=null;
     o.textContent="Text erkannt. Bitte im Eingabefeld kurz auf Lesefehler prüfen und mit „Übersetzen“ neu starten. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
@@ -1097,12 +1281,12 @@ const ALL=(()=>{const seen=new Set(),o=[];
   for(const e of V){const k=e.g+"|"+(e.t||"");if(seen.has(k))continue;seen.add(k);
     let de=e.d;
     if(typeof de==="function"){e.re.lastIndex=0;const m=e.re.exec(fold(e.g))||[e.g,"n","n","n"];de=e.d(m,e.t==="uk"?"uk":"us")}
-    o.push({c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="uk"?"UK":e.t==="us"?"US":"EN"})}
+    o.push({c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="nl"?"NL":e.t==="uk"?"UK":e.t==="us"?"US":"EN"})}
   return o.sort((a,b)=>a.orig.localeCompare(b.orig,"de"))})();
 let gm="c",auto=false;
 function renderGl(){
   const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),q=nz($("gq").value.trim()),lf=$("gl2").value;
-  let rows=gm==="c"?[...lastUsed].map(([g,v])=>({orig:v.orig,de:v.de,e:v.e})):ALL.filter(r=>!lf||(lf==="FR")===(r.l==="FR"));
+  let rows=gm==="c"?[...lastUsed].map(([g,v])=>({orig:v.orig,de:v.de,e:v.e})):ALL.filter(r=>!lf||(lf==="EN"?["EN","US","UK"].includes(r.l):r.l===lf));
   if(q)rows=rows.filter(r=>nz(r.orig+" "+r.de+" "+r.e).includes(q));
   if(gm==="c"&&q&&!rows.length){auto=true;setG("a");return}
   $("gl").innerHTML=rows.map(r=>`<tr><td>${esc(r.orig)}${gm==="a"?` <small style="color:var(--mut)">${r.l}${r.c?" · "+(r.c==="h"?"Häkeln":"Stricken"):""}</small>`:""}</td><td>${esc(r.de)}</td><td>${esc(r.e)}</td></tr>`).join("");
