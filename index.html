@@ -106,7 +106,17 @@ footer{text-align:center;color:var(--mut);font-size:.84rem;line-height:1.5}
 footer b{color:var(--acc);font-weight:700}
 @media(max-width:560px){h1{font-size:1.35rem}section{padding:16px 14px;border-radius:18px}.ico{width:30px;height:30px;margin-right:8px}ol li{font-size:1.05rem;padding:12px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{body{background:#fff}.noprint,.row,button,.deco,footer{display:none!important}section{border:0;box-shadow:none}}
+@media print{.q,.tip{display:none!important}body{background:#fff}.noprint,.row,button,.deco,footer{display:none!important}section{border:0;box-shadow:none}}
+.lead{margin:0 0 10px;color:var(--fg);font-size:.96rem}
+section>details>summary{position:relative}
+.q{margin:0 auto 0 8px;width:28px;height:28px;padding:0;border:none;border-radius:50%;background:var(--lav);color:var(--lavd);font:800 1rem/1 Nunito,sans-serif;box-shadow:none;cursor:help;display:inline-grid;place-items:center;flex-shrink:0}
+.q:hover,.q.open{background:#d6c8f1;transform:none;box-shadow:none}
+.qw{position:relative;display:inline-flex;align-items:center}
+.qw .q{margin:0 0 0 2px}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(360px,100%);padding:13px 15px;background:#4a3a56;color:#fff;border-radius:14px;font:400 .95rem/1.5 Nunito,sans-serif;text-align:left;font-weight:400;box-shadow:0 12px 30px rgba(50,25,60,.3);cursor:default}
+.qw .tip{width:min(320px,78vw)}
+.q.open~.tip,.q:focus-visible~.tip{display:block}
+@media(hover:hover){.q:hover~.tip{display:block}}
 </style>
 </head>
 <body>
@@ -122,8 +132,9 @@ footer b{color:var(--acc);font-weight:700}
 <div class="stitches deco" style="order:-7"></div>
 
 <section class="noprint" id="inS">
-  <h2>🧶 Anleitung einfügen</h2>
-  <textarea id="in" aria-label="Anleitung"></textarea>
+  <h2>🧶 Original-Anleitung einfügen</h2>
+  <p class="hint lead">Füge hier den Text deiner Anleitung ein oder tippe ihn ab. Englisch, Französisch und Niederländisch sind möglich. Für jede neue Reihe beginnst du eine neue Zeile.</p>
+  <textarea id="in" aria-label="Original-Anleitung"></textarea>
   <div class="row">
     <button id="go">Übersetzen</button>
     <button class="ghost" id="ex">Beispiel</button>
@@ -144,11 +155,11 @@ footer b{color:var(--acc);font-weight:700}
     <select id="craft" aria-label="Stricken oder Häkeln"><option value="auto">Stricken/Häkeln: automatisch</option><option value="k">Stricken</option><option value="h">Häkeln</option></select>
   </div>
   <p class="hint" id="ocr"></p>
-  <p class="hint" id="det">Die Sprache wird automatisch erkannt. Das Dropdown ist nur für Fälle, in denen die Erkennung danebenliegt.</p>
+  <p class="hint" id="det">Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein.</p>
 </section>
 
 <section id="outS" class="hide">
-  <h2>🪡 Deutsche Anleitung</h2>
+  <h2>🪡 Deine Anleitung auf Deutsch</h2>
   <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
   <ol id="out"></ol>
   <p class="hint noprint">Haken setzen = Reihe erledigt. Gestrichelt unterstrichen = nicht erkannt.</p>
@@ -158,7 +169,7 @@ footer b{color:var(--acc);font-weight:700}
     <textarea id="rc" style="min-height:70px;font-family:inherit"></textarea>
     <label class="ck hide" id="rpl"><input type="checkbox" id="rph" checked><img id="rpi" alt="Foto" style="height:44px;border-radius:8px"> Foto mitsenden</label>
     <div class="row"><button id="rs">Senden</button><button class="ghost" id="ri">Als GitHub-Issue</button><span id="rst" class="hint"></span></div>
-    <p class="hint">Gesendet werden Eingabe, Ausgabe, dein Kommentar und, wenn angehakt, das Foto. Sonst keine persönlichen Daten.</p>
+    <p class="hint">Gesendet werden dein Originaltext, die Übersetzung, dein Kommentar und, wenn angehakt, das Foto. Sonst nichts.</p>
   </div>
 </section>
 
@@ -173,7 +184,7 @@ footer b{color:var(--acc);font-weight:700}
 </section>
 
 <section id="glS">
-  <h2>📖 Glossar</h2>
+  <h2>📖 Wörterbuch (Glossar)</h2>
   <div class="row" style="margin-top:0">
     <button class="ghost tg on" id="gc">Diese Übersetzung</button><button class="ghost tg" id="ga">Gesamtglossar</button>
     <input type="search" id="gq" placeholder="Suchen …" aria-label="Glossar durchsuchen"><button id="gs">Suchen</button>
@@ -184,7 +195,7 @@ footer b{color:var(--acc);font-weight:700}
 </section>
 
 <section class="noprint" id="szS">
-  <h2>📏 Größenumrechnung</h2>
+  <h2>📏 Maschenprobe umrechnen</h2>
   <div class="grid">
     <div><label>Anleitung: M / 10 cm</label><input id="gm" type="number" min="1" step="any"></div>
     <div><label>Anleitung: R / 10 cm</label><input id="gr" type="number" min="1" step="any"></div>
@@ -205,12 +216,12 @@ footer b{color:var(--acc);font-weight:700}
   <details><summary class="hint">Ganze Tabelle (Stricknadeln)</summary><table id="nt"></table></details>
 </section>
 <section class="noprint" id="wsS">
-  <h2>💡 Feature wünschen</h2>
+  <h2>💡 Wunsch oder Idee</h2>
   <textarea id="wc" style="min-height:90px;font-family:inherit" placeholder="Was soll die Seite noch können?"></textarea>
   <div class="row"><button id="ws">Wunsch senden</button><button class="ghost" id="wi">Als GitHub-Issue</button><span id="wst" class="hint"></span></div>
 </section>
 <section class="noprint" id="faqS" style="order:90">
-  <h2>❓ Hilfe &amp; FAQ</h2>
+  <h2>❓ Hilfe und häufige Fragen</h2>
   <div class="faq">
     <h3>So geht’s in drei Schritten</h3>
     <ul>
@@ -219,11 +230,11 @@ footer b{color:var(--acc);font-weight:700}
       <li><b>3. Abarbeiten:</b> Setze bei jeder fertigen Reihe einen Haken. Die nächste offene Reihe ist hervorgehoben, und dein Stand bleibt gespeichert.</li>
     </ul>
 
-    <h3>Eingabe</h3>
+    <h3>Anleitung einfügen</h3>
     <details><summary>Wie schreibe ich meine Anleitung ins Feld?</summary>
       <p>Eine Reihe pro Zeile: Drücke Enter, wenn eine neue Reihe beginnt. Reihennummern musst du nicht davor schreiben, die Seite nummeriert selbst („1. Reihe“, „2. Reihe“ …). Bei Anleitungen, die in Runden gearbeitet werden (z. B. mit Fadenring), steht „Runde“. Steht schon „Row 1:“, „Rnd 2:“ oder „Rang 3:“ davor, wird das übernommen. Der Knopf „Beispiel“ füllt das Feld mit einem Probetext.</p></details>
     <details><summary>Wie funktioniert die Foto-Erkennung?</summary>
-      <p>Tippe auf „📷 Foto“ und wähle ein Bild. Die Seite liest den Text, trägt ihn ins Eingabefeld ein und übersetzt ihn. Beim ersten Mal wird die Texterkennung nachgeladen, dafür brauchst du Internet. Das kann einen Moment dauern.</p>
+      <p>Tippe auf „📷 Foto“ und wähle ein Bild. Die Seite liest den Text, trägt ihn in das Textfeld ein und übersetzt ihn. Beim ersten Mal wird die Texterkennung nachgeladen, dafür brauchst du Internet. Das kann einen Moment dauern.</p>
       <p><b>Für gute Ergebnisse:</b> gutes Licht, gerade von oben fotografieren, nah herangehen und nur die Anleitung aufnehmen. Gedruckter Text klappt gut, mehrspaltige Zeitschriftenseiten meist auch. Handschrift und Strickschriften mit Symbolen werden nicht erkannt.</p>
       <p><b>Wichtig:</b> Lies den erkannten Text im Feld kurz durch und korrigiere Lesefehler. Tippe danach noch einmal auf „Übersetzen“. Das Foto bleibt auf deinem Gerät.</p></details>
     <details><summary>Was passiert mit Text, der keine Anleitung ist?</summary>
@@ -251,14 +262,14 @@ footer b{color:var(--acc);font-weight:700}
       <p>„Diese Übersetzung“ zeigt nur die Begriffe, die in deiner Anleitung vorkamen. „Gesamtglossar“ zeigt alle Begriffe, die die Seite kennt, mit Suchfeld und Sprachfilter.</p></details>
     <details><summary>Wofür ist der Reihenzähler?</summary>
       <p>Mit + und − zählst du Reihen oder Runden mit, zum Beispiel bei langen Mustern. Der Stand bleibt gespeichert.</p></details>
-    <details><summary>Wie funktioniert die Größenumrechnung?</summary>
+    <details><summary>Wie funktioniert „Maschenprobe umrechnen“?</summary>
       <p>Trage die Maschen und Reihen pro 10 cm aus der Anleitung ein, dann deine eigenen Werte aus deiner Maschenprobe. Gib danach die Maschen- oder Reihenzahl aus der Anleitung ein. Die Seite rechnet sie für dich um. Bei Mustersätzen runde bitte auf den nächsten Rapport.</p></details>
     <details><summary>Nadelstärken umrechnen</summary>
       <p>Wähle deine Nadelstärke in Millimeter, US oder UK. Die Seite zeigt dir die passenden Werte in den anderen Systemen. Die Tabelle gilt für Stricknadeln.</p></details>
     <details><summary>Leeren, Rückgängig, Haken zurücksetzen, Drucken</summary>
-      <p><b>Leeren</b> löscht Eingabe und Ausgabe. Hast du das aus Versehen gedrückt, bringt „↩ Rückgängig“ alles zurück, solange du nichts Neues eingibst. <b>Haken zurücksetzen</b> entfernt nur die Häkchen. <b>Drucken</b> druckt die Anleitung ohne Knöpfe und Hintergrund.</p></details>
+      <p><b>Leeren</b> löscht den Text und die Übersetzung. Hast du das aus Versehen gedrückt, bringt „↩ Rückgängig“ alles zurück, solange du nichts Neues eingibst. <b>Haken zurücksetzen</b> entfernt nur die Häkchen. <b>Drucken</b> druckt die Anleitung ohne Knöpfe und Hintergrund.</p></details>
     <details><summary>Bleibt mein Fortschritt gespeichert?</summary>
-      <p>Ja, aber nur in diesem Browser auf diesem Gerät. Auf anderen Geräten siehst du ihn nicht. Löschst du die Browserdaten, ist er weg.</p></details>
+      <p>Ja, aber nur auf diesem Gerät, und zwar in dem Programm, mit dem du ins Internet gehst (dem „Browser“). Auf anderen Geräten siehst du ihn nicht. Löschst du die Daten dieses Programms, ist er weg.</p></details>
     <details><summary>Kann ich die Seite wie eine App nutzen?</summary>
       <p><b>iPhone:</b> in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. <b>Android:</b> im Chrome-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Die Textübersetzung funktioniert danach meist auch ohne Internet. Foto-Erkennung und Meldungen brauchen eine Verbindung.</p></details>
 
@@ -267,9 +278,9 @@ footer b{color:var(--acc);font-weight:700}
 
     <h3>Datenschutz &amp; Kontakt</h3>
     <details><summary>Was kostet die Seite, und was passiert mit meinen Daten?</summary>
-      <p>Sie ist kostenlos und braucht keine Anmeldung. Deine Anleitungen, Fotos und Haken bleiben auf deinem Gerät. Nur wenn du „Fehler melden“ oder „Feature wünschen“ nutzt, werden die Angaben gesendet. Ein Foto geht nur mit, wenn du es angehakt lässt. Schriften und die Texterkennung werden aus dem Internet geladen.</p></details>
+      <p>Sie ist kostenlos und braucht keine Anmeldung. Deine Anleitungen, Fotos und Haken bleiben auf deinem Gerät. Nur wenn du „Fehler melden“ oder „Wunsch oder Idee“ nutzt, werden die Angaben gesendet. Ein Foto geht nur mit, wenn du es angehakt lässt. Schriften und die Texterkennung werden aus dem Internet geladen.</p></details>
     <details><summary>Etwas stimmt nicht oder ich wünsche mir etwas</summary>
-      <p>Unter der Ausgabe findest du „Fehler melden“. Beschreibe kurz, was falsch ist oder was du erwartet hättest. Eingabe und Ausgabe werden automatisch mitgeschickt. Neue Ideen schreibst du in die Box „Feature wünschen“.</p></details>
+      <p>Unter deiner deutschen Anleitung findest du „Fehler melden“. Beschreibe kurz, was falsch ist oder was du erwartet hättest. Dein Originaltext und die Übersetzung werden automatisch mitgeschickt. Neue Ideen schreibst du in die Box „Wunsch oder Idee“.</p></details>
   </div>
 </section>
 <div class="stitches deco" style="order:98"></div>
@@ -278,11 +289,12 @@ footer b{color:var(--acc);font-weight:700}
 
 <script>
 const CHANGES=[
-["5.0","11.10.2026","Niederländisch als neue Eingabesprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenlabels (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
+["5.1","11.10.2026","Kleine Fragezeichen mit Erklärungen an jedem Bereich. Verständlichere Überschriften („Original-Anleitung einfügen“, „Deine Anleitung auf Deutsch“, „Maschenprobe umrechnen“, „Wunsch oder Idee“)."],
+["5.0","11.10.2026","Niederländisch als neue Sprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenangaben (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
 ["4.9","11.10.2026","Neues, ruhigeres Design (andere Hintergrundmotive als im Header, runde Haken, Symbol-Chips), Akzente werden beim Übersetzen ignoriert."],
 ["4.8","11.10.2026","Glossar stark erweitert (u. a. Randmasche / maille lisière, Anschläge, Zöpfe, Häkelstiche, Kleidungsteile). Das Datum unten folgt jetzt automatisch der Version."],
 ["4.7","","Hilfe & FAQ, automatische Reihennummerierung, Beispieltext im Feld entfernt."],
-["4.6","","Neues Hintergrundmuster, übersichtlicherer Eingabebereich."],
+["4.6","","Neues Hintergrundmuster, übersichtlicherer Bereich zum Einfügen der Anleitung."],
 ["4.5","","Bessere Foto-Erkennung für Zeitschriftenseiten, Rückfrage zum Anleitungsbereich."],
 ["4.4","","Foto lässt sich an Fehlermeldungen anhängen."],
 ["4.3","","Stricken/Häkeln-Erkennung, Leeren und Rückgängig."]];
@@ -1046,7 +1058,7 @@ function run(){
   const lang=sel==="auto"?d.lang:sel;
   const names={us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch",nl:"Niederländisch"};
   const cr=$("craft").value==="auto"?d.craft:$("craft").value,cn={k:"Stricken",h:"Häkeln"},manual=sel!=="auto"||$("craft").value!=="auto";
-  $("det").textContent=!raw.trim()?"Sprache und Stricken/Häkeln werden automatisch erkannt. Die Dropdowns sind nur für Fälle, in denen die Erkennung danebenliegt."
+  $("det").textContent=!raw.trim()?"Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein."
     :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
   resetRb();
   const used=new Map(),out=$("out");
@@ -1088,7 +1100,7 @@ function photoUI(){
 }
 function report(extra,max=1500){
   const out=[...$("out").children].map(li=>[...li.querySelectorAll(".lb,.st")].map(s=>s.textContent).join(" ")).join("\n");
-  return `Kommentar: ${$("rc").value.trim()||"-"}\n\nEingabe:\n${$("in").value.slice(0,max)}\n\nAusgabe:\n${out.slice(0,max)}\n\n${$("det").textContent} (Dropdown: ${$("mode").value}/${$("craft").value}) · v${VERSION}${extra?"\n"+extra:""}`;
+  return `Kommentar: ${$("rc").value.trim()||"-"}\n\nOriginal:\n${$("in").value.slice(0,max)}\n\nÜbersetzung:\n${out.slice(0,max)}\n\n${$("det").textContent} (Auswahl: ${$("mode").value}/${$("craft").value}) · v${VERSION}${extra?"\n"+extra:""}`;
 }
 const wantPhoto=()=>photo&&$("rph").checked;
 const newId=()=>Math.random().toString(36).slice(2,8).toUpperCase();
@@ -1241,7 +1253,7 @@ $("pf").onchange=async e=>{
     const parts=await ocrPage(f,t=>o.textContent=t,{us:"eng",uk:"eng",fr:"fra",nl:"nld"}[$("mode").value]||"eng+fra+nld");
     const txt=parts.map(p=>unwrap(p).join("\n")).join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
     $("in").value=fixOcr(txt);rng=null;
-    o.textContent="Text erkannt. Bitte im Eingabefeld kurz auf Lesefehler prüfen und mit „Übersetzen“ neu starten. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
+    o.textContent="Text erkannt. Bitte lies den erkannten Text im Textfeld kurz durch, korrigiere Fehler und tippe dann erneut auf „Übersetzen“. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
     run();$("outS").scrollIntoView({behavior:"smooth"});
   }catch{o.textContent="Texterkennung fehlgeschlagen. Bitte tippe den Text ab oder probiere ein schärferes Foto."}
   e.target.value="";
@@ -1347,11 +1359,35 @@ const Q=[
 {const n=new Date(),q=Q[Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)%Q.length];
  $("qt").innerHTML=`<blockquote>${esc(q[0]).replace(/ \/ /g," <span style=\"color:#e9a9bf\">/</span> ")}</blockquote><figcaption>— ${esc(q[1])}, <cite>${esc(q[2])}</cite></figcaption>`}
 
+// Kleine Erklärungen (Fragezeichen)
+const HELP={
+ inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
+ outS:"Hier steht deine Anleitung auf Deutsch. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Texte, die keine Anweisungen sind (zum Beispiel die Materialliste), bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
+ cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert.",
+ glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Suchfeld findest du ein bestimmtes Wort schnell.",
+ szS:"Deine Maschenprobe weicht von der Anleitung ab? Trage ein, wie viele Maschen und Reihen auf 10 cm in der Anleitung und bei dir stehen. Dann rechnet die Seite die Maschen- und Reihenzahlen für dich um.",
+ ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
+ wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
+ faqS:"Antworten auf häufige Fragen und eine kurze Erklärung, wie die Seite funktioniert.",
+ lang:"Die Seite erkennt meistens selbst, in welcher Sprache die Anleitung geschrieben ist und ob sie zum Stricken oder Häkeln gehört. Liegt sie falsch, wähle es hier selbst aus."
+};
+const closeQ=()=>document.querySelectorAll(".q.open").forEach(x=>x.classList.remove("open"));
+function addHelp(parent,text){
+  if(!text)return;
+  const q=document.createElement("button");q.type="button";q.className="q";q.textContent="?";q.setAttribute("aria-label","Erklärung anzeigen");
+  const t=document.createElement("span");t.className="tip";t.setAttribute("role","tooltip");t.textContent=text;
+  q.onclick=e=>{e.preventDefault();e.stopPropagation();const o=q.classList.contains("open");closeQ();if(!o)q.classList.add("open")};
+  t.onclick=e=>{e.preventDefault();e.stopPropagation()};
+  parent.appendChild(q);parent.appendChild(t);
+}
+document.addEventListener("click",closeQ);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
+{const lab=document.querySelector(".opts label"),w=document.createElement("span");w.className="qw";lab.after(w);addHelp(w,HELP.lang)}
 // Einklappbare Boxen (Zustand wird gemerkt)
 {const OPEN={inS:1,outS:1,cntS:1,glS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
  document.querySelectorAll("main>section").forEach(sec=>{
   const h=sec.querySelector("h2"),d=document.createElement("details"),sm=document.createElement("summary"),kids=[...sec.childNodes];
-  h.innerHTML=h.innerHTML.replace(/^(\S+)\s+/,'<span class="ico">$1</span>');sm.appendChild(h);d.appendChild(sm);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
+  h.innerHTML=h.innerHTML.replace(/^(\S+)\s+/,'<span class="ico">$1</span>');sm.appendChild(h);d.appendChild(sm);addHelp(sm,HELP[sec.id]);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
   d.open=sec.id in UI?UI[sec.id]:!!OPEN[sec.id];
   d.ontoggle=()=>{UI[sec.id]=d.open;try{localStorage.setItem(KEY+"ui",JSON.stringify(UI))}catch{}};
  })}
