@@ -152,7 +152,7 @@ section>details>summary{position:relative}
       <option value="fr">Französisch</option>
       <option value="nl">Niederländisch</option>
     </select>
-    <select id="craft" aria-label="Stricken oder Häkeln"><option value="auto">Stricken/Häkeln: automatisch</option><option value="k">Stricken</option><option value="h">Häkeln</option></select>
+    <select id="craft" aria-label="Stricken oder Häkeln"><option value="auto">Stricken/Häkeln: automatisch</option><option value="k">Stricken</option><option value="h">Häkeln</option><option value="t">Tunesisch häkeln</option></select>
   </div>
   <p class="hint" id="ocr"></p>
   <p class="hint" id="det">Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein.</p>
@@ -289,6 +289,7 @@ section>details>summary{position:relative}
 
 <script>
 const CHANGES=[
+["5.2","11.10.2026","Wörterbuch stark erweitert: Brioche, Entrelac, Mosaikmuster, Tunesisch häkeln (neu wählbar), Zopfkreuzungen mit ausformulierter Anweisung, viele Anschläge und Abkettungen (Judys magischer Anschlag, isländisch, russisch …), Krokodilmasche, Filethäkeln, Spitzenarten, Formungsanweisungen und mehr, auch auf Französisch und Niederländisch."],
 ["5.1","11.10.2026","Kleine Fragezeichen mit Erklärungen an jedem Bereich. Verständlichere Überschriften („Original-Anleitung einfügen“, „Deine Anleitung auf Deutsch“, „Maschenprobe umrechnen“, „Wunsch oder Idee“)."],
 ["5.0","11.10.2026","Niederländisch als neue Sprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenangaben (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
 ["4.9","11.10.2026","Neues, ruhigeres Design (andere Hintergrundmotive als im Header, runde Haken, Symbol-Chips), Akzente werden beim Übersetzen ignoriert."],
@@ -312,7 +313,7 @@ const NUMF={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9
 // Allgemeine Wörter (zählen nicht für die Erkennung von Anweisungen): [Muster, Deutsch, Glossarname]
 const W=(a,e,t)=>a.map(([p,d,g])=>[p,d,g,e,t||"en","",1]);
 const GEN=[
-...W([["all","alle","all"],["both","beide","both"],["each","jede(r)","each"],["every","jede(r)","every"],["other","andere","other"],["last","letzte","last"],["first","erste","first"],["second","zweite","second"],["third","dritte","third"],["next","nächste","next"],["previous","vorherige","previous"],["following|foll\\.?","folgende","following"],["remaining|rem\\.?","übrige","remaining"],["same","gleiche","same"],["side","Seite","side"],["edge","Rand","edge"],["middle","Mitte","middle"],["before","vor","before"],["after","nach","after"],["over","über","over"],["between","zwischen","between"],["through","durch","through"],["onto","auf","onto"],["along","entlang","along"],["down","hinunter","down"],["left","links","left"],["right","rechts","right"],["alt(?:ernate(?:ly)?)?","abwechselnd","alt"],["tog","zusammen","tog"],["rev(?:erse)?","verkehrt","rev"],["wraps?","umschlingen","wrap"],["work(?:ed|ing)?","arbeiten","work"],["total(?: of)?","insgesamt","total"],["approx\\.?|approximately|about","ca.","approx"],["patt(?:ern)?","Muster","pattern"],["and","und","and"],["or","oder","or"],["with","mit","with"],["cont\\.?","weiterarbeiten","cont."],["for","für","for"],["using|use","verwenden","using"],["make|makes","arbeiten","make"],["piece","Teil","piece"],["measures?|measuring","misst","measures"]],"Allgemeines Wort"),
+...W([["all","alle","all"],["both","beide","both"],["each","jede(r)","each"],["every","jede(r)","every"],["other","andere","other"],["last","letzte","last"],["first","erste","first"],["second","zweite","second"],["third","dritte","third"],["next","nächste","next"],["previous","vorherige","previous"],["following|foll\\.?","folgende","following"],["remaining|rem\\.?","übrige","remaining"],["same","gleiche","same"],["side","Seite","side"],["edge","Rand","edge"],["middle","Mitte","middle"],["before","vor","before"],["after","nach","after"],["over","über","over"],["between","zwischen","between"],["through","durch","through"],["onto","auf","onto"],["along","entlang","along"],["down","hinunter","down"],["left","links","left"],["right","rechts","right"],["alt(?:ernate(?:ly)?)?","abwechselnd","alt"],["tog","zusammen","tog"],["rev(?:erse)?","verkehrt","rev"],["wraps?","umschlingen","wrap"],["work(?:ed|ing)?","arbeiten","work"],["total(?: of)?","insgesamt","total"],["approx\\.?|approximately|about","ca.","approx"],["patt(?:ern)?","Muster","pattern"],["and","und","and"],["or","oder","or"],["with","mit","with"],["cont\\.?","weiterarbeiten","cont."],["for","für","for"],["using","mit","using"],["use","verwenden","use"],["make|makes","arbeiten","make"],["piece","Teil","piece"],["measures?|measuring","misst","measures"]],"Allgemeines Wort"),
 ...W([["left front","linkes Vorderteil","left front"],["right front","rechtes Vorderteil","right front"],["back piece|back panel","Rückenteil","back piece"],["front piece|front panel","Vorderteil","front piece"],["sleeves?","Ärmel","sleeve"],["neckline","Halsausschnitt","neckline"],["neck(?:band)?","Hals / Halsblende","neck"],["armholes?","Armloch","armhole"],["shoulders?","Schulter(n)","shoulder"],["collar","Kragen","collar"],["button ?bands?","Knopfleiste","button band"],["buttonholes?","Knopfloch / Knopflöcher","buttonhole"],["yoke","Passe","yoke"],["heel","Ferse","heel"],["toe","Spitze (Fuß)","toe"],["gusset","Zwickel","gusset"],["thumb","Daumen","thumb"],["instep","Spann","instep"],["cuff","Bündchen","cuff"],["hem","Saum","hem"],["brim","Rand (Mütze)","brim"],["crown","Mützenkrone","crown"],["bust","Brustumfang","bust"],["waist","Taille","waist"],["hips?","Hüfte","hip"],["chest","Brust","chest"],["sizes?","Größe(n)","size"],["shaping","Formgebung","shaping"]],"Teil des Kleidungsstücks / Maß"),
 ...W([["yarn","Garn","yarn"],["skeins?","Strang / Knäuel","skein"],["balls?","Knäuel","ball"],["hanks?","Strang","hank"],["worsted","Worsted (mittelstark)","worsted"],["aran","Aran","aran"],["dk","DK (Double Knitting)","DK"],["chunky|bulky|super bulky","dick (Chunky / Bulky)","chunky"],["fingering|sock yarn|sock weight","Sockengarn (Fingering)","fingering"],["lace ?weight","Lace-Garn (sehr dünn)","lace weight"],["(\\d+)[- ]?ply",m=>`${m[1]}-fädig`,"4-ply"],["stitch markers?","Maschenmarkierer","stitch marker"],["markers?","Markierer","marker"],["(?:tapestry|yarn|darning|wool) needle","Wollnadel (Stopfnadel)","tapestry needle"],["needles?","Nadel(n)","needle"],["scissors","Schere","scissors"],["row counter","Reihenzähler","row counter"],["stitch holders?","Maschenraffer","stitch holder"],["waste yarn|scrap yarn","Hilfsfaden","waste yarn"],["safety pins?","Sicherheitsnadel","safety pin"],["(?:blocking|t) ?pins","Stecknadeln (zum Spannen)","blocking pins"],["crochet hook","Häkelnadel","crochet hook"],["hook size|needle size","Nadelstärke","hook size"],["hook","Häkelnadel","hook"],["buttons?","Knopf / Knöpfe","button"],["zipper","Reißverschluss","zipper"],["stitch gauge","Maschenprobe (Maschen)","stitch gauge"],["row gauge","Maschenprobe (Reihen)","row gauge"],["chart|legend|key","Strickschrift / Legende","chart / legend"]],"Material / Zubehör"),
 ...W([["seam","Naht","seam"],["mattress stitch","Matratzenstich","mattress stitch"],["whip ?stitch","Überwendlichstich","whipstitch"],["back ?stitch","Steppstich (Rückstich)","backstitch"],["sew (?:up|together|in)|sew","zusammennähen","sew"],["right sides? together|rst","rechte Seiten aufeinander","right sides together"],["wrong sides? together|wst","linke Seiten aufeinander","wrong sides together"]],"Zusammennähen / Fertigstellen"),
@@ -327,6 +328,15 @@ GEN.push(
 ...W([["linkervoorpand|linker voorpand","linkes Vorderteil","linkervoorpand"],["rechtervoorpand|rechter voorpand","rechtes Vorderteil","rechtervoorpand"],["voorpand","Vorderteil","voorpand"],["achterpand","Rückenteil","achterpand"],["mouwen|mouw","Ärmel","mouw"],["halsboord|halsrand|halsopening|halsgat|hals","Halsausschnitt / Halsblende","hals"],["kraag","Kragen","kraag"],["armsgat|armsgaten","Armloch","armsgat"],["schouders?","Schulter(n)","schouder"],["manchet","Bündchen (Ärmel)","manchet"],["zoom","Saum","zoom"],["knoopsgaten|knoopsgat","Knopfloch / Knopflöcher","knoopsgat"],["knoopsrand|knoopboord","Knopfleiste","knoopsrand"],["knopen|knoop","Knopf / Knöpfe","knoop"],["ritssluiting|rits","Reißverschluss","ritssluiting"],["passe","Passe","passe"],["kruin","Mützenkrone","kruin"],["hiel","Ferse","hiel"],["teen|tenen","Spitze (Fuß)","teen"],["wreef","Spann","wreef"],["voet","Fuß","voet"],["zool","Sohle","zool"],["duim","Daumen","duim"],["schacht","Schaft (Socke)","schacht"],["enkel","Knöchel","enkel"],["pols","Handgelenk","pols"],["muts","Mütze","muts"],["sjaal","Schal","sjaal"],["trui","Pullover","trui"],["vest","Strickjacke","vest"],["sokken|sok","Socke(n)","sok"],["wanten|want|handschoen(?:en)?","Fäustling(e) / Handschuh(e)","want"],["borstomtrek","Brustumfang","borstomtrek"],["taille","Taille","taille"],["heupomtrek|heup","Hüfte","heup"],["maten|maat","Größe(n)","maat"]],"Teil des Kleidungsstücks / Maß","nl"),
 ...W([["wol","Wolle","wol"],["katoen","Baumwolle","katoen"],["garen","Garn","garen"],["draad","Faden","draad"],["bollen|bol","Knäuel","bol"],["kluwen","Knäuel","kluwen"],["strengetje|streng","Strang","streng"],["breinaalden|breinaald","Stricknadel(n)","breinaald"],["rondbreinaalden|rondbreinaald|rondnaald","Rundstricknadel","rondbreinaald"],["sokkennaalden|naaldspel|naaldenspel","Nadelspiel","sokkennaalden"],["haaknaalden|haaknaald","Häkelnadel","haaknaald"],["stopnaald|wolnaald|tapijtnaald|garennaald","Wollnadel (Stopfnadel)","stopnaald"],["schaar","Schere","schaar"],["steekhouder|stekenhouder","Maschenraffer","steekhouder"],["rijenteller|rijteller","Reihenzähler","rijenteller"],["stekenmarkeerders?|markeerders?|merkdraad|merkertje","Maschenmarkierer","markeerder"],["veiligheidsspeld(?:en)?","Sicherheitsnadel","veiligheidsspeld"],["blokspelden|spelden","Stecknadeln","spelden"],["hulpdraad","Hilfsfaden","hulpdraad"],["stekenproef|proeflapje|steekproef|proef","Maschenprobe","stekenproef"],["telpatroon|werktekening|legenda|schema|diagram","Strickschrift / Legende","telpatroon"],["dun|fijn","dünn","dun"],["dik|extra dik","dick","dik"],["ogen|oogjes","Augen","ogen"],["naden|naad","Naht","naad"],["naaien","nähen","naaien"]],"Material / Zubehör","nl")
 );
+GEN.push(
+...W([["pockets?","Tasche(n)","pocket"],["pocket lining","Taschenbeutel","pocket lining"],["placket","Blende (Knopfleiste)","placket"],["slit","Schlitz","slit"],["ruffles?","Rüsche(n)","ruffle"],["frills?","Rüsche / Volant","frill"],["shawl collar","Schalkragen","shawl collar"],["turtle ?neck|roll ?neck","Rollkragen","turtleneck"],["hood","Kapuze","hood"],["cowl","Loop / Schlauchschal","cowl"],["shawl","Tuch","shawl"],["scarf","Schal","scarf"],["beanie|hat|cap","Mütze","hat"],["mittens?","Fäustling(e)","mitten"],["gloves?","Handschuh(e)","glove"],["socks?","Socke(n)","sock"],["blanket","Decke","blanket"],["cardigan","Strickjacke","cardigan"],["sweater|jumper|pullover","Pullover","sweater"],["fringes?","Fransen","fringe"],["tassels?","Quaste(n)","tassel"],["pom-?poms?","Bommel (Pompon)","pompom"],["drawstring","Kordelzug","drawstring"],["elastic","Gummiband","elastic"],["lining","Futter","lining"],["edging","Randabschluss","edging"],["borders?","Borte / Rand","border"],["tails?|yarn ends?","Fadenende(n)","tail"],["stitch pattern|stitch multiple","Maschenmuster","stitch pattern"],["row repeat","Reihenfolge-Wiederholung (Rapport)","row repeat"]],"Teil des Kleidungsstücks / Zubehör")
+);
+
+GEN.push(
+...W([["end|ends","Ende","end"],["bet","zwischen","bet"],["ea","jede(r)","ea"],["grps?|groups?","Gruppe(n)","group"],["lps?","Schlinge(n)","lp"],["opp","gegenüberliegend","opp"],["triangle shawl|triangular shawl","Dreieckstuch","triangle shawl"],["crescent shawl|crescent","Halbmondtuch","crescent shawl"],["pi shawl","Pi-Tuch (Kreistuch)","pi shawl"],["lace repeat","Lochmuster-Rapport","lace repeat"],["blocking wires","Spanndrähte","blocking wires"],["ear ?flaps?","Ohrenklappen","earflap"],["head","Kopf","head"],["body","Körper","body"],["arms?","Arm(e)","arm"],["legs?","Bein(e)","leg"],["ears?","Ohr(en)","ear"],["snout|muzzle","Schnauze","snout"],["nose","Nase","nose"],["face","Gesicht","face"],["limbs","Gliedmaßen","limbs"],["embroider(?:ed|ing)?","sticken","embroider"],["sew on|attach","annähen","sew on"]],"Allgemeines Wort / Amigurumi-Teil")
+);
+const NOUN={cluster:"Büschel",bobble:"Noppe",puff:"Puffmasche",popcorn:"Popcornmasche",shell:"Muschel",fan:"Fächer"};
+const frh=s=>({ms:"fM",mc:"Km",b:"Stb","mi-b":"hStb",db:"DStb",tb:"Dreifach-Stb"})[s.toLowerCase()]||"M";
 const V=[...GEN,
 
 // ---- Stricken EN ----
@@ -351,8 +361,6 @@ const V=[...GEN,
 ["m1l","1 M aus dem Querfaden aufnehmen (links verschränkt)","m1l","Linksneigende Zunahme","en"],
 ["m1r","1 M aus dem Querfaden aufnehmen (rechts verschränkt)","m1r","Rechtsneigende Zunahme","en"],
 ["m1","1 M aus dem Querfaden aufnehmen","m1","Zunahme aus dem Querfaden","en"],
-["c(\\d+)f",m=>`${m[1]} M Zopf (Zopfnadel vor die Arbeit)`,"c4f","Zopf, Hilfsnadel vor der Arbeit","en"],
-["c(\\d+)b",m=>`${m[1]} M Zopf (Zopfnadel hinter die Arbeit)`,"c4b","Zopf, Hilfsnadel hinter der Arbeit","en"],
 ["cast on|co","anschlagen","co","Maschen anschlagen","en"],
 ["bind off|cast off|bo","abketten","bo","Maschen abketten","en"],
 ["stockinette stitch|stockinette|st st|stst","glatt rechts","st st","Rechts auf Hinreihe, links auf Rückreihe","en"],
@@ -483,7 +491,7 @@ const V=[...GEN,
 ["careful not to twist|without twisting","ohne zu verdrehen","not to twist","Ohne die Arbeit zu verdrehen","en"],
 ["provisional(?:ly)? cast[- ]?on|provisional co|prov\\.? co","provisorischer Anschlag","provisional cast on","Provisorischer Anschlag (später auflösbar)","en"],
 ["long[- ]tail cast[- ]?on|ltco","Kreuzanschlag (Long-Tail)","long-tail cast on","Doppelfaden- bzw. Kreuzanschlag","en"],
-["cable cast[- ]?on","Strickanschlag (Cable Cast-On)","cable cast on","Anschlag mit der Nadel, Maschen dazwischen aufnehmen","en"],
+["cable cast[- ]?on","Zopfanschlag (Cable Cast-On)","cable cast on","Anschlag mit der Nadel, Maschen dazwischen aufnehmen","en"],
 ["knitted cast[- ]?on","gestrickter Anschlag","knitted cast on","Gestrickter Anschlag","en"],
 ["(?:backward[- ]loop|e-?wrap) cast[- ]?on|backward loop","Schlingenanschlag (aufschlingen)","backward loop cast on","Schlingenanschlag","en"],
 ["tubular cast[- ]?on","Schlauchanschlag","tubular cast on","Elastischer Schlauchanschlag","en"],
@@ -509,7 +517,6 @@ const V=[...GEN,
 ["cables?","Zopf/Zöpfe","cable","Zopfmuster","en","k"],
 ["rt|right twist","Rechtskreuzung (2 M)","RT","Zwei Maschen nach rechts kreuzen","en","k"],
 ["lt|left twist","Linkskreuzung (2 M)","LT","Zwei Maschen nach links kreuzen","en","k"],
-["(\\d) ?/ ?(\\d) ?(rc|lc)",m=>`Zopf ${m[1]}/${m[2]} nach ${/rc/i.test(m[3])?"rechts":"links"}`,"2/2 RC","Zopf mit Kreuzung nach rechts (RC) bzw. links (LC)","en","k"],
 ["mb|make bobble|bobble","Noppe","MB","Noppe (Bobble) arbeiten","en"],
 ["fair ?isle|stranded colou?rwork|colou?rwork","Mehrfarbenstricken (Jacquard)","fair isle","Mehrfarbiges Muster, Fäden mitführen","en","k"],
 ["intarsia","Intarsia","intarsia","Farbflächen mit getrennten Knäueln","en","k"],
@@ -604,7 +611,8 @@ const V=[...GEN,
 ["markeerder (?:overhalen|verplaatsen|overzetten)","Markierer umhängen","markeerder overhalen","Maschenmarkierer umhängen","nl"],
 ["markeerder verwijderen","Markierer entfernen","markeerder verwijderen","Maschenmarkierer entfernen","nl"],
 ["vingeropzet|duimopzet|dubbele opzet","Kreuzanschlag (Long-Tail)","vingeropzet","Doppelfaden- bzw. Kreuzanschlag","nl"],
-["kabelopzet|gebreide opzet","Strickanschlag (gestrickter Anschlag)","kabelopzet","Gestrickter Anschlag","nl","k"],
+["kabelopzet","Zopfanschlag (Cable Cast-On)","kabelopzet","Zopfanschlag: Maschen zwischen den Maschen aufnehmen","nl","k"],
+["gebreide opzet","gestrickter Anschlag","gebreide opzet","Aufgestrickter Anschlag","nl","k"],
 ["tijdelijke opzet|provisorische opzet|provisch opzet","provisorischer Anschlag","tijdelijke opzet","Provisorischer Anschlag","nl"],
 ["buisopzet|elastische opzet|italiaanse opzet","elastischer Anschlag (Schlauch)","buisopzet","Elastischer Anschlag","nl"],
 ["maaisteek|maasteek|kitchener(?:steek)?|mazen aan elkaar zetten","Maschenstich (Kitchener-Stich)","maaisteek","Maschen unsichtbar zusammennähen","nl","k"],
@@ -718,6 +726,351 @@ const V=[...GEN,
 ["verkeerde kanten op elkaar","linke Seiten aufeinander","verkeerde kanten op elkaar","Linke Seiten aufeinanderlegen","nl"],
 ["(\\d+)(?:ste|de|e)\\b",m=>m[1]+".","1e","Ordnungszahl","nl"],
 ["(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)",m=>String(NUMN[fold(m[1].toLowerCase())]||m[1]),"twee","Zahlwort (een bis twaalf)","nl"],
+// ===== v5.2: Nischentechniken Englisch =====
+// -- Brioche
+["brkyobrk|brk-yo-brk","Brioche-Zunahme: brk, Umschlag, brk in dieselbe M (2 M zugenommen)","brkyobrk","Brioche-Zunahme: aus 1 Masche 3 Maschen","en","k"],
+["br4st ?inc|brioche 4 ?st(?:itch)? inc(?:rease)?","Brioche-Zunahme um 4 M","br4st inc","Brioche-Zunahme aus 1 Masche 5 Maschen","en","k"],
+["brlsl ?dec|bsk2p|brsk2p","linksgeneigte Brioche-Abnahme (1 M abheben, 2 Brioche-M zusammenstr., abgehobene M überziehen)","brLsl dec","Linksgeneigte Brioche-Doppelabnahme","en","k"],
+["brrsl ?dec","rechtsgeneigte Brioche-Abnahme","brRsl dec","Rechtsgeneigte Brioche-Doppelabnahme","en","k"],
+["brk3tog|bk3tog","3 Brioche-M mit ihren Umschlägen re zusammenstr.","bk3tog","Rechtsgeneigte Brioche-Abnahme über 3 Maschen","en","k"],
+["brk2tog|bk2tog","2 Brioche-M mit ihren Umschlägen re zusammenstr.","brk2tog","Brioche-Abnahme: Masche samt Umschlag zusammenstricken","en","k"],
+["brp2tog|bp2tog","2 Brioche-M mit ihren Umschlägen li zusammenstr.","brp2tog","Brioche-Abnahme links","en","k"],
+["brsssk","3 Brioche-M einzeln abheben, re verschränkt zusammenstr.","brsssk","Linksgeneigte Brioche-Abnahme über 3 Maschen","en","k"],
+["brssk","2 Brioche-M einzeln abheben, re verschränkt zusammenstr.","brssk","Linksgeneigte Brioche-Abnahme","en","k"],
+["brk|bark","Brioche re (M mit Umschlag re stricken)","brk","Brioche-Rechtsmasche (bark)","en","k"],
+["brp|burp","Brioche li (M mit Umschlag li stricken)","brp","Brioche-Linksmasche (burp)","en","k"],
+["yf ?sl1yo|yfsl1yo","Faden nach vorn, 1 M abheben, Umschlag","yfsl1yo","Brioche-Abhebemasche mit Umschlag","en","k"],
+["sl1yof","1 M abheben, Umschlag nach vorn","sl1yof","Brioche-Abhebemasche (Faden vorn)","en","k"],
+["sl1yob","1 M abheben, Umschlag nach hinten","sl1yob","Brioche-Abhebemasche (Faden hinten)","en","k"],
+["sl2yo","2 M samt Umschlag abheben, Umschlag","sl2yo","Zwei Maschen mit Umschlag abheben","en","k"],
+["sl1yo","1 M abheben, Umschlag","sl1yo","Brioche-Abhebemasche: abheben und Umschlag über die Masche legen","en","k"],
+["(?:two|2)[- ]colou?r brioche","zweifarbiges Brioche","two-color brioche","Brioche mit zwei Farben","en","k"],
+["brioche","Brioche (Patentmuster)","brioche","Brioche-Muster: Patentmuster mit Umschlägen","en","k"],
+["slide work(?: to (?:the )?(?:other|opposite) end(?: of (?:the )?needle)?)?","Arbeit zum anderen Nadelende schieben","slide work","Zweifarbiges Brioche: Arbeit zurückschieben statt wenden","en","k"],
+["(?:light|dark) colou?r",m=>/light/i.test(m[0])?"helle Farbe":"dunkle Farbe","light / dark color","Helle bzw. dunkle Farbe (LC/DC)","en"],
+// -- Anschläge, Abkettungen, Fäden
+["judy'?s magic cast[- ]?on|jmco","Judys magischer Maschenanschlag","Judy's magic cast on","Unsichtbarer Anschlag in der Mitte, z. B. für Socken von der Spitze aus","en","k"],
+["turkish cast[- ]?on","türkischer Maschenanschlag","turkish cast on","Geschlossener Anschlag um zwei Nadeln","en","k"],
+["figure[- ]?(?:8|eight) cast[- ]?on","Achter-Anschlag (Figure-8)","figure-8 cast on","Geschlossener Anschlag um zwei Nadeln in Achterform","en","k"],
+["magic loop","Magic-Loop-Technik (lange Rundstricknadel)","magic loop (stricken)","Runden stricken mit einer langen Rundstricknadel und herausgezogener Schlinge","en","k"],
+["(?:german twisted|old norwegian)(?: cast[- ]?on)?","norwegischer Kreuzanschlag (elastisch)","german twisted cast on","Elastische Variante des Kreuzanschlags","en","k"],
+["italian cast[- ]?on","italienischer Anschlag","italian cast on","Elastischer Anschlag für Rippenmuster","en","k"],
+["channel island cast[- ]?on","Channel-Islands-Anschlag","channel island cast on","Verzierter, fester Anschlag","en","k"],
+["garter tab(?: cast[- ]?on)?","Garter-Tab-Anschlag (kraus rechtes Dreieck)","garter tab cast on","Kraus rechter Beginn, z. B. für Dreieckstücher","en","k"],
+["(?:pinhole|magic ring) cast[- ]?on","Fadenring-Anschlag (Pinhole)","pinhole cast on","Anschlag um einen Fadenring, z. B. für Mützenkrone","en","k"],
+["m[öo]bius cast[- ]?on","Möbius-Anschlag","mobius cast on","Anschlag für Möbius-Schals","en","k"],
+["alternating cast[- ]?on","Wechselanschlag","alternating cast on","Anschlag für Rippenmuster","en","k"],
+["crochet(?:ed)? (?:provisional )?cast[- ]?on","provisorischer Anschlag mit der Häkelnadel","crochet cast on","Provisorischer Anschlag mit Hilfsfaden","en","k"],
+["russian bind[- ]?off","russisch abketten","russian bind off","Elastisches Abketten: Maschen stricken, zurückheben und zusammenstricken","en","k"],
+["icelandic bind[- ]?off","isländisch abketten","icelandic bind off","Elastisches Abketten mit seilartiger Kante","en","k"],
+["(?:ez'?s |elizabeth zimmermann'?s )?sewn bind[- ]?off","genähte Abkettung (mit Wollnadel)","sewn bind off","Genähtes, sehr elastisches Abketten","en","k"],
+["jeny'?s (?:surprisingly )?stretchy (?:bind|cast)[- ]?off|jssbo","Jenys elastisches Abketten (JSSBO)","JSSBO","Sehr elastisches Abketten mit Umschlägen","en","k"],
+["jeny'?s (?:surprisingly )?stretchy (?:slip ?knot )?cast[- ]?on","Jenys elastischer Anschlag","Jeny's stretchy cast on","Sehr elastischer Anschlag","en","k"],
+["jeny'?s interlock bind[- ]?off","Jenys Interlock-Abkettung","Jeny's interlock bind off","Genähte Abkettung, spiegelbildlich passend zum Anschlag","en","k"],
+["lori'?s twisted bind[- ]?off","Loris verdrehtes Abketten","Lori's twisted bind off","Elastisches Abketten ohne Aufrollen","en","k"],
+["suspended bind[- ]?off","Abketten mit hängender Masche (Suspended)","suspended bind off","Lockeres Abketten","en","k"],
+["picot (?:bind[- ]?off|cast[- ]?on)","Picot-Abketten bzw. -Anschlag","picot bind off","Abketten bzw. Anschlag mit kleinen Zäckchen","en","k"],
+["crochet(?:ed)? bind[- ]?off","mit der Häkelnadel abketten","crochet bind off","Locker abketten mit der Häkelnadel","en","k"],
+["i-?cord bind[- ]?off","I-Cord-Abkettung","i-cord bind off","Abketten mit angestrickter Schnur","en","k"],
+["(?:yarn[- ]?over|yo) bind[- ]?off","Abketten mit Umschlägen","yarn over bind off","Locker abketten mit Umschlägen","en","k"],
+["decrease bind[- ]?off","Abketten mit Abnahmen","decrease bind off","Abketten durch Zusammenstricken","en","k"],
+["purl(?:wise)? bind[- ]?off","links abketten","purl bind off","Linke Maschen abketten","en","k"],
+["knit(?:wise)? bind[- ]?off","rechts abketten","knit bind off","Rechte Maschen abketten","en","k"],
+["russian join","russische Fadenverbindung","russian join","Fäden verbinden: Faden in sich selbst einfädeln","en","k"],
+["magic knot|invisible knot","magischer Knoten (unsichtbare Fadenverbindung)","magic knot","Unsichtbares Verbinden zweier Fäden","en"],
+["spit ?splice","Fäden verfilzen (Spleißen)","spit splice","Wollfäden durch Reibung und Feuchtigkeit verbinden","en"],
+["(?:join|attach|add) (?:in )?(?:a )?(?:new |the )?(?:ball|yarn|skein)","neuen Faden ansetzen","join new yarn","Neuen Faden anknüpfen","en"],
+["(?:leave|leaving) (?:a )?(?:long |short )?(?:yarn )?tail","Fadenende lassen","leave a tail","Ein Fadenende zum Vernähen lassen","en"],
+// -- Muster und Techniken (Stricken)
+["mosaic(?: knitting| pattern| stitch)?|slip[- ]stitch (?:colou?rwork|knitting|pattern)","Mosaikmuster (Hebemaschenmuster)","mosaic knitting","Mehrfarbiges Muster aus abgehobenen Maschen","en","k"],
+["(?:sl|slip) ?(\\d*) ?(?:wyif|wyib|with yarn in front|with yarn in back|yf|yb)",m=>`${m[1]||1} M abheben, Faden ${/wyif|in front|yf/i.test(m[0])?"vor":"hinter"} der Arbeit`,"sl1 wyif","Masche abheben, Faden vor bzw. hinter der Arbeit","en","k"],
+["(?:sl|slip) ?(\\d*) ?(?:kwise|knitwise)|sl ?(\\d*)k\\b",m=>`${m[1]||m[2]||1} M wie zum Rechtsstricken abheben`,"sl1 kwise","Masche wie zum Rechtsstricken abheben","en","k"],
+["(?:sl|slip) ?(\\d*) ?(?:pwise|purlwise)|sl ?(\\d*)p\\b",m=>`${m[1]||m[2]||1} M wie zum Linksstricken abheben`,"sl1 pwise","Masche wie zum Linksstricken abheben","en","k"],
+["linen stitch|linen st","Leinenstich (Hebemaschenmuster)","linen stitch (stricken)","Abwechselnd rechte und abgehobene Maschen, ergibt gewebte Optik","en","k"],
+["basket ?weave(?: stitch)?|basket stitch","Korbmuster","basketweave","Korbmuster aus rechten und linken Maschen","en","k"],
+["waffle(?: stitch)?","Waffelmuster","waffle stitch (stricken)","Waffelmuster aus rechten und linken Maschen","en","k"],
+["honeycomb(?: stitch)?","Wabenmuster","honeycomb","Wabenmuster","en"],
+["chevron|ripple","Zickzackmuster (Chevron / Wellenmuster)","chevron","Zickzack- bzw. Wellenmuster","en"],
+["feather and fan|fan and feather|old shale|shell lace","Muschelmuster (Feather and Fan)","feather and fan","Muschel-/Fächermuster mit Zu- und Abnahmen","en","k"],
+["horseshoe(?: lace| pattern)?","Hufeisenmuster","horseshoe lace","Hufeisenförmiges Lochmuster","en","k"],
+["diamond(?: pattern| stitch)?","Rautenmuster","diamond pattern","Rautenmuster","en"],
+["eye of (?:the )?partridge(?: stitch)?","Rebhuhnauge (Rebhuhnaugen-Muster)","eye of partridge","Hebemaschenmuster mit Rebhuhnaugen-Optik","en","k"],
+["bird'?s ?eye(?: stitch)?","Vogelaugenmuster","bird's eye","Vogelaugenmuster","en","k"],
+["broken rib","gebrochenes Rippenmuster","broken rib","Rippenmuster mit versetzten Reihen","en","k"],
+["half[- ]?(?:fisherman'?s|fisherman) rib|half[- ]?brioche","Halbpatent","half fisherman's rib","Halbpatent","en","k"],
+["fisherman'?s rib|english rib","Patentmuster (Fisherman's Rib)","fisherman's rib","Patentmuster","en","k"],
+["shaker rib","Shaker-Rippe","shaker rib","Dicke, elastische Rippe","en","k"],
+["twisted rib|ktbl rib","verschränktes Rippenmuster","twisted rib","Rippenmuster mit verschränkten Maschen","en","k"],
+["slipped? stitch rib","Rippenmuster mit abgehobenen Maschen","slip stitch rib","Rippenmuster mit Hebemaschen","en","k"],
+["drop(?:ped)? (?:st|stitch(?:es)?)|drop a st(?:itch)?","Masche fallen lassen","drop stitch","Masche absichtlich fallen lassen","en","k"],
+["ladder (?:down|st(?:itch)?)","bis zum Anschlag auflaufen lassen","ladder down","Fallmasche bis zur Kante auflaufen lassen","en","k"],
+["lifelines?","Sicherungsfaden (Lifeline)","lifeline","Hilfsfaden zum Zurückgehen bei Fehlern","en","k"],
+["tink(?:ing)?","Masche für Masche zurückstricken (tinken)","tink","Reihe Masche für Masche wieder aufziehen","en","k"],
+["frog(?:ging)?|rip(?:ped)? out","aufribbeln","frog","Arbeit wieder aufziehen","en"],
+["nupps?","Nupp (estnische Noppe)","nupp","Estnische Noppe aus mehreren Umschlägen","en","k"],
+["kyok","1 re, Umschlag, 1 re in dieselbe M (Zunahme)","kyok","Zunahme: rechts, Umschlag, rechts in dieselbe Masche","en","k"],
+["kll","linke Zunahme aus der Masche darunter (KLL)","kll","Linksgeneigte Zunahme aus der Vorreihe","en","k"],
+["krl","rechte Zunahme aus der Masche darunter (KRL)","krl","Rechtsgeneigte Zunahme aus der Vorreihe","en","k"],
+["llp(?:i)?|lli ?p|pll(?:i)?","linke Zunahme (links gestrickt, LLIP)","llip","Linke Zunahme auf der Rückreihe","en","k"],
+["rlp(?:i)?|rli ?p|plr(?:i)?","rechte Zunahme (links gestrickt, RLIP)","rlip","Rechte Zunahme auf der Rückreihe","en","k"],
+["bar inc(?:rease)?","Zunahme aus dem Querfaden","bar increase","Zunahme aus dem Querfaden","en","k"],
+["(?:k|knit) (?:into )?(?:the )?front and back(?: of (?:the )?(?:next )?(?:st|stitch))?","1 M re aus Vorder- und Rückglied","knit into front and back","Zunahme aus einer Masche","en","k"],
+["ksp","1 re, zurück auf die linke Nadel, nächste M überziehen","ksp","Rechtsgeneigte Abnahme","en","k"],
+["pnso","nächste M überziehen","pnso","Nächste Masche überziehen","en","k"],
+["sspp2?","2 M abheben, 1 li, 2 abgehobene M überziehen","sspp2","Mittige Doppelabnahme auf der Rückreihe","en","k"],
+["wpi","Fadenwicklungen pro Zoll (WPI)","wpi","Garnstärke durch Aufwickeln bestimmen","en"],
+["short row ?(?:heel|shaping)|short[- ]row heel","Ferse mit verkürzten Reihen","short row heel","Ferse, die mit verkürzten Reihen geformt wird","en","k"],
+["japanese short rows?","japanische verkürzte Reihen","Japanese short rows","Verkürzte Reihen mit Markierfaden","en","k"],
+["shadow wraps?","Schattenumschläge (verkürzte Reihen)","shadow wrap","Verkürzte Reihen mit Umschlag statt Wrap","en","k"],
+["afterthought (?:heel|pocket)|peasant heel","nachträglich gestrickte Ferse bzw. Tasche","afterthought heel","Ferse oder Tasche wird nach dem Stück gestrickt","en","k"],
+["boomerang heel|bumerang heel","Bumerangferse","boomerang heel","Ferse mit Zunahmen und verkürzten Reihen","en","k"],
+["thumb gusset","Daumenkeil","thumb gusset","Zuwachs für den Daumen","en","k"],
+["toe decreases?","Spitzenabnahmen","toe decreases","Abnahmen an der Fußspitze","en","k"],
+["latvian braid","lettischer Zopf (Latvian Braid)","latvian braid","Geflochtene Kante aus zwei Farben","en","k"],
+["estonian braid|vikkel","estnischer Zopf (Vikkel)","estonian braid","Estnische Flechtkante","en","k"],
+["corrugated rib","Corrugated Rib (zweifarbiges Rippenmuster)","corrugated rib","Rippenmuster mit zwei Farben","en","k"],
+["double[- ]?knitting","Doubleface-Stricken","double knitting","Doppelseitiges Stricken mit zwei Lagen","en","k"],
+["floats?","Flottierfäden (Spannfäden)","float","Fäden, die auf der Rückseite mitgeführt werden","en","k"],
+["catch(?:ing)? (?:the )?floats?","Flottierfäden einbinden","catch floats","Lange Spannfäden festhalten","en","k"],
+["bobbins?","Garnspulen","bobbin","Garnspule für Intarsia","en","k"],
+["entrelac","Entrelac (Flechtmuster)","entrelac","Flechtmuster aus Rechtecken und Dreiecken","en","k"],
+["(?:base|end|side) triangles?","Dreiecke (Entrelac)","entrelac triangle","Basis-, Seiten- bzw. Abschlussdreieck","en","k"],
+["(?:left|right)[- ]leaning rectangle","Rechteck (Entrelac, nach links/rechts geneigt)","entrelac rectangle","Entrelac-Rechteck","en","k"],
+["in the round|in rnds","in Runden","in the round","Im Rundstrick arbeiten","en"],
+["back and forth|flat","in Reihen (hin und zurück)","back and forth","In Reihen hin und zurück arbeiten","en"],
+["seamless","nahtlos","seamless","Ohne Nähte gearbeitet","en"],
+["top[- ]down","von oben nach unten","top-down","Von oben nach unten arbeiten","en"],
+["bottom[- ]up","von unten nach oben","bottom-up","Von unten nach oben arbeiten","en"],
+["toe[- ]up","von der Spitze aus (Toe-up)","toe-up","Socken von der Spitze zum Bündchen","en"],
+["cuff[- ]down","vom Bündchen aus (Cuff-down)","cuff-down","Socken vom Bündchen zur Spitze","en"],
+["sideways|side[- ]to[- ]side","in Querrichtung","sideways","Quer gearbeitet","en"],
+["raglan","Raglan","raglan","Raglanform","en"],
+["saddle shoulder","Sattelschulter","saddle shoulder","Sattelschulter","en"],
+["drop shoulder","überschnittene Schulter","drop shoulder","Überschnittene (tiefe) Schulter","en"],
+["set-?in sleeve","eingesetzter Ärmel","set-in sleeve","Eingesetzter Ärmel","en"],
+["sleeve cap","Ärmelkugel","sleeve cap","Ärmelkugel","en"],
+["(?:bust )?darts?","Abnäher","dart","Abnäher (verkürzte Reihen)","en"],
+["(?:bust|waist|neck|shoulder|armhole) shaping","Formgebung (Brust/Taille/Hals/Schulter/Armloch)","shaping (Bereich)","Formung des jeweiligen Bereichs","en"],
+// -- Kabel (Zopfkreuzungen), jetzt mit ausformulierter Anweisung
+["c(\\d+)f",m=>{const h=Math.floor(m[1]/2);return `${h} M auf Zopfnadel vor die Arbeit legen, ${h} M re, dann ${h} M re von der Zopfnadel`},"c4f","Zopf nach links: Hilfsnadel vor der Arbeit","en","k"],
+["c(\\d+)b",m=>{const h=Math.floor(m[1]/2);return `${h} M auf Zopfnadel hinter die Arbeit legen, ${h} M re, dann ${h} M re von der Zopfnadel`},"c4b","Zopf nach rechts: Hilfsnadel hinter der Arbeit","en","k"],
+["t3b|cr3r","1 M auf Zopfnadel hinter die Arbeit legen, 2 M re, dann 1 M li von der Zopfnadel","t3b","Zopfkreuzung mit linker Masche nach rechts","en","k"],
+["t3f|cr3l","2 M auf Zopfnadel vor die Arbeit legen, 1 M li, dann 2 M re von der Zopfnadel","t3f","Zopfkreuzung mit linker Masche nach links","en","k"],
+["t4b|cr4r","2 M auf Zopfnadel hinter die Arbeit legen, 2 M re, dann 2 M li von der Zopfnadel","t4b","Zopfkreuzung mit 2 linken Maschen nach rechts","en","k"],
+["t4f|cr4l","2 M auf Zopfnadel vor die Arbeit legen, 2 M li, dann 2 M re von der Zopfnadel","t4f","Zopfkreuzung mit 2 linken Maschen nach links","en","k"],
+["(\\d+) ?/ ?(\\d+) ?(rc|lc|rpc|lpc)",m=>{const X=+m[1],Y=+m[2],t=m[3].toLowerCase();if(t==="rc")return `${Y} M auf Zopfnadel hinter die Arbeit legen, ${X} M re, dann ${Y} M re von der Zopfnadel`;if(t==="lc")return `${X} M auf Zopfnadel vor die Arbeit legen, ${Y} M re, dann ${X} M re von der Zopfnadel`;if(t==="rpc")return `${Y} M auf Zopfnadel hinter die Arbeit legen, ${X} M re, dann ${Y} M li von der Zopfnadel`;return `${X} M auf Zopfnadel vor die Arbeit legen, ${Y} M li, dann ${X} M re von der Zopfnadel`},"2/2 RC","Zopfkreuzung: RC = nach rechts, LC = nach links, RPC/LPC = mit linken Maschen","en","k"],
+// -- Anweisungen
+["hold (?:in|at|to) back|hold to the back|hold behind","hinter der Arbeit halten","hold in back","Hilfsnadel hinter der Arbeit halten","en"],
+["hold (?:in|at|to) front|hold to the front","vor der Arbeit halten","hold in front","Hilfsnadel vor der Arbeit halten","en"],
+["(?:place|put|slip|move|transfer) (?:the )?(?:\\d+ )?(?:remaining )?(?:sts?|stitches) (?:on|onto|to) (?:a )?(?:stitch )?holder|place on holder|put on hold|leave (?:the )?(?:remaining )?(?:sts?|stitches )?on (?:a )?holder","M auf Maschenraffer stilllegen","place on holder","Maschen auf einem Raffer oder Hilfsfaden ruhen lassen","en"],
+["bring (?:the )?yarn (?:to (?:the )?)?(?:front|forward)","Faden nach vorn holen","bring yarn to front","Faden vor die Arbeit legen","en"],
+["bring (?:the )?yarn (?:to (?:the )?)?back","Faden nach hinten legen","bring yarn to back","Faden hinter die Arbeit legen","en"],
+["drop (?:the )?(?:working )?yarn","Faden fallen lassen","drop yarn","Faden loslassen","en"],
+["(?:thread|pull|draw|pass) (?:the )?(?:yarn )?tail through (?:the )?(?:remaining |live )?(?:sts?|stitches)","Fadenende durch die restlichen M ziehen","thread tail through sts","Mützenspitze zuziehen","en"],
+["(?:pull|draw) (?:tight|snug)|cinch(?: closed)?","festziehen","pull tight","Fest anziehen","en"],
+["gather (?:the )?(?:remaining )?(?:sts?|stitches)","restliche M zusammenziehen","gather stitches","Restliche Maschen zusammenziehen","en"],
+["rep(?:eat)? (?:the )?(?:last )?(\\d+) (rows?|rnds?|rounds?)",m=>`${/last/i.test(m[0])?"die letzten ":""}${m[1]} ${/^r(?:nd|ou)/i.test(m[2])?"Runden":"Reihen"} wiederholen`,"repeat last n rows","Die letzten n Reihen/Runden wiederholen","en"],
+["(?:once|one time) more|one more time","noch einmal","once more","Noch einmal","en"],
+["again","erneut","again","Wieder / erneut","en"],
+["(?:bind|cast) off (\\d+) (?:sts?|stitches) at (?:the )?(?:beg(?:inning)?|start) of (?:the )?next (\\d+) (rows?|rnds?)",m=>`${m[1]} M am Anfang der nächsten ${m[2]} ${/rnd/i.test(m[3])?"Runden":"Reihen"} abketten`,"bind off n sts at beginning of next n rows","Maschen am Reihenanfang abketten (Formung)","en"],
+["(?:bind|cast) off (\\d+) (?:sts?|stitches) at (?:the )?(?:beg(?:inning)?|start) of (?:the )?next (?:row|rnd|round)",m=>`${m[1]} M am Anfang der nächsten Reihe abketten`,"bind off n sts at beginning of next row","Maschen am Reihenanfang abketten","en"],
+["cast on (\\d+) (?:sts?|stitches) at (?:the )?(?:beg(?:inning)?|start) of (?:the )?next (\\d+) (rows?|rnds?)",m=>`${m[1]} M am Anfang der nächsten ${m[2]} ${/rnd/i.test(m[3])?"Runden":"Reihen"} zusätzlich anschlagen`,"cast on n sts at beginning of next n rows","Maschen am Reihenanfang zunehmen (Formung)","en"],
+["(?:bind|cast) off all (?:sts?|stitches)|(?:bind|cast) off (?:the )?remaining (?:sts?|stitches)","alle M abketten","bind off all sts","Alle Maschen abketten","en"],
+["(?:bind|cast) off (\\d+) (?:sts?|stitches)",m=>`${m[1]} M abketten`,"bind off n sts","n Maschen abketten","en"],
+["cast on (\\d+) (?:sts?|stitches)",m=>`${m[1]} M anschlagen`,"cast on n sts","n Maschen anschlagen","en"],
+["(?:inc(?:rease)?|dec(?:rease)?) (\\d+) (?:sts?|stitches)(?: evenly(?: spaced)?(?: across)?)?",m=>`${m[1]} M ${/evenly/i.test(m[0])?"gleichmäßig verteilt ":""}${/^inc/i.test(m[0])?"zunehmen":"abnehmen"}`,"inc n sts evenly","n Maschen (gleichmäßig verteilt) zu- bzw. abnehmen","en"],
+["(?:work|make) (?:a )?buttonholes?","Knopfloch arbeiten","make buttonhole","Knopfloch arbeiten","en"],
+["buttonhole row","Knopflochreihe","buttonhole row","Reihe mit Knopflöchern","en"],
+["picot hem","Picot-Saum","picot hem","Saum mit Zäckchen","en"],
+["(?:rolled|turned) hem|stockinette roll","Rollrand / eingeschlagener Saum","rolled hem","Rollender Rand aus glatt rechts","en"],
+["scallop(?:ed)?(?: edge)?","Zackenkante (Bogenkante)","scallop","Bogen- bzw. Zackenkante","en"],
+// -- Häkeln: Muster und Techniken
+["crocodile(?: stitch| st)?|croc st","Krokodilmasche","crocodile stitch","Schuppenmuster aus dicht gesetzten Stäbchen","en","h"],
+["lemon peel(?: stitch)?","Lemon-Peel-Muster (fM und Stb im Wechsel)","lemon peel stitch","Strukturmuster aus festen Maschen und Stäbchen","en","h"],
+["suzette(?: stitch)?|thicket stitch","Suzette-Muster (fM und Stb in dieselbe M)","suzette stitch","Dichtes Strukturmuster aus fM und Stb","en","h"],
+["alpine(?: stitch)?","Alpine-Muster (Stb im Wechsel mit Relief-Stb)","alpine stitch","Reliefmuster mit Stäbchen","en","h"],
+["waffle(?: stitch)?","Waffelmuster (Relief-Stäbchen)","waffle stitch (häkeln)","Waffelmuster aus Relief- und normalen Stäbchen","en","h"],
+["star(?: stitch)?|marguerite|daisy stitch","Sternmasche (Marguerite)","star stitch","Sternförmige Masche aus mehreren Schlingen","en","h"],
+["catherine'?s? wheel|harlequin","Katharinenrad (Catherine Wheel)","catherine wheel","Radförmiges Büschelmuster","en","h"],
+["camel(?: stitch)?","Camel Stitch (hStb ins hintere Maschenglied)","camel stitch","Halbes Stäbchen ins dritte Maschenglied, ergibt Rippenoptik","en","h"],
+["spike(?: stitch| st)?","tief gestochene feste Masche (tfM)","spike stitch","Feste Masche, in eine tiefer liegende Reihe gestochen","en","h"],
+["(?:linen|moss) (?:stitch|st)","Leinenstich (fM und Lm im Wechsel)","linen stitch (häkeln)","Feste Masche und Luftmasche im Wechsel, ergibt Leinenoptik","en","h"],
+["bullion(?: stitch| st)?","Bullionmasche (Stäbchen mit vielen Umschlägen)","bullion stitch","Dicke, gerollte Masche mit vielen Umschlägen","en","h"],
+["solomon'?s knot|msk|esk","Salomonknoten (verlängerte Schlinge mit fM)","solomon's knot","Lange Schlinge mit fester Masche abgeschlossen (msk = Hauptknoten, esk = Randknoten)","en","h"],
+["crab stitch|reverse sc|rev sc|reverse single crochet","Krebsmasche (fM von links nach rechts)","crab stitch","Feste Masche rückwärts als Abschlusskante","en","h"],
+["herringbone(?: (?:half )?double crochet)?|hhdc","Fischgrät-Stäbchen (Herringbone)","herringbone","Schräg gelegte Stäbchen mit Fischgrät-Optik","en","h"],
+["trinity(?: stitch)?","Trinity-Muster","trinity stitch","Dichtes Muster aus Dreiergruppen","en","h"],
+["pineapple(?: stitch| pattern)?","Ananasmuster","pineapple stitch","Ananasförmiges Spitzenmuster","en","h"],
+["broomstick(?: lace)?","Besenstiel-Spitze","broomstick lace","Große Schlingen über einen dicken Stab gezogen","en","h"],
+["hairpin(?: lace)?","Haarnadelspitze (Gabelspitze)","hairpin lace","Streifen aus Schlingen auf einer Gabel","en","h"],
+["filet(?: crochet)?","Filethäkeln","filet crochet","Gitterfläche aus Stäbchen und Luftmaschen","en","h"],
+["lacet","Lacet (Filet-Netzbogen)","lacet","Netzmasche im Filethäkeln","en","h"],
+["irish crochet","Irische Häkelei","irish crochet","Motive aus dicht gehäkelten Blüten und Blättern","en","h"],
+["bruges(?: lace| crochet)?","Brügger Spitze","bruges lace","Spitzenbänder mit Bögen","en","h"],
+["tapestry crochet","Tapestry-Häkeln (Jacquard)","tapestry crochet","Mehrfarbig, ein Faden wird in der Masche mitgeführt","en","h"],
+["mosaic crochet|overlay(?: crochet)?","Mosaik- bzw. Overlay-Häkeln","mosaic crochet","Mehrfarbiges Muster mit hochgestochenen Maschen","en","h"],
+["c2c|corner[- ]to[- ]corner","Corner-to-Corner (C2C, diagonal von Ecke zu Ecke)","C2C","Diagonal gehäkelte Fläche aus Blöcken","en","h"],
+["jayg(?:o)?|ayg(?:o)?|join[- ]as[- ]you[- ]go","Join-as-you-go (Motive beim Häkeln verbinden)","JAYG","Motive schon während des Häkelns zusammenfügen","en","h"],
+["granny(?: square| stitch| cluster)?","Granny Square / Granny-Muster","granny square","Quadrat aus Stäbchengruppen","en","h"],
+["standing (sc|hdc|htr|dc|tr)",(m,l)=>`stehende ${hk(m[1],l)} (Schlinge direkt in die M anlegen)`,"standing dc","Masche ohne Anfangs-Luftmaschen beginnen","en","h"],
+["(\\d+)(?:-| )(sc|hdc|htr|dc|tr)(?:-| )(cluster|bobble|puff|popcorn|shell|fan)",(m,l)=>`${NOUN[m[3].toLowerCase()]} aus ${m[1]} ${hk(m[2],l)}`,"3-dc cluster","z. B. Büschel aus 3 Stäbchen","en","h"],
+["(\\d+) (sc|hdc|htr|dc|tr) (cluster|bobble|puff|popcorn|shell|fan)",(m,l)=>`${NOUN[m[3].toLowerCase()]} aus ${m[1]} ${hk(m[2],l)}`,"3 dc cluster","z. B. Büschel aus 3 Stäbchen","en","h"],
+["(?:in|into|through) (?:the )?(?:3rd|third) loops?(?: only)?","ins dritte Maschenglied (hinten am hStb)","3rd loop","Hinteres (drittes) Maschenglied des halben Stäbchens","en","h"],
+["around (?:the )?(?:post|stem)","um den Stiel (Relief)","around the post","Um den Stiel der Masche arbeiten","en","h"],
+["(?:front|back) post (?:stitch|st)s?|post (?:stitch|st)s?","Reliefmasche (um den Stiel)","post stitch","Reliefmasche","en","h"],
+["(?:in|into) (?:the )?same (?:ch-?sp|sp|space)","in denselben Lm-Bogen","in same ch-sp","In denselben Luftmaschenbogen","en","h"],
+["(?:pull|draw) (?:the )?(?:tail|ring|circle|loop|yarn) ?(?:tight|closed)|close (?:the )?(?:ring|circle|loop)","Fadenring zuziehen","close ring","Fadenring fest zuziehen","en","h"],
+["invisible (?:join|finish)|seamless join","unsichtbarer Rundenschluss","invisible join","Faden durch die Maschenglieder ziehen statt Kettmasche","en","h"],
+["(?:yoh|yo|yrh|yarn over) (?:twice|two times|2 times)","2 Umschläge","yoh twice","Zwei Umschläge","en","h"],
+["(?:yoh|yo|yrh|yarn over) (?:three times|3 times)","3 Umschläge","yoh 3 times","Drei Umschläge","en","h"],
+["stripes?","Streifen","stripe","Streifen","en"],
+// -- Tunesisch häkeln (Technik 't' = Tunesisch)
+["forward pass|fwdp|fwp|forp|forward row","Vorwärtspass (Hinreihe)","forward pass","Tunesisch: Schlingen auf die Nadel holen","en","t"],
+["return pass|retp|rtnp|reverse pass|backward pass|return row","Rückwärtspass (Rückreihe)","return pass","Tunesisch: Schlingen wieder abmaschen","en","t"],
+["tss|tunisian simple stitch","tunesischer Grundstich (tss)","tss","Tunesisch: Schlinge aus dem senkrechten Maschenglied holen","en","t"],
+["tks|tunisian knit stitch","tunesischer Strickstich (tks)","tks","Tunesisch: sieht aus wie rechts gestrickt","en","t"],
+["tps|tunisian purl stitch","tunesische linke Masche (tps)","tps","Tunesisch: sieht aus wie links gestrickt","en","t"],
+["trs|tunisian reverse stitch","tunesischer Rückstich (trs)","trs","Tunesisch: Rückstich","en","t"],
+["tfs|tunisian full stitch","tunesische Vollmasche (tfs)","tfs","Tunesisch: in den Zwischenraum zwischen zwei Gliedern","en","t"],
+["tdc|tunisian double crochet","tunesisches Stäbchen (tdc)","tdc","Tunesisch: Stäbchen","en","t"],
+["thdc|tunisian half double crochet","tunesisches halbes Stäbchen (thdc)","thdc","Tunesisch: halbes Stäbchen","en","t"],
+["tsc|tunisian single crochet","tunesische feste Masche (tsc)","tsc","Tunesisch: feste Masche","en","t"],
+["ttr|tunisian treble crochet","tunesisches Doppelstäbchen (ttr)","ttr","Tunesisch: Doppelstäbchen","en","t"],
+["tslst|tunisian slip stitch","tunesische Kettmasche (tslst)","tslst","Tunesisch: Kettmasche, z. B. zum Abketten","en","t"],
+["ttw|tunisian twisted(?: stitch)?","tunesisch verdreht (ttw)","ttw","Tunesisch: verdrehte Schlinge","en","t"],
+["etss|tunisian extended stitch|tes","erweiterter tunesischer Grundstich (etss)","etss","Tunesisch: Grundstich mit verlängerter Schlinge","en","t"],
+["tbo|tunisian bobble","tunesische Noppe (tbo)","tbo","Tunesisch: Noppe","en","t"],
+["tbs|tunisian bar stitch","tunesischer Balkenstich (tbs)","tbs","Tunesisch: Balkenstich","en","t"],
+["tunisian (?:hook|crochet hook)|afghan hook","tunesische Häkelnadel (mit Stopper)","tunisian hook","Lange Häkelnadel für tunesisches Häkeln","en","t"],
+["tunisian(?: crochet)?","tunesisch (tunesisches Häkeln)","tunisian","Tunesisches Häkeln: Hin- und Rückreihe ohne Wenden","en","t"],
+["vb|vertical bars?","senkrechtes Maschenglied","vertical bar","Senkrechter Faden der Masche","en","t"],
+["hb|horizontal bars?","waagerechtes Maschenglied (Querfaden)","horizontal bar","Waagerechter Faden der Masche","en","t"],
+["(?:work|chain|crochet) (?:the )?loops? off(?: (?:the )?hook)?","Schlingen abmaschen","work loops off","Tunesisch: Schlingen von der Nadel abmaschen","en","t"],
+["tunisian bind[- ]?off|bind[- ]?off row","Abkettreihe (mit Kettmaschen)","bind off row","Tunesisch abketten","en","t"],
+["pul|pull up loop","Schlinge durchholen","pul","Schlinge aufnehmen","en","t"],
+["back (?:bump|ridge)(?: of (?:the )?(?:ch|chain))?","Rückseite der Luftmasche (hinterer Wulst)","back bump","Rückseite der Luftmaschenkette","en","h"],
+// ===== v5.2: Nischentechniken Französisch =====
+["tricot brioche|point brioche|brioche","Brioche (Patentmuster)","brioche (fr)","Brioche-Muster: Patentmuster mit Umschlägen","fr","k"],
+["entrelacs?","Entrelac (Flechtmuster)","entrelac (fr)","Flechtmuster aus Rechtecken und Dreiecken","fr","k"],
+["tricot jacquard|jacquard|fair isle","Mehrfarbenstricken (Jacquard)","jacquard (fr)","Mehrfarbiges Muster, Fäden mitführen","fr","k"],
+["intarsia","Intarsia","intarsia (fr)","Farbflächen mit getrennten Knäueln","fr","k"],
+["point de vannerie|vannerie","Korbmuster","point de vannerie","Korbmuster aus rechten und linken Maschen","fr","k"],
+["point nid d'abeilles?|nid d'abeilles?","Wabenmuster","nid d'abeille","Wabenmuster","fr","k"],
+["point de gaufre|gaufre","Waffelmuster","point de gaufre","Waffelmuster","fr"],
+["chevrons?|zigzag","Zickzackmuster (Chevron)","chevron (fr)","Zickzack- bzw. Wellenmuster","fr"],
+["mailles? torses?|point torse","verschränkte Masche(n)","maille torse","Im hinteren Maschenglied gestrickte Masche","fr","k"],
+["mailles? gliss[ée]es?","abgehobene Masche(n)","maille glissée (Pl.)","Abgehobene Masche","fr","k"],
+["bord roul[ée]|bord roulotté","Rollrand","bord roulé","Rollender Rand aus glatt rechts","fr","k"],
+["rangs? raccourcis? allemands?","deutsche verkürzte Reihen","rangs raccourcis allemands","Verkürzte Reihen mit Doppelmasche","fr","k"],
+["rangs? raccourcis?","verkürzte Reihen","rangs raccourcis","Verkürzte Reihen (Keilformung)","fr","k"],
+["talon [àa] rangs? raccourcis?","Ferse mit verkürzten Reihen","talon à rangs raccourcis","Ferse mit verkürzten Reihen","fr","k"],
+["talon (?:bumerang|boomerang)","Bumerangferse","talon bumerang","Ferse mit Zunahmen und verkürzten Reihen","fr","k"],
+["talon (?:rapport[ée]|apr[èe]s coup)","nachträglich gestrickte Ferse","talon rapporté","Ferse wird nach dem Stück gestrickt","fr","k"],
+["montage magique|montage de judy","Judys magischer Maschenanschlag","montage magique","Unsichtbarer Anschlag in der Mitte","fr","k"],
+["montage turc","türkischer Maschenanschlag","montage turc","Geschlossener Anschlag um zwei Nadeln","fr","k"],
+["montage au crochet","provisorischer Anschlag mit der Häkelnadel","montage au crochet","Provisorischer Anschlag mit Hilfsfaden","fr","k"],
+["montage (?:norv[ée]gien|torsad[ée])","norwegischer Kreuzanschlag","montage norvégien","Elastische Variante des Kreuzanschlags","fr","k"],
+["rabat(?:tre)? islandais|rabattage islandais","isländisch abketten","rabattre islandais","Elastisches Abketten mit seilartiger Kante","fr","k"],
+["rabattage russe|rabattre [àa] la russe","russisch abketten","rabattage russe","Elastisches Abketten","fr","k"],
+["rabattre en i-?cord","I-Cord-Abkettung","rabattre en i-cord","Abketten mit angestrickter Schnur","fr","k"],
+["rabattage [àa] (?:3|trois) aiguilles|rabattre [àa] (?:3|trois) aiguilles","mit 3 Nadeln abketten","rabattage à 3 aiguilles","Maschen zweier Nadeln zusammen abketten","fr","k"],
+["remaillage|remailler|point de remaillage","Maschenstich (Kitchener-Stich)","remaillage","Maschen unsichtbar zusammennähen","fr","k"],
+["point de matelas|couture invisible|point d'[ée]chelle","Matratzenstich","point de matelas","Unsichtbare Naht","fr"],
+["point arri[èe]re","Steppstich (Rückstich)","point arrière","Fester Nähstich","fr"],
+["cordon tricot[ée]|i-?cord","I-Cord (Strickschnur)","i-cord (fr)","Gestrickte Schnur mit wenigen Maschen","fr","k"],
+["augmentation (?:intercalaire|torse)|aug\\.? intercalaire","Zunahme aus dem Querfaden (verschränkt)","augmentation intercalaire","Zunahme aus dem Querfaden","fr","k"],
+["relev(?:er|ez) (\\d+) m(?:ailles?)?",m=>`${m[1]} M auffassen`,"relever n m","n Maschen auffassen","fr","k"],
+["relev(?:er|ez)(?: les)?(?: m(?:ailles?)?)?","auffassen","relever","Maschen aus Rand/Ausschnitt auffassen","fr","k"],
+["en rond|en circulaire","in Runden","en rond","Im Rundstrick arbeiten","fr"],
+["en allers?-retours?|aller et retour","in Reihen (hin und zurück)","en allers-retours","In Reihen hin und zurück arbeiten","fr"],
+["sans couture","nahtlos","sans couture","Ohne Nähte gearbeitet","fr"],
+["de haut en bas","von oben nach unten","de haut en bas","Von oben nach unten arbeiten","fr"],
+["de bas en haut","von unten nach oben","de bas en haut","Von unten nach oben arbeiten","fr"],
+["raglan","Raglan","raglan (fr)","Raglanform","fr"],
+["crochet tunisien|tunisien","tunesisches Häkeln","crochet tunisien","Hin- und Rückreihe ohne Wenden","fr","t"],
+["rang aller","Vorwärtspass (Hinreihe)","rang aller","Tunesisch: Schlingen auf die Nadel holen","fr","t"],
+["rang retour","Rückwärtspass (Rückreihe)","rang retour","Tunesisch: Schlingen wieder abmaschen","fr","t"],
+["point de crabe|maille crabe|mailles? serr[ée]es? [àa] l'envers","Krebsmasche","point de crabe","Feste Masche rückwärts als Abschlusskante","fr","h"],
+["point (?:de |d')?(?:crocodile|[ée]cailles?)|[ée]cailles? de crocodile","Krokodilmasche","point de crocodile","Schuppenmuster aus dicht gesetzten Stäbchen","fr","h"],
+["point de coquilles?|coquilles?","Muschel(n)","coquille","Mehrere Stäbchen in eine Masche","fr","h"],
+["pop-?corns?","Popcorn-Masche","pop-corn","Mehrere Stäbchen in eine Masche, zusammen abgemascht","fr","h"],
+["bobbles?","Noppe (Bobble)","bobble (fr)","Noppe","fr","h"],
+["bouquets?","Büschel","bouquet","Zusammen abgemaschte Stäbchen","fr","h"],
+["picots?","Picot (Pikot)","picot (fr)","Kleines Zäckchen aus Luftmaschen","fr","h"],
+["point (?:d'|de l')?[ée]toiles?","Sternmasche","point d'étoile","Sternförmige Masche","fr","h"],
+["crochet filet|point de grille|filet","Filethäkeln","crochet filet","Gitterfläche aus Stäbchen und Luftmaschen","fr","h"],
+["carr[ée] granny|carr[ée] de grand-m[èe]re|granny","Granny Square","carré granny","Quadrat aus Stäbchengruppen","fr","h"],
+["n[œo]euds? de salomon","Salomonknoten","nœud de Salomon","Lange Schlinge mit fester Masche abgeschlossen","fr","h"],
+["point bullion|bullion","Bullionmasche","point bullion","Stäbchen mit vielen Umschlägen","fr","h"],
+["point de vagues?|vagues?|ondes?","Wellenmuster","point de vague","Wellen- bzw. Zickzackmuster","fr","h"],
+["point de lin|point de riz au crochet","Leinenstich (fM und Lm im Wechsel)","point de lin","Feste Masche und Luftmasche im Wechsel","fr","h"],
+["brides? (?:en )?relief(?:s)? ?(?:devant|avant|endroit)","Relief-Stb vorn","bride relief avant","Reliefstäbchen von vorn","fr","h"],
+["brides? (?:en )?relief(?:s)? ?(?:derri[èe]re|arri[èe]re|envers)","Relief-Stb hinten","bride relief arrière","Reliefstäbchen von hinten","fr","h"],
+["(?:dans )?(?:le |les |un )?brins? arri[èe]res?|(?:dans )?(?:la |les )?boucles? arri[èe]res?","ins hintere Maschenglied","brin arrière","Hinteres Maschenglied","fr","h"],
+["(?:dans )?(?:le |les |un )?brins? avants?|(?:dans )?(?:la |les )?boucles? avants?","ins vordere Maschenglied","brin avant","Vorderes Maschenglied","fr","h"],
+["(?:mailles?|brides?) debout","stehende Masche","maille debout","Masche ohne Anfangs-Luftmaschen beginnen","fr","h"],
+["diminution invisible","unsichtbare Abnahme","diminution invisible","Nur vordere Maschenglieder zusammen abmaschen","fr","h"],
+["(\\d+) (ms|mc|b|mi-b|db|tb)\\.? ens(?:emble)?",m=>`${m[1]} ${frh(m[2])} zusammen abmaschen`,"2 ms ensemble","Maschen zusammen abmaschen (Abnahme)","fr","h"],
+["jonction invisible","unsichtbarer Rundenschluss","jonction invisible","Faden durch die Maschenglieder ziehen","fr","h"],
+// ===== v5.2: Nischentechniken Niederländisch =====
+["brioche(?:steek)?","Brioche (Patentmuster)","brioche (nl)","Brioche-Muster: Patentmuster mit Umschlägen","nl","k"],
+["entrelac","Entrelac (Flechtmuster)","entrelac (nl)","Flechtmuster aus Rechtecken und Dreiecken","nl","k"],
+["mozaïek(?:breien|patroon|steek)?|mozaiek(?:breien|patroon|steek)?","Mosaikmuster (Hebemaschenmuster)","mozaïekbreien","Mehrfarbiges Muster aus abgehobenen Maschen","nl","k"],
+["duitse verkorte (?:naalden|rijen)","deutsche verkürzte Reihen","duitse verkorte naalden","Verkürzte Reihen mit Doppelmasche","nl","k"],
+["japanse verkorte (?:naalden|rijen)","japanische verkürzte Reihen","japanse verkorte naalden","Verkürzte Reihen mit Markierfaden","nl","k"],
+["bumerang(?:hiel)?|boemerang(?:hiel)?","Bumerangferse","bumerang hiel","Ferse mit Zunahmen und verkürzten Reihen","nl","k"],
+["achteraf(?:gebreide)? hiel|afterthought ?hiel","nachträglich gestrickte Ferse","achteraf hiel","Ferse wird nach dem Stück gestrickt","nl","k"],
+["magische lus|magic loop(?:methode)?","Magic-Loop-Technik (lange Rundstricknadel)","magische lus (nl)","Runden stricken mit einer langen Rundstricknadel","nl","k"],
+["judy'?s magische opzet|judy'?s magic cast ?on","Judys magischer Maschenanschlag","judy's magische opzet","Unsichtbarer Anschlag in der Mitte","nl","k"],
+["turkse opzet","türkischer Maschenanschlag","turkse opzet","Geschlossener Anschlag um zwei Nadeln","nl","k"],
+["noorse opzet|duitse opzet","norwegischer Kreuzanschlag","noorse opzet","Elastische Variante des Kreuzanschlags","nl","k"],
+["ijslands afkanten|ijslandse afkanting","isländisch abketten","ijslands afkanten","Elastisches Abketten mit seilartiger Kante","nl","k"],
+["russisch afkanten|russische afkanting","russisch abketten","russisch afkanten","Elastisches Abketten","nl","k"],
+["genaaid afkanten|genaaide afkanting","genähte Abkettung","genaaid afkanten","Genähtes elastisches Abketten","nl","k"],
+["i-?cord afkanten","I-Cord-Abkettung","i-cord afkanten","Abketten mit angestrickter Schnur","nl","k"],
+["dubbel breien|doubleface","Doubleface-Stricken","dubbel breien","Doppelseitiges Stricken mit zwei Lagen","nl","k"],
+["(\\d+) ?r(?:echts?)? (?:gedraaid|verdraaid)",m=>`${m[1]} re verschränkt`,"2 r gedraaid","n Maschen rechts verschränkt","nl","k"],
+["(\\d+) ?av(?:erecht)? (?:gedraaid|verdraaid)",m=>`${m[1]} li verschränkt`,"2 av gedraaid","n Maschen links verschränkt","nl","k"],
+["gedraaide? st(?:eken|eek)?|verdraaide? st(?:eken|eek)?|gedraaid|verdraaid","verschränkt","gedraaid","Im hinteren Maschenglied gearbeitet","nl","k"],
+["(?:in |door )?(?:het )?achterste lusje(?: breien)?|(?:in |door )?de achterkant van de steek","im hinteren Maschenglied","achterste lusje (breien)","Hinteres Maschenglied beim Stricken","nl","k"],
+["steek laten vallen|laat de steek vallen|laddersteek","Masche fallen lassen","steek laten vallen","Masche absichtlich fallen lassen","nl","k"],
+["terug ?breien|tinken","Masche für Masche zurückstricken","terugbreien","Reihe Masche für Masche wieder aufziehen","nl","k"],
+["uithalen","aufribbeln","uithalen","Arbeit wieder aufziehen","nl"],
+["tunesisch(?: haken)?|tunesische haakwerk","tunesisches Häkeln","tunesisch haken","Hin- und Rückreihe ohne Wenden","nl","t"],
+["heengaande rij|heenrij","Vorwärtspass (Hinreihe)","heengaande rij","Tunesisch: Schlingen auf die Nadel holen","nl","t"],
+["teruggaande rij|terugrij","Rückwärtspass (Rückreihe)","teruggaande rij","Tunesisch: Schlingen wieder abmaschen","nl","t"],
+["krokodilsteek","Krokodilmasche","krokodilsteek","Schuppenmuster aus dicht gesetzten Stäbchen","nl","h"],
+["sterrensteek|sterretje","Sternmasche","sterrensteek","Sternförmige Masche","nl","h"],
+["waffelsteek","Waffelmuster","waffelsteek","Waffelmuster aus Relief- und normalen Stäbchen","nl","h"],
+["ananassteek","Ananasmuster","ananassteek","Ananasförmiges Spitzenmuster","nl","h"],
+["krabsteek|krabbensteek|kreeftsteek","Krebsmasche","krabsteek","Feste Masche rückwärts als Abschlusskante","nl","h"],
+["granny ?squares?|granny's|granny","Granny Square","granny square (nl)","Quadrat aus Stäbchengruppen","nl","h"],
+["filet ?haken|filethaken","Filethäkeln","filet haken","Gitterfläche aus Stäbchen und Luftmaschen","nl","h"],
+["haarspeldkant|haarspeld ?haken","Haarnadelspitze (Gabelspitze)","haarspeldkant","Streifen aus Schlingen auf einer Gabel","nl","h"],
+["bezemsteel(?:kant)?","Besenstiel-Spitze","bezemsteelkant","Große Schlingen über einen dicken Stab gezogen","nl","h"],
+["iers(?:e)? haken|ierse haakkunst","Irische Häkelei","iers haken","Motive aus dicht gehäkelten Blüten und Blättern","nl","h"],
+["tapestry ?haken|jacquard ?haken","Tapestry-Häkeln (Jacquard)","tapestry haken","Mehrfarbig, ein Faden wird in der Masche mitgeführt","nl","h"],
+["c2c|hoek[- ]tot[- ]hoek|corner[- ]to[- ]corner","Corner-to-Corner (C2C, diagonal von Ecke zu Ecke)","C2C (nl)","Diagonal gehäkelte Fläche aus Blöcken","nl","h"],
+["puffsteek|puff","Puffmasche","puffsteek","Puffmasche","nl","h"],
+["spijkersteek|spikesteek|lange vaste","tief gestochene feste Masche (tfM)","spijkersteek","Feste Masche, in eine tiefer liegende Reihe gestochen","nl","h"],
+["solomon(?:'?s)?(?: knoop)?|salomonsknoop","Salomonknoten","solomonknoop","Lange Schlinge mit fester Masche abgeschlossen","nl","h"],
+["bullion(?:steek)?","Bullionmasche","bullionsteek","Stäbchen mit vielen Umschlägen","nl","h"],
+["staande (vaste|stokje|halve stokje|dubbel stokje)",m=>`stehende ${nlh(m[1])}`,"staande vaste","Masche ohne Anfangs-Luftmaschen beginnen","nl","h"],
+["onzichtbare (?:vermindering|afname)","unsichtbare Abnahme","onzichtbare vermindering","Nur vordere Maschenglieder zusammen abmaschen","nl","h"],
+// ===== v5.2: Ergänzungen =====
+["(\\d+) (?:sts?|stitches) (?:before|from) (?:the )?(?:end|marker)",m=>`${m[1]} M vor ${/end/i.test(m[0])?"Reihenende":"dem Markierer"}`,"n sts before end","n Maschen vor dem Ende bzw. Markierer","en"],
+["pick(?:ed)? up and knit (\\d+)(?: sts?| stitches)?",m=>`${m[1]} M auffassen und stricken`,"pick up and knit n","n Maschen auffassen und stricken","en","k"],
+["knit(?:ting)?","stricken","knit","Rechts stricken","en","k"],
+["purl(?:ing)?","links stricken","purl","Links stricken","en","k"],
+["crochet(?:ed|ing)?","häkeln","crochet (Verb)","Häkeln","en","h"],
+["pu","auffassen","pu","Maschen auffassen (pick up)","en"],
+["pc","Popcorn-Masche","pc","Popcorn (pc)","en","h"],
+["sps?|spaces?","Bogen / Zwischenraum","sp","Luftmaschenbogen bzw. Zwischenraum","en","h"],
+["(?:gusset) (?:decreases?|dec)","Keilabnahmen","gusset decreases","Abnahmen für den Zwickel","en","k"],
+["crown (?:decreases?|dec)","Mützenabnahmen (Kopfabnahmen)","crown decreases","Abnahmen für die Mützenspitze","en","k"],
+["thumb ?holes?|thumb opening","Daumenloch","thumbhole","Öffnung für den Daumen","en"],
+["(\\d+) (?:sts?|stitches) and (\\d+) (?:rows?|rnds?|rounds?) (?:=|to|over|in) (\\d+) ?(cm|in(?:ches)?)",m=>`${m[1]} M und ${m[2]} R auf ${m[3]} ${m[4]==="cm"?"cm":"Zoll"}`,"n sts and n rows = 10 cm","Maschenprobe-Angabe: Maschen und Reihen auf 10 cm bzw. 4 Zoll","en"],
+["pin(?:ned)? out","feststecken (Spannen)","pin out","Beim Spannen mit Nadeln feststecken","en"],
 // ---- Häkeln EN ----
 ["(?:yo|yoh|yrh)(?: and|,)? (?:pull|draw)(?: it)? through (?:all |both |the )?(?:(\\d+) )?loops?(?: on (?:the )?hook)?",m=>`Umschlag, durch ${m[1]?m[1]+" ":"alle "}Schlingen auf der Nadel ziehen`,"yo, pull through n loops","Abmaschen: Umschlag, dann durch die Schlingen ziehen","en","h"],
 ["(?:pull|draw) through (?:all |both |the )?(?:(\\d+) )?loops?(?: on (?:the )?hook)?",m=>`durch ${m[1]?m[1]+" ":"alle "}Schlingen auf der Nadel ziehen`,"pull through n loops","Abmaschen: durch die Schlingen ziehen","en","h"],
@@ -923,7 +1276,7 @@ const KS=new Set(["k2tog tbl","p2tog tbl","k2tog","p2tog","k1tbl","p1tbl","tbl",
 const HS=new Set(["sc2tog","ch 4","ch","sl st","sl st to first sc","sc","hdc / htr","dtr","dc","tr","mr","blo","flo","ch-sp","t-ch","in ring","ml 4","ml","mc","ms","mi-b","db","tb","b","anneau magique","magic loop","miss","into 2nd ch from hook","in back loop only of every st"]);
 V.forEach(e=>{e.c=e.c0||(KS.has(e.g)?"k":HS.has(e.g)?"h":"")});
 
-const ok=(e,l,c)=>(!e.t||e.t===l||(e.t==="en"&&(l==="us"||l==="uk")))&&(!e.c||e.c===c);
+const ok=(e,l,c)=>(!e.t||e.t===l||(e.t==="en"&&(l==="us"||l==="uk")))&&(!e.c||e.c===c||(c==="t"&&e.c==="h"));
 const STOP=new Set("the and of to a an on at in le la les de du des et un une het een op te van aan bij er dat die dit".split(" "));
 const cnt=(t,w)=>(fold(t).match(new RegExp("(?<![\\p{L}\\d])(?:"+fold(w)+")(?![\\p{L}\\d])","giu"))||[]).length;
 const FRW="rangs?|tours?|m\\.?e|m\\.?end|m\\.?env|jeté|jt|ens|ensemble|rab|rabattre|monter|montage|mailles?|répéter|rép|endroit|envers|ml|ms|mi-b|bride|jusqu'à|jusqu'aux|jusqu'au|dans|chaque|suivantes?|fois|puis|fin|aug|dim|point mousse|jersey|surjet|tricoter|arrêter";
@@ -931,10 +1284,11 @@ const ENW="rows?|rnds?|rounds?|repeat|rep|each|next|to end|from|with|knit|purl|k
 const CRW="haak|haken|haaknaald|losse|lossen|vaste|stokje|stokjes|kettingsteek|magische ring|toverring|halve vaste|ch ?\\d*|sc\\d*|sc\\d*tog|hdc|htr|dc\\d*|dtr|sl st|slip stitch|magic ring|magic circle|fasten off|blo|flo|ch-?sp|in ring|ml|ms|mc|mi-b|bride|tb|db|anneau magique|cercle magique|crochet|hook";
 const KNW="breien|brei|breinaald|breinaalden|averecht|omslag|samenbreien|afhalen|overhalen|opzetten|afkanten|tricotsteek|boordsteek|ribbelsteek|gerstekorrel|av|r|k\\d*|p\\d*|k\\d*tog|p\\d*tog|ssk|sl ?\\d+|psso|stockinette|garter|cast on|bind off|m1[lr]?|kfb|tbl|wyif|wyib|cdd|sk2p|s2kp|m\\.? ?e|m\\.? ?env|jersey|point mousse|rabattre|monter|surjet|sjs|needles?|knit|purl|tricoter|aiguilles?";
 const NLW="rij|rijen|naald|naalden|nld|toer|toeren|ronde|ronden|averecht|av|omslag|omsl|samenbreien|afhalen|overhalen|opzetten|afkanten|herhaal|herhalen|herh|steek|steken|elke|iedere|volgende|laatste|eerste|breien|haken|brei|haak|losse|lossen|vaste|stokje|stokjes|kettingsteek|markeerder|meerderen|minderen|opnemen|boord|tricot|ribbel|kabel|keer|kant|kleur|draad|wol|bol|kluwen|het|een|met|naar|tot|niet|zonder";
+const TNW="tunisian|tunesisch|tunesische|tss|tks|tps|trs|tfs|thdc|tdc|tslst|forward pass|return pass|fwp|retp|afghan hook|vorwärtspass|rückwärtspass|crochet tunisien|rang aller|rang retour|heengaande rij|teruggaande rij";
 const UKW="htr|yrh|yrn|tension|colour|cast off|miss",USW="hdc|sc|sc\\d*tog|bind off|gauge|color";
 
 function detect(t){
-  const fr=cnt(t,FRW),en=cnt(t,ENW),ch=cnt(t,CRW),kn=cnt(t,KNW),craft=ch>kn?"h":"k",cu=ch+kn===0;
+  const fr=cnt(t,FRW),en=cnt(t,ENW),ch=cnt(t,CRW),kn=cnt(t,KNW),tn=cnt(t,TNW),craft=tn>=2?"t":ch>kn?"h":"k",cu=ch+kn+tn===0;
   const nl=cnt(t,NLW);
   if(nl>fr&&nl>en)return{lang:"nl",craft,none:cu};
   if(fr>en)return{lang:"fr",craft,none:cu};
@@ -957,7 +1311,7 @@ function tr(text,lang,used,cr,stt){
       if(!ok(e,lang,cr))continue;
       e.re.lastIndex=i;
       const m=e.re.exec(ft);
-      if(m&&(!hit||m[0].length>hit.m[0].length))hit={e,m};
+      if(m&&(!hit||m[0].length>hit.m[0].length||(m[0].length===hit.m[0].length&&(e.c===cr?1:0)>(hit.e.c===cr?1:0))))hit={e,m};
     }
     if(hit){
       const de=typeof hit.e.d==="function"?hit.e.d(hit.m,lang):hit.e.d;
@@ -1057,7 +1411,7 @@ function run(){
   const sel=$("mode").value,d=detect(raw);
   const lang=sel==="auto"?d.lang:sel;
   const names={us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch",nl:"Niederländisch"};
-  const cr=$("craft").value==="auto"?d.craft:$("craft").value,cn={k:"Stricken",h:"Häkeln"},manual=sel!=="auto"||$("craft").value!=="auto";
+  const cr=$("craft").value==="auto"?d.craft:$("craft").value,cn={k:"Stricken",h:"Häkeln",t:"Tunesisch häkeln"},manual=sel!=="auto"||$("craft").value!=="auto";
   $("det").textContent=!raw.trim()?"Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein."
     :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
   resetRb();
@@ -1301,7 +1655,7 @@ function renderGl(){
   let rows=gm==="c"?[...lastUsed].map(([g,v])=>({orig:v.orig,de:v.de,e:v.e})):ALL.filter(r=>!lf||(lf==="EN"?["EN","US","UK"].includes(r.l):r.l===lf));
   if(q)rows=rows.filter(r=>nz(r.orig+" "+r.de+" "+r.e).includes(q));
   if(gm==="c"&&q&&!rows.length){auto=true;setG("a");return}
-  $("gl").innerHTML=rows.map(r=>`<tr><td>${esc(r.orig)}${gm==="a"?` <small style="color:var(--mut)">${r.l}${r.c?" · "+(r.c==="h"?"Häkeln":"Stricken"):""}</small>`:""}</td><td>${esc(r.de)}</td><td>${esc(r.e)}</td></tr>`).join("");
+  $("gl").innerHTML=rows.map(r=>`<tr><td>${esc(r.orig)}${gm==="a"?` <small style="color:var(--mut)">${r.l}${r.c?" · "+({h:"Häkeln",t:"Tunesisch",k:"Stricken"})[r.c]:""}</small>`:""}</td><td>${esc(r.de)}</td><td>${esc(r.e)}</td></tr>`).join("");
   $("gn").textContent=gm==="c"&&!lastUsed.size?"Noch keine Übersetzung. Unter „Gesamtglossar“ findest du alle Begriffe.":rows.length?`${rows.length} Einträge${auto&&q?" · nicht in dieser Übersetzung, daher im Gesamtglossar gesucht":""}`:"Nichts gefunden.";
 }
 function setG(m){if(m==="c")auto=false;gm=m;$("gc").classList.toggle("on",m==="c");$("ga").classList.toggle("on",m==="a");$("gl2").classList.toggle("hide",m==="c");renderGl()}
@@ -1369,7 +1723,7 @@ const HELP={
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
  wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
  faqS:"Antworten auf häufige Fragen und eine kurze Erklärung, wie die Seite funktioniert.",
- lang:"Die Seite erkennt meistens selbst, in welcher Sprache die Anleitung geschrieben ist und ob sie zum Stricken oder Häkeln gehört. Liegt sie falsch, wähle es hier selbst aus."
+ lang:"Die Seite erkennt meistens selbst, in welcher Sprache die Anleitung geschrieben ist und ob sie zum Stricken, Häkeln oder Tunesisch Häkeln gehört. Liegt sie falsch, wähle es hier selbst aus."
 };
 const closeQ=()=>document.querySelectorAll(".q.open").forEach(x=>x.classList.remove("open"));
 function addHelp(parent,text){
