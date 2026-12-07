@@ -30,7 +30,7 @@ h1{font:600 1.75rem/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0;c
 h2{font:600 1.2rem Fraunces,Georgia,serif;margin:0 0 12px;color:var(--plum);display:flex;align-items:center}
 .ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--soft);margin-right:10px;font-size:1.05rem;flex-shrink:0}
 section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
-textarea,input[type=number],input[type=search],select{width:100%;font:inherit;padding:11px 14px;border:1.5px solid #ebd5dd;border-radius:14px;background:#fffdfc;color:var(--fg);transition:border-color .15s,box-shadow .15s}
+textarea,input[type=number],input[type=search],input[type=text],select{width:100%;font:inherit;padding:11px 14px;border:1.5px solid #ebd5dd;border-radius:14px;background:#fffdfc;color:var(--fg);transition:border-color .15s,box-shadow .15s}
 textarea{min-height:160px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.98rem;line-height:1.55}
 textarea:hover,input:hover,select:hover{border-color:#e2bccb}
 textarea:focus,input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(180,71,109,.14)}
@@ -117,6 +117,18 @@ section>details>summary{position:relative}
 .qw .tip{width:min(320px,78vw)}
 .q.open~.tip,.q:focus-visible~.tip{display:block}
 @media(hover:hover){.q:hover~.tip{display:block}}
+.star{width:32px;height:32px;padding:0;border:none;border-radius:50%;background:transparent;color:#c9b6e6;font-size:1.25rem;line-height:1;box-shadow:none}
+.star:hover{background:var(--soft);transform:none;box-shadow:none}
+.star.on{color:#e0a010}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.az button{padding:2px 10px;font-size:.85rem;border-width:1px;box-shadow:none}
+tr.gh td{background:var(--lav);color:var(--lavd);font-weight:800;font-size:.9rem;position:sticky;top:34px}
+.flt{margin-top:10px;border:1px dashed #ecc6d3;border-radius:14px;padding:8px 14px}
+.flt>summary{font-weight:800;color:var(--plum);list-style:none;display:flex;justify-content:space-between;gap:10px}
+.flt>summary::-webkit-details-marker{display:none}
+.flt>summary::after{content:"▾";color:var(--acc)}
+.flt[open]>summary::after{content:"▴"}
+td:first-child{padding-left:4px;padding-right:0}
 </style>
 </head>
 <body>
@@ -163,6 +175,7 @@ section>details>summary{position:relative}
   <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
   <ol id="out"></ol>
   <p class="hint noprint">Haken setzen = Reihe erledigt. Gestrichelt unterstrichen = nicht erkannt.</p>
+  <p class="hint noprint" id="unkn"></p>
   <div class="row"><button class="ghost" id="pr">Drucken</button><button class="ghost" id="pkb">Anleitung festlegen</button><button class="ghost" id="rk">Haken zurücksetzen</button><button class="ghost" id="cl2">Leeren</button><button class="ghost" id="rb">Fehler melden</button></div>
   <div id="repS" class="hide noprint" style="margin-top:12px">
     <label>Was ist falsch oder was hättest du erwartet?</label>
@@ -186,12 +199,42 @@ section>details>summary{position:relative}
 <section id="glS">
   <h2>📖 Wörterbuch (Glossar)</h2>
   <div class="row" style="margin-top:0">
-    <button class="ghost tg on" id="gc">Diese Übersetzung</button><button class="ghost tg" id="ga">Gesamtglossar</button>
-    <input type="search" id="gq" placeholder="Suchen …" aria-label="Glossar durchsuchen"><button id="gs">Suchen</button>
-    <select id="gl2" class="hide" aria-label="Sprache filtern"><option value="">Alle Sprachen</option><option value="EN">Englisch</option><option value="FR">Französisch</option><option value="NL">Niederländisch</option></select>
+    <button class="ghost tg on" id="gc">Diese Übersetzung</button><button class="ghost tg" id="ga">Gesamtglossar</button><button class="ghost tg" id="gf">★ Meine Begriffe</button>
   </div>
-  <div class="gwrap" style="margin-top:10px"><table><thead><tr><th>Original</th><th>Deutsch</th><th>Bedeutung</th></tr></thead><tbody id="gl"></tbody></table></div>
+  <div class="row">
+    <input type="search" id="gq" placeholder="Suchen …" aria-label="Wörterbuch durchsuchen"><button id="gs">Suchen</button>
+  </div>
+  <details class="flt">
+    <summary id="gfs">Filter und Sortierung</summary>
+    <div class="grid" style="margin-top:12px">
+      <div><label for="f-craft">Technik</label><select id="f-craft"><option value="">Alle</option><option value="k">Stricken (mit allgemeinen Begriffen)</option><option value="h">Häkeln (mit allgemeinen Begriffen)</option><option value="t">Tunesisch häkeln (nur tunesische)</option><option value="x">Nur allgemeine Begriffe</option></select></div>
+      <div><label for="f-lang">Sprache</label><select id="f-lang"><option value="">Alle</option><option value="EN">Englisch (alle)</option><option value="US">Englisch (US)</option><option value="UK">Englisch (UK)</option><option value="FR">Französisch</option><option value="NL">Niederländisch</option></select></div>
+      <div><label for="f-cat">Thema</label><select id="f-cat"></select></div>
+      <div><label for="f-sort">Sortierung</label><select id="f-sort"><option value="az">Nach Alphabet (A–Z)</option><option value="cat">Nach Thema</option></select></div>
+    </div>
+    <label class="ck"><input type="checkbox" id="f-basic"> Nur häufige Begriffe (Grundwortschatz)</label>
+    <label class="ck"><input type="checkbox" id="f-abbr"> Nur Abkürzungen</label>
+    <div class="row"><button class="ghost" id="f-reset">Filter zurücksetzen</button></div>
+  </details>
+  <div id="gaz" class="az hide"></div>
+  <div class="gwrap" id="gwrap" style="margin-top:10px"><table><thead><tr><th style="width:2.4em"></th><th>Original</th><th>Deutsch</th><th>Bedeutung</th></tr></thead><tbody id="gl"></tbody></table></div>
   <p class="hint" id="gn"></p>
+  <p class="hint" id="gnm"></p>
+  <div class="row"><button class="ghost" id="gmiss">Fehlt ein Begriff? Melden</button></div>
+  <div id="gmS" class="pk hide" style="margin-top:12px">
+    <p>Welcher Begriff fehlt?</p>
+    <div class="grid">
+      <div><label for="m-word">Begriff</label><input id="m-word" type="text" autocomplete="off"></div>
+      <div><label for="m-lang">Sprache</label><select id="m-lang" style="width:100%"><option>Englisch (US)</option><option>Englisch (UK)</option><option>Französisch</option><option>Niederländisch</option><option>Weiß ich nicht</option></select></div>
+      <div><label for="m-craft">Technik</label><select id="m-craft" style="width:100%"><option>Stricken</option><option>Häkeln</option><option>Tunesisch häkeln</option><option>Weiß ich nicht</option></select></div>
+    </div>
+    <label for="m-mean" style="margin-top:10px">Was bedeutet es? (falls du es weißt)</label>
+    <textarea id="m-mean" style="min-height:70px;font-family:inherit"></textarea>
+    <label for="m-ex" style="margin-top:10px">Satz aus der Anleitung (freiwillig)</label>
+    <input id="m-ex" type="text" autocomplete="off">
+    <div class="row"><button id="m-send">Melden</button><button class="ghost" id="m-cancel">Abbrechen</button><span id="m-st" class="hint"></span></div>
+  </div>
+  <label class="ck"><input type="checkbox" id="g-auto" checked> Wörter, die das Wörterbuch nicht kennt, anonym melden. Das hilft, es zu verbessern.</label>
 </section>
 
 <section class="noprint" id="szS">
@@ -258,8 +301,14 @@ section>details>summary{position:relative}
       <p>Die Seite arbeitet mit einem Wörterbuch aus bekannten Abkürzungen und häufigen Wendungen, ohne künstliche Intelligenz. Das funktioniert bei Standardanleitungen gut. Bei ungewöhnlichen Formulierungen wirf bitte einen kurzen Blick darauf.</p></details>
 
     <h3>Weitere Funktionen</h3>
-    <details><summary>Glossar: „Diese Übersetzung“ oder „Gesamtglossar“?</summary>
-      <p>„Diese Übersetzung“ zeigt nur die Begriffe, die in deiner Anleitung vorkamen. „Gesamtglossar“ zeigt alle Begriffe, die die Seite kennt, mit Suchfeld und Sprachfilter.</p></details>
+    <details><summary>Wörterbuch: Wie finde ich schnell einen Begriff?</summary>
+      <p>„Diese Übersetzung“ zeigt nur die Begriffe aus deiner Anleitung, „Gesamtglossar“ alle Begriffe, die die Seite kennt. Mit dem Suchfeld findest du ein Wort sofort, Akzente musst du nicht beachten. Unter „Filter und Sortierung“ kannst du nach Stricken, Häkeln oder Tunesisch, nach Sprache und nach Thema (zum Beispiel „Zöpfe“ oder „Anschlag und Abketten“) filtern. „Nur häufige Begriffe“ zeigt den Grundwortschatz für den Einstieg, „Nur Abkürzungen“ blendet ausgeschriebene Wörter aus. Die Buchstaben-Leiste springt zum gewünschten Anfangsbuchstaben.</p></details>
+    <details><summary>Wie merke ich mir wichtige Begriffe?</summary>
+      <p>Tippe in der Liste auf den Stern (☆). Alle gemerkten Begriffe findest du unter „★ Meine Begriffe“. Sie bleiben auf diesem Gerät gespeichert.</p></details>
+    <details><summary>Ein Begriff fehlt im Wörterbuch. Was tun?</summary>
+      <p>Tippe unter der Liste auf „Fehlt ein Begriff? Melden“ und trage Begriff, Sprache und, wenn du es weißt, die Bedeutung ein. Findet die Suche nichts, erscheint direkt ein Knopf, um den gesuchten Begriff zu melden. Nicht erkannte Wörter in deiner Anleitung (gestrichelt unterstrichen) kannst du mit einem Klick melden.</p></details>
+    <details><summary>Was passiert mit Wörtern, die die Seite nicht kennt?</summary>
+      <p>Die Seite sammelt solche Wörter anonym, damit das Wörterbuch wächst. Gesendet werden nur das Wort und ein kurzes Stück Text drumherum, ohne Namen, Fotos oder die ganze Anleitung. Jedes Wort wird nur einmal gemeldet. Wenn du das nicht möchtest, nimm unter dem Wörterbuch den Haken bei „Wörter … anonym melden“ heraus.</p></details>
     <details><summary>Wofür ist der Reihenzähler?</summary>
       <p>Mit + und − zählst du Reihen oder Runden mit, zum Beispiel bei langen Mustern. Der Stand bleibt gespeichert.</p></details>
     <details><summary>Wie funktioniert „Maschenprobe umrechnen“?</summary>
@@ -278,7 +327,7 @@ section>details>summary{position:relative}
 
     <h3>Datenschutz &amp; Kontakt</h3>
     <details><summary>Was kostet die Seite, und was passiert mit meinen Daten?</summary>
-      <p>Sie ist kostenlos und braucht keine Anmeldung. Deine Anleitungen, Fotos und Haken bleiben auf deinem Gerät. Nur wenn du „Fehler melden“ oder „Wunsch oder Idee“ nutzt, werden die Angaben gesendet. Ein Foto geht nur mit, wenn du es angehakt lässt. Schriften und die Texterkennung werden aus dem Internet geladen.</p></details>
+      <p>Sie ist kostenlos und braucht keine Anmeldung. Deine Anleitungen, Fotos und Haken bleiben auf deinem Gerät. Nur wenn du „Fehler melden“ oder „Wunsch oder Idee“ nutzt, werden die Angaben gesendet. Zusätzlich meldet die Seite Wörter, die das Wörterbuch nicht kennt, anonym (mit einigen Nachbarwörtern, ohne Namen und Fotos). Das lässt sich unter dem Wörterbuch ausschalten. Ein Foto geht nur mit, wenn du es angehakt lässt. Schriften und die Texterkennung werden aus dem Internet geladen.</p></details>
     <details><summary>Etwas stimmt nicht oder ich wünsche mir etwas</summary>
       <p>Unter deiner deutschen Anleitung findest du „Fehler melden“. Beschreibe kurz, was falsch ist oder was du erwartet hättest. Dein Originaltext und die Übersetzung werden automatisch mitgeschickt. Neue Ideen schreibst du in die Box „Wunsch oder Idee“.</p></details>
   </div>
@@ -289,6 +338,7 @@ section>details>summary{position:relative}
 
 <script>
 const CHANGES=[
+["5.3","11.10.2026","Wörterbuch mit Filtern (Stricken, Häkeln, Tunesisch, Sprache, Thema, häufige Begriffe, Abkürzungen), Sortierung nach Thema, Buchstaben-Leiste und Merkliste mit Sternen. Fehlende Begriffe lassen sich melden, nicht erkannte Wörter werden auf Wunsch anonym gesammelt."],
 ["5.2","11.10.2026","Wörterbuch stark erweitert: Brioche, Entrelac, Mosaikmuster, Tunesisch häkeln (neu wählbar), Zopfkreuzungen mit ausformulierter Anweisung, viele Anschläge und Abkettungen (Judys magischer Anschlag, isländisch, russisch …), Krokodilmasche, Filethäkeln, Spitzenarten, Formungsanweisungen und mehr, auch auf Französisch und Niederländisch."],
 ["5.1","11.10.2026","Kleine Fragezeichen mit Erklärungen an jedem Bereich. Verständlichere Überschriften („Original-Anleitung einfügen“, „Deine Anleitung auf Deutsch“, „Maschenprobe umrechnen“, „Wunsch oder Idee“)."],
 ["5.0","11.10.2026","Niederländisch als neue Sprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenangaben (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
@@ -333,7 +383,8 @@ GEN.push(
 );
 
 GEN.push(
-...W([["end|ends","Ende","end"],["bet","zwischen","bet"],["ea","jede(r)","ea"],["grps?|groups?","Gruppe(n)","group"],["lps?","Schlinge(n)","lp"],["opp","gegenüberliegend","opp"],["triangle shawl|triangular shawl","Dreieckstuch","triangle shawl"],["crescent shawl|crescent","Halbmondtuch","crescent shawl"],["pi shawl","Pi-Tuch (Kreistuch)","pi shawl"],["lace repeat","Lochmuster-Rapport","lace repeat"],["blocking wires","Spanndrähte","blocking wires"],["ear ?flaps?","Ohrenklappen","earflap"],["head","Kopf","head"],["body","Körper","body"],["arms?","Arm(e)","arm"],["legs?","Bein(e)","leg"],["ears?","Ohr(en)","ear"],["snout|muzzle","Schnauze","snout"],["nose","Nase","nose"],["face","Gesicht","face"],["limbs","Gliedmaßen","limbs"],["embroider(?:ed|ing)?","sticken","embroider"],["sew on|attach","annähen","sew on"]],"Allgemeines Wort / Amigurumi-Teil")
+...W([["end|ends","Ende","end"],["bet","zwischen","bet"],["ea","jede(r)","ea"],["grps?|groups?","Gruppe(n)","group"],["lps?","Schlinge(n)","lp"],["opp","gegenüberliegend","opp"]],"Allgemeines Wort"),
+...W([["triangle shawl|triangular shawl","Dreieckstuch","triangle shawl"],["crescent shawl|crescent","Halbmondtuch","crescent shawl"],["pi shawl","Pi-Tuch (Kreistuch)","pi shawl"],["lace repeat","Lochmuster-Rapport","lace repeat"],["blocking wires","Spanndrähte","blocking wires"],["ear ?flaps?","Ohrenklappen","earflap"],["head","Kopf","head"],["body","Körper","body"],["arms?","Arm(e)","arm"],["legs?","Bein(e)","leg"],["ears?","Ohr(en)","ear"],["snout|muzzle","Schnauze","snout"],["nose","Nase","nose"],["face","Gesicht","face"],["limbs","Gliedmaßen","limbs"],["embroider(?:ed|ing)?","sticken","embroider"],["sew on|attach","annähen","sew on"]],"Allgemeines Wort / Amigurumi-Teil")
 );
 const NOUN={cluster:"Büschel",bobble:"Noppe",puff:"Puffmasche",popcorn:"Popcornmasche",shell:"Muschel",fan:"Fächer"};
 const frh=s=>({ms:"fM",mc:"Km",b:"Stb","mi-b":"hStb",db:"DStb",tb:"Dreifach-Stb"})[s.toLowerCase()]||"M";
@@ -1317,7 +1368,7 @@ function tr(text,lang,used,cr,stt){
       const de=typeof hit.e.d==="function"?hit.e.d(hit.m,lang):hit.e.d;
       o+=esc(de);
       if(stt){const hw=(hit.m[0].match(/[\p{L}\d]+/gu)||[]).length;stt.w+=hw;stt.h+=hit.e.wk?0:hit.e.c?2*hw:(hw>1||/\d/.test(hit.m[0])?hw:.5)}
-      if(!used.has(hit.e.g))used.set(hit.e.g,{orig:text.substr(i,hit.m[0].length),de,e:hit.e.e});
+      if(!used.has(hit.e.g))used.set(hit.e.g,{k:hit.e.g+"|"+(hit.e.t||""),orig:text.substr(i,hit.m[0].length),de,e:hit.e.e});
       i+=hit.m[0].length;
     }else{
       const w=text.slice(i).match(/^[\p{L}\d]+/u)[0];
@@ -1343,6 +1394,7 @@ function row(line,lang,used,cr){
   }
   const li=document.createElement("li");
   if(!lb)li.className="nolb";
+  li.dataset.src=line.slice(0,240);
   li.innerHTML=`<input type="checkbox" aria-label="erledigt">${lb?`<span class="lb">${lb}</span>`:""}<span class="st">${tr(rest.trim(),lang,used,cr)}</span>`;
   li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save()};
   return li;
@@ -1423,7 +1475,7 @@ function run(){
   res.els.forEach(li=>out.appendChild(li));
   $("outS").classList.toggle("hide",!units.length);
   if(res.unc&&!rng&&units.length)openPk(true);else $("pk").classList.add("hide");
-  updCur();save();lastUsed=used;renderGl();
+  updCur();save();lastUsed=used;renderGl();renderUnk();
 }
 
 const EXS=[
@@ -1431,7 +1483,7 @@ const EXS=[
 "Rang 1 (endroit): 2 m.e, 2 m.env, jeté, 2 m ens, répéter de * jusqu'à la fin\nRang 2: m.e jusqu'à 3 m de la fin, 3 m.env\nTour 3: monter 24 m, fermer en rond",
 "ch 4, sl st to join, 8 dc in ring\nch 1, 2 sc in each st around, sl st to first sc\nFasten off, weave in ends"];
 let ei=0;
-$("go").onclick=()=>{run();$("outS").querySelector("details").open=true;$("outS").scrollIntoView({behavior:"smooth",block:"start"})};
+$("go").onclick=()=>{run();reportUnknown(false);$("outS").querySelector("details").open=true;$("outS").scrollIntoView({behavior:"smooth",block:"start"})};
 $("mode").onchange=run;$("craft").onchange=run;
 $("ex").onclick=()=>{$("in").value=EXS[ei++%EXS.length];run()};
 $("pr").onclick=()=>print();
@@ -1606,7 +1658,7 @@ $("pf").onchange=async e=>{
     if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
     const parts=await ocrPage(f,t=>o.textContent=t,{us:"eng",uk:"eng",fr:"fra",nl:"nld"}[$("mode").value]||"eng+fra+nld");
     const txt=parts.map(p=>unwrap(p).join("\n")).join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
-    $("in").value=fixOcr(txt);rng=null;
+    $("in").value=fixOcr(txt);ocrText=$("in").value;rng=null;
     o.textContent="Text erkannt. Bitte lies den erkannten Text im Textfeld kurz durch, korrigiere Fehler und tippe dann erneut auf „Übersetzen“. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
     run();$("outS").scrollIntoView({behavior:"smooth"});
   }catch{o.textContent="Texterkennung fehlgeschlagen. Bitte tippe den Text ab oder probiere ein schärferes Foto."}
@@ -1643,24 +1695,150 @@ $("ns").onchange();
 $("nt").innerHTML="<tr><th>mm</th><th>US</th><th>UK</th></tr>"+NT.map(r=>`<tr><td>${fm(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
 
 // Glossar
+const CATS=["Maschen und Stiche","Zu- und Abnahmen","Anschlag, Abketten und Auffassen","Zöpfe und Kreuzungen","Muster und Techniken","Anweisungen (Reihen, Wiederholen)","Garn und Farbe","Material und Zubehör","Kleidungsteile und Maße","Fertigstellen und Nähen","Zahlen und Wörter"];
+const GROUPCAT={"Allgemeines Wort":"Zahlen und Wörter","Allgemeines Wort / Amigurumi-Teil":"Kleidungsteile und Maße","Teil des Kleidungsstücks / Maß":"Kleidungsteile und Maße","Teil des Kleidungsstücks":"Kleidungsteile und Maße","Teil des Kleidungsstücks / Zubehör":"Kleidungsteile und Maße","Material / Zubehör":"Material und Zubehör","Zusammennähen / Fertigstellen":"Fertigstellen und Nähen"};
+const CATRULES=[
+ [CATS[4],/tunesisch|vorwärtspass|rückwärtspass/i],
+ [CATS[2],/anschlag|abkett|kitchener|i-cord|provisor|auffass|maschenstich \(/i],
+ [CATS[3],/zopf|kreuz/i],
+ [CATS[1],/zunahme|zunehm|abnahme|abnehm|zusammenstr|zusammen abmaschen|überziehen|querfaden/i],
+ [CATS[9],/vernähen|spannen|dämpfen|\bnaht|nähen|abschneiden|steppstich|matratzen|überwendlich|ribbeln|sicherungsfaden|festziehen|zuziehen|zusammenziehen|ausstopfen|füllwatte|sicherheitsaugen/i],
+ [CATS[6],/farbe|garn|knäuel|strang|wolle|baumwolle|fädig|worsted|aran\b|dk\b/i],
+ [CATS[7],/nadel|raffer|schere|zähler|markierer/i],
+ [CATS[4],/muster|rippe|patent|brioche|entrelac|mosaik|waffel|wabe|korb|zickzack|glatt rechts|kraus|intarsia|jacquard|loch|spitze|granny|filet|krokodil|stern|popcorn|muschel|noppe|büschel|picot|perl|relief|tunesisch|doubleface|ferse|zwickel|verkürzte|raglan|nupp|flottier|fallmasche|fallen lassen|lifeline|tinken|rauten|bumerang|magic-loop|fadenring|schlauch/i],
+ [CATS[5],/wiederhol|\bbis\b|reihenende|rundenende|nächste|\bjede|in die |in den |in dieselbe|wenden|hinr\.|rückr\.|überspringen|halten|stilllegen|legen|zählt|enden mit|weiterarbeiten|gleichzeitig|im muster|wie zuvor|vor die arbeit|hinter die arbeit|schließen|\brunden?\b|\breihen?\b|ab \*|\* /i]
+];
+const SINGLE=/^(?:mitte|seite|rand|links|rechts|und|oder|mit|dann|danach|nun|ca\.|insgesamt|durch|über|unter|zwischen|vor|nach|auf|bis|alle|beide|andere|letzte|erste|zweite|dritte|vierte|nächste|jede\(r\)|gleiche|übrige|abwechselnd|zusammen|verkehrt|arbeiten|stricken|häkeln|links stricken|für|verwenden|misst|erneut|wie)$/i;
+const catOf=(e,de)=>{
+  if(GROUPCAT[e.e])return GROUPCAT[e.e];
+  if(/Ordnungszahl|Zahlwort|^n-mal|^Zweimal|^Einmal|^Dreimal/.test(e.e)||SINGLE.test(de.trim()))return CATS[10];
+  for(const t of [de,e.e])for(const [c,re] of CATRULES)if(re.test(t))return c;
+  return CATS[0]};
+const BASIC=new Set(["k","p","k2","p2","k2tog","p2tog","ssk","sl","psso","yo","kfb","m1","m1l","m1r","co","bo","st st","garter","rs","ws","rnd","row","rep","inc","dec","beg","pm","sm","st","to end","to last n sts","rep from * to end","rep from *","tbl","k1tbl","wyif","wyib","cn","in each st","in next st","in same st","next n sts","skip","turn","fo","ch","ch 4","sl st","sc","hdc / htr","dc","tr","mr","blo","flo","sc2tog","counts as dc","ch-sp","join","change color","MC","CC","gauge","swatch","rib","seed stitch","cable","lace","1x1 rib","k2tog tbl","sk2p","s2kp / cdd","c4f","c4b","MB","picot","bind off n sts","cast on n sts","pick up","pick up n sts","around","evenly","work even","in pattern","as established","until","continue","yarn","needle","hook","stitch marker","marker","size",
+ "m.e / end.","m.env / env.","jeté","n m ens","sjs","aug.","dim.","rang","tour","monter","rab.","point mousse","jersey","répéter de * jusqu'à la fin","jusqu'à la fin","ml","mc","ms","mi-b","db","b","anneau magique","côtes 1/1","point de riz","maille lisière","maille","glisser","fermer en rond","tourner",
+ "r","av","omslag","2 samen","opzetten","afkanten","rij / naald","ronde / toer","herhaal van * tot einde","tot het einde","vaste (v)","losse (l)","kettingsteek (ks)","stokje (stk)","halve stokje (hstk)","dubbel stokje (dstk)","magische ring","in elke st","gerstekorrelsteek","boordsteek","tricotsteek","ribbelsteek","meerderen","minderen","herhaal","steek (st)","2 r","2 av","zet n st op","telt als","keerlosse"]);
+const ABBR_SET=new Set("tbl wyif wyib psso kfb ssk sskp dpn pfb bor eor ltco jmco jssbo gsr wpi lli rli kll krl llip rlip tss tks tps trs tfs tdc thdc tsc tslst ttw etss tbo tbs msk esk blo flo htr hdc dtr ttr fpdc bpdc yoh yrh fsc fdc tch fch jayg inc dec beg rem foll cont patt approx alt rev tog rep rnd mi-b sjs sjd stk hstk dstk tstk vst lsk nld omsl opz afk herh meerd brk brp ssp sssk skp s2kpo sk2po sk2p p2sso pnso ksp kyok mb".split(" "));
+const NOTAB=/^(?:row|rib|hem|toe|arm|leg|ear|eye|end|top|new|sur|par|dos|col|fil|bol|wol|rij|het|een|met|tot|van|dan|nu|en|of|na|te|op|in|and|or|all|the|for|use|two|deux|twee|ten|dix)$/i;
+const isAbbr=e=>{if(e.wk)return false;const g=e.g,w=g.split(/\s*\/\s*|\s+/)[0].toLowerCase();
+  if(NOTAB.test(w))return false;
+  if(/\([a-z]{1,5}\)$/i.test(g)||ABBR_SET.has(w))return true;
+  if(/^[a-z]+-?\d+[a-z]*$/i.test(w)||/&/.test(w)||/[a-z]\./i.test(w))return true;
+  return w.length<=3&&/^[a-zà-ÿ]+$/i.test(w)};
 const ALL=(()=>{const seen=new Set(),o=[];
   for(const e of V){const k=e.g+"|"+(e.t||"");if(seen.has(k))continue;seen.add(k);
     let de=e.d;
     if(typeof de==="function"){e.re.lastIndex=0;const m=e.re.exec(fold(e.g))||[e.g,"n","n","n"];de=e.d(m,e.t==="uk"?"uk":"us")}
-    o.push({c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="nl"?"NL":e.t==="uk"?"UK":e.t==="us"?"US":"EN"})}
-  return o.sort((a,b)=>a.orig.localeCompare(b.orig,"de"))})();
+    o.push({k,c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="nl"?"NL":e.t==="uk"?"UK":e.t==="us"?"US":"EN",cat:catOf(e,de),basic:BASIC.has(e.g),abbr:isAbbr(e)})}
+  return o})();
+const ALLMAP=new Map(ALL.map(r=>[r.k,r]));
+const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const ckey=r=>nz(r.orig).replace(/[^a-z0-9äöü]/g,"")||nz(r.orig);
+const byAZ=(a,b)=>nz(a.orig).replace(/^[^a-z0-9]+/,"").localeCompare(nz(b.orig).replace(/^[^a-z0-9]+/,""),"de");
+const FAVKEY="maschen5fav";let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem(FAVKEY)||"[]"))}catch{}
+const saveFav=()=>{try{localStorage.setItem(FAVKEY,JSON.stringify([...FAV]))}catch{}};
+$("f-cat").innerHTML='<option value="">Alle Themen</option>'+CATS.map(c=>`<option>${esc(c)}</option>`).join("");
 let gm="c",auto=false;
-function renderGl(){
-  const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),q=nz($("gq").value.trim()),lf=$("gl2").value;
-  let rows=gm==="c"?[...lastUsed].map(([g,v])=>({orig:v.orig,de:v.de,e:v.e})):ALL.filter(r=>!lf||(lf==="EN"?["EN","US","UK"].includes(r.l):r.l===lf));
-  if(q)rows=rows.filter(r=>nz(r.orig+" "+r.de+" "+r.e).includes(q));
-  if(gm==="c"&&q&&!rows.length){auto=true;setG("a");return}
-  $("gl").innerHTML=rows.map(r=>`<tr><td>${esc(r.orig)}${gm==="a"?` <small style="color:var(--mut)">${r.l}${r.c?" · "+({h:"Häkeln",t:"Tunesisch",k:"Stricken"})[r.c]:""}</small>`:""}</td><td>${esc(r.de)}</td><td>${esc(r.e)}</td></tr>`).join("");
-  $("gn").textContent=gm==="c"&&!lastUsed.size?"Noch keine Übersetzung. Unter „Gesamtglossar“ findest du alle Begriffe.":rows.length?`${rows.length} Einträge${auto&&q?" · nicht in dieser Übersetzung, daher im Gesamtglossar gesucht":""}`:"Nichts gefunden.";
+const TECH={k:"Stricken",h:"Häkeln",t:"Tunesisch"};
+function filtered(){
+  const q=nz($("gq").value.trim()),fc=$("f-craft").value,fl=$("f-lang").value,fcat=$("f-cat").value,fb=$("f-basic").checked,fa=$("f-abbr").checked;
+  let rows=gm==="c"?[...lastUsed.values()].map(v=>({...(ALLMAP.get(v.k)||{cat:CATS[0],l:"EN"}),k:v.k,orig:v.orig,de:v.de,e:v.e})):gm==="f"?ALL.filter(r=>FAV.has(r.k)):ALL;
+  rows=rows.filter(r=>
+    (!fc||(fc==="k"?(r.c==="k"||!r.c):fc==="h"?(r.c==="h"||!r.c):fc==="t"?r.c==="t":!r.c))&&
+    (!fl||(fl==="EN"?["EN","US","UK"].includes(r.l):fl==="US"?["EN","US"].includes(r.l):fl==="UK"?["EN","UK"].includes(r.l):r.l===fl))&&
+    (!fcat||r.cat===fcat)&&(!fb||r.basic)&&(!fa||r.abbr));
+  if(q)rows=rows.filter(r=>nz(r.orig+" "+r.de+" "+r.e+" "+(r.cat||"")).includes(q));
+  return{rows,q,active:[fc,fl,fcat,fb,fa,$("f-sort").value==="cat"].filter(Boolean).length};
 }
-function setG(m){if(m==="c")auto=false;gm=m;$("gc").classList.toggle("on",m==="c");$("ga").classList.toggle("on",m==="a");$("gl2").classList.toggle("hide",m==="c");renderGl()}
-$("gc").onclick=()=>setG("c");$("ga").onclick=()=>setG("a");$("gq").oninput=renderGl;$("gs").onclick=renderGl;$("gq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();renderGl();e.target.blur()}};$("gl2").onchange=renderGl;
+function renderGl(){
+  const{rows:r0,q,active}=filtered();let rows=r0;
+  if(gm==="c"&&q&&!rows.length){auto=true;setG("a");return}
+  const bycat=$("f-sort").value==="cat";
+  rows=[...rows].sort(bycat?(a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||byAZ(a,b):byAZ);
+  let html="",last="",firstOf={};
+  rows.forEach(r=>{
+    if(bycat&&r.cat!==last){last=r.cat;html+=`<tr class="gh"><td colspan="4">${esc(r.cat)}</td></tr>`}
+    const L=(nz(r.orig).replace(/^[^a-z0-9]+/,"")[0]||"#").toUpperCase(),az=/[A-Z]/.test(L)?L:"#";
+    const mark=!bycat&&!firstOf[az]?(firstOf[az]=1,` data-az="${az}"`):"";
+    const fav=FAV.has(r.k);
+    html+=`<tr${mark}><td><button type="button" class="star${fav?" on":""}" data-k="${esc(r.k||"")}" aria-pressed="${fav}" aria-label="${fav?"Aus Merkliste entfernen":"Merken"}">${fav?"★":"☆"}</button></td><td>${esc(r.orig)}${gm!=="c"?` <small style="color:var(--mut)">${r.l||""}${r.c?" · "+TECH[r.c]:""}</small>`:""}</td><td>${esc(r.de)}</td><td>${esc(r.e)}</td></tr>`;
+  });
+  $("gl").innerHTML=html;
+  // A–Z-Leiste
+  const letters=Object.keys(firstOf).sort();
+  $("gaz").classList.toggle("hide",gm==="c"||bycat||rows.length<40);
+  $("gaz").innerHTML=letters.map(l=>`<button type="button" class="ghost" data-az="${l}">${l}</button>`).join("");
+  $("gfs").textContent=active?`Filter und Sortierung (${active} aktiv)`:"Filter und Sortierung";
+  const none=gm==="c"&&!lastUsed.size;
+  $("gn").textContent=none?"Noch keine Übersetzung. Unter „Gesamtglossar“ findest du alle Begriffe.":gm==="f"&&!FAV.size?"Noch keine Lieblingsbegriffe. Tippe in der Liste auf ☆, um einen Begriff zu merken.":rows.length?`${rows.length} Einträge${auto&&q?" · nicht in dieser Übersetzung, daher im Gesamtglossar gesucht":""}`:"Nichts gefunden.";
+  $("gnm").innerHTML=!rows.length&&q&&gm!=="c"?`<button type="button" class="ghost" id="gnm-b">„${esc($("gq").value.trim().slice(0,40))}“ als fehlenden Begriff melden</button>`:"";
+}
+function setG(m){if(m==="c")auto=false;gm=m;$("gc").classList.toggle("on",m==="c");$("ga").classList.toggle("on",m==="a");$("gf").classList.toggle("on",m==="f");renderGl()}
+$("gc").onclick=()=>setG("c");$("ga").onclick=()=>setG("a");$("gf").onclick=()=>setG("f");
+$("gq").oninput=renderGl;$("gs").onclick=renderGl;$("gq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();renderGl();e.target.blur()}};
+["f-craft","f-lang","f-cat","f-sort","f-basic","f-abbr"].forEach(id=>$(id).onchange=renderGl);
+$("f-reset").onclick=()=>{$("f-craft").value="";$("f-lang").value="";$("f-cat").value="";$("f-sort").value="az";$("f-basic").checked=false;$("f-abbr").checked=false;renderGl()};
+$("gl").onclick=e=>{const b=e.target.closest(".star");if(!b)return;const k=b.dataset.k;FAV.has(k)?FAV.delete(k):FAV.add(k);saveFav();if(gm==="f")renderGl();else{const on=FAV.has(k);b.classList.toggle("on",on);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Aus Merkliste entfernen":"Merken")}};
+$("gaz").onclick=e=>{const b=e.target.closest("button[data-az]");if(!b)return;const row=$("gl").querySelector(`tr[data-az="${b.dataset.az}"]`);if(row)$("gwrap").scrollTop=row.offsetTop-34};
 renderGl();
+
+// Fehlende Begriffe melden
+async function ntfySend(title,tags,message){
+  const r=await fetch("https://ntfy.sh/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:NTFY,title,tags,message:message.slice(0,3800)})});
+  if(!r.ok)throw 0;
+}
+function openMiss(word){$("gmS").classList.remove("hide");if(word!=null)$("m-word").value=word;$("m-st").textContent="";$("m-word").focus()}
+$("gmiss").onclick=()=>openMiss();
+$("gnm").onclick=e=>{if(e.target.id==="gnm-b")openMiss($("gq").value.trim())};
+$("m-cancel").onclick=()=>$("gmS").classList.add("hide");
+$("m-send").onclick=async e=>{
+  const w=$("m-word").value.trim();
+  if(!w){$("m-st").textContent="Bitte den Begriff eintragen.";return}
+  const btn=e.target;btn.disabled=true;$("m-st").textContent="Sende …";
+  try{
+    await ntfySend("Maschen: Vokabel fehlt",["books"],`Begriff: ${w}\nSprache: ${$("m-lang").value}\nTechnik: ${$("m-craft").value}\nBedeutung: ${$("m-mean").value.trim()||"-"}\nSatz: ${$("m-ex").value.trim()||"-"}\nv${VERSION}`);
+    ["m-word","m-mean","m-ex"].forEach(id=>$(id).value="");$("gmS").classList.add("hide");
+    $("gmiss").textContent="✓ Gemeldet, danke!";setTimeout(()=>$("gmiss").textContent="Fehlt ein Begriff? Melden",4000);
+  }catch{$("m-st").textContent="Senden fehlgeschlagen. Bitte später noch einmal versuchen."}
+  btn.disabled=false;
+};
+
+// Unbekannte Wörter: sichtbar machen und (wenn erlaubt) anonym sammeln
+const AUTOKEY="maschen5auto",SENTKEY="maschen5unk",DAYKEY="maschen5day";let ocrText="";
+const autoOn=()=>{try{return localStorage.getItem(AUTOKEY)!=="0"}catch{return true}};
+$("g-auto").checked=autoOn();
+$("g-auto").onchange=e=>{try{localStorage.setItem(AUTOKEY,e.target.checked?"1":"0")}catch{}renderUnk()};
+const sentSet=()=>{try{return new Set(JSON.parse(localStorage.getItem(SENTKEY)||"[]"))}catch{return new Set()}};
+function unknownWords(){
+  const m=new Map();
+  $("out").querySelectorAll("li").forEach(li=>li.querySelectorAll(".unk").forEach(sp=>{
+    const w=sp.textContent.trim().toLowerCase();
+    if(w.length<4||!/^[a-zà-ÿ'-]+$/i.test(w)||m.has(w))return;
+    const src=(li.dataset.src||li.textContent).replace(/\s+/g," "),i=nz(src).indexOf(nz(w));
+    m.set(w,i<0?"":src.slice(Math.max(0,i-30),i+w.length+30).trim());
+  }));
+  return m;
+}
+function renderUnk(){
+  const m=unknownWords(),sent=sentSet(),el=$("unkn");
+  if(!m.size){el.innerHTML="";return}
+  const words=[...m.keys()],open=words.filter(w=>!sent.has(w));
+  el.innerHTML=`${words.length} ${words.length===1?"Wort":"Wörter"} nicht erkannt: <b>${esc(words.slice(0,8).join(", "))}${words.length>8?" …":""}</b>. `+(open.length?`<button type="button" class="ghost" id="unk-send">Dem Wörterbuch melden</button>`:"✓ Dem Wörterbuch gemeldet, danke!");
+}
+async function reportUnknown(manual){
+  if(!manual&&(!autoOn()||($("in").value===ocrText&&ocrText)))return;
+  const sent=sentSet(),fresh=[...unknownWords()].filter(([w])=>!sent.has(w)).slice(0,15);
+  if(!fresh.length)return;
+  if(!manual){ // höchstens 6 automatische Meldungen pro Tag
+    const day=new Date().toISOString().slice(0,10);let d={};try{d=JSON.parse(localStorage.getItem(DAYKEY)||"{}")}catch{}
+    if(d.day!==day)d={day,n:0};if(d.n>=6)return;d.n++;try{localStorage.setItem(DAYKEY,JSON.stringify(d))}catch{}
+  }
+  try{
+    await ntfySend(`Maschen: ${fresh.length} unbekannte Woerter`,["question"],`${manual?"Manuell":"Automatisch"} gemeldet · ${$("det").textContent}\n`+fresh.map(([w,c])=>`${w}${c?`   ←   …${c}…`:""}`).join("\n")+`\nv${VERSION}`);
+    fresh.forEach(([w])=>sent.add(w));try{localStorage.setItem(SENTKEY,JSON.stringify([...sent].slice(-2000)))}catch{}
+    renderUnk();
+  }catch{}
+}
+$("unkn").onclick=e=>{if(e.target.id==="unk-send"){e.target.disabled=true;e.target.textContent="Sende …";reportUnknown(true)}};
 
 // Wünsche
 $("wi").classList.toggle("hide",!SLUG);
@@ -1718,7 +1896,7 @@ const HELP={
  inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
  outS:"Hier steht deine Anleitung auf Deutsch. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Texte, die keine Anweisungen sind (zum Beispiel die Materialliste), bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
  cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert.",
- glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Suchfeld findest du ein bestimmtes Wort schnell.",
+ glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Stern merkst du dir Begriffe und findest sie unter „Meine Begriffe“. Unter „Filter und Sortierung“ wählst du Stricken oder Häkeln, die Sprache und das Thema. Fehlt ein Wort, kannst du es melden.",
  szS:"Deine Maschenprobe weicht von der Anleitung ab? Trage ein, wie viele Maschen und Reihen auf 10 cm in der Anleitung und bei dir stehen. Dann rechnet die Seite die Maschen- und Reihenzahlen für dich um.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
  wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
