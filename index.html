@@ -106,7 +106,7 @@ footer{text-align:center;color:var(--mut);font-size:.84rem;line-height:1.5}
 footer b{color:var(--acc);font-weight:700}
 @media(max-width:560px){h1{font-size:1.35rem}section{padding:16px 14px;border-radius:18px}.ico{width:30px;height:30px;margin-right:8px}ol li{font-size:1.05rem;padding:12px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.q,.tip{display:none!important}body{background:#fff}.noprint,.row,button,.deco,footer{display:none!important}section{border:0;box-shadow:none}}
+@media print{.tabs{display:none!important}.q,.tip{display:none!important}body{background:#fff}.noprint,.row,button,.deco,footer{display:none!important}section{border:0;box-shadow:none}}
 .lead{margin:0 0 10px;color:var(--fg);font-size:.96rem}
 section>details>summary{position:relative}
 .q{margin:0 auto 0 8px;width:28px;height:28px;padding:0;border:none;border-radius:50%;background:var(--lav);color:var(--lavd);font:800 1rem/1 Nunito,sans-serif;box-shadow:none;cursor:help;display:inline-grid;place-items:center;flex-shrink:0}
@@ -129,6 +129,17 @@ tr.gh td{background:var(--lav);color:var(--lavd);font-weight:800;font-size:.9rem
 .flt>summary::after{content:"▾";color:var(--acc)}
 .flt[open]>summary::after{content:"▴"}
 td:first-child{padding-left:4px;padding-right:0}
+.tabs{order:-7;position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin:0 0 12px;background:linear-gradient(180deg,rgba(255,246,242,.97),rgba(255,246,242,.88));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabs button{flex:1 0 auto;background:#fff;color:var(--acc);border:1.5px solid #ecc6d3;box-shadow:none;padding:12px 18px;font-size:1rem;white-space:nowrap}
+.tabs button:hover{background:var(--soft);transform:none;box-shadow:none}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;border-color:var(--acc)}
+.tab-off{display:none!important}
+.grid.fg select,.grid.fg input{width:100%}
+.gh2{font:600 1rem Fraunces,Georgia,serif;color:var(--plum);margin:16px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--lav)}
+.nd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed #ecd7de;font-size:1rem;line-height:1.45}
+.nd small{color:var(--mut)}
+.nd-b{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.nd-b button{padding:7px 14px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -142,6 +153,12 @@ td:first-child{padding-left:4px;padding-right:0}
 </header>
 <figure class="quote" id="qt"></figure>
 <div class="stitches deco" style="order:-7"></div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche der Seite">
+  <button type="button" role="tab" data-t="u" aria-selected="true">Übersetzen</button>
+  <button type="button" role="tab" data-t="m" aria-selected="false">Nadeln &amp; Material</button>
+  <button type="button" role="tab" data-t="w" aria-selected="false">Wörterbuch</button>
+  <button type="button" role="tab" data-t="h" aria-selected="false">Hilfe</button>
+</nav>
 
 <section class="noprint" id="inS">
   <h2>🧶 Original-Anleitung einfügen</h2>
@@ -252,11 +269,55 @@ td:first-child{padding-left:4px;padding-right:0}
   <div class="res" id="sz"></div>
   <p class="hint">Rechnet Anleitungswerte auf deine Maschenprobe um. Bei Mustersätzen bitte auf den Rapport runden.</p>
 </section>
+<section class="noprint" id="nadS">
+  <h2>🪡 Meine Nadeln und Haken</h2>
+  <details class="flt" id="n-formbox">
+    <summary>Nadel oder Haken hinzufügen</summary>
+    <div class="grid fg" style="margin-top:12px">
+      <div><label for="n-art">Art</label><select id="n-art"></select></div>
+      <div><label for="n-mm">Stärke</label><select id="n-mm"></select><input id="n-mm2" type="number" step="0.05" min="0.5" max="40" class="hide" placeholder="Stärke in mm" style="margin-top:6px"></div>
+      <div><label for="n-len">Länge in cm (freiwillig)</label><input id="n-len" type="number" min="1" max="300"></div>
+      <div><label for="n-mat">Material</label><select id="n-mat"></select></div>
+      <div><label for="n-brand">Marke oder Set</label><input id="n-brand" type="text" autocomplete="off"></div>
+      <div><label for="n-cnt">Anzahl</label><input id="n-cnt" type="number" min="1" max="99" value="1"></div>
+      <div><label for="n-where">Aufbewahrung</label><input id="n-where" type="text" autocomplete="off"></div>
+      <div><label for="n-note">Notiz</label><input id="n-note" type="text" autocomplete="off"></div>
+    </div>
+    <div class="row"><button type="button" id="n-save">Hinzufügen</button><button type="button" class="ghost hide" id="n-cancel">Abbrechen</button><span id="n-st" class="hint"></span></div>
+  </details>
+  <div class="row"><select id="n-fart" aria-label="Art filtern"></select><input type="search" id="n-q" placeholder="Suchen …" aria-label="Nadeln durchsuchen"><button type="button" class="ghost" id="n-gaps">Welche Stärken fehlen mir?</button></div>
+  <p class="hint" id="n-gapres"></p>
+  <div id="n-list"></div>
+  <p class="hint" id="n-count"></p>
+</section>
+<section class="noprint" id="garnS">
+  <h2>🧶 Garn und Zubehör (einfach)</h2>
+  <details class="flt" id="s-form">
+    <summary>Eintrag hinzufügen</summary>
+    <div class="grid fg" style="margin-top:12px">
+      <div><label for="s-kind">Art</label><select id="s-kind"></select></div>
+      <div><label for="s-name">Name</label><input id="s-name" type="text" autocomplete="off"></div>
+      <div><label for="s-qty">Menge</label><input id="s-qty" type="text" autocomplete="off" placeholder="z. B. 3 Knäuel"></div>
+      <div><label for="s-note">Notiz</label><input id="s-note" type="text" autocomplete="off"></div>
+    </div>
+    <div class="row"><button type="button" id="s-save">Hinzufügen</button><button type="button" class="ghost hide" id="s-cancel">Abbrechen</button><span id="s-st" class="hint"></span></div>
+  </details>
+  <div id="s-list" style="margin-top:10px"></div>
+</section>
 <section class="noprint" id="ndS">
   <h2>🧵 Nadelstärken</h2>
   <div class="row" style="margin-top:0"><label style="margin:0">Ich habe:</label><select id="ns"></select></div>
   <div class="res" id="nres"></div>
+  <div class="res" id="nstock" style="font-size:1rem"></div>
   <details><summary class="hint">Ganze Tabelle (Stricknadeln)</summary><table id="nt"></table></details>
+</section>
+<section class="noprint" id="bkS">
+  <h2>💾 Meine Daten sichern</h2>
+  <p class="hint" style="margin-top:0">Deine Nadeln, Merklisten und Einstellungen liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls das Gerät gelöscht oder gewechselt wird.</p>
+  <div class="row"><button type="button" id="bk-save">Sicherung speichern</button><button type="button" class="ghost" id="bk-load">Sicherung einspielen</button><input type="file" id="bk-file" accept="application/json,.json" class="hide"></div>
+  <p class="hint" id="bk-last"></p>
+  <p class="hint" id="bk-warn" style="color:#b4476d;font-weight:700"></p>
+  <p class="hint" id="bk-msg"></p>
 </section>
 <section class="noprint" id="wsS">
   <h2>💡 Wunsch oder Idee</h2>
@@ -322,6 +383,14 @@ td:first-child{padding-left:4px;padding-right:0}
     <details><summary>Kann ich die Seite wie eine App nutzen?</summary>
       <p><b>iPhone:</b> in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. <b>Android:</b> im Chrome-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Die Textübersetzung funktioniert danach meist auch ohne Internet. Foto-Erkennung und Meldungen brauchen eine Verbindung.</p></details>
 
+    <h3>Nadeln und Sicherung</h3>
+    <details><summary>Wie lege ich meine Nadeln und Haken an?</summary>
+      <p>Wechsle oben auf „Nadeln &amp; Material“ und öffne „Nadel oder Haken hinzufügen“. Wähle Art und Stärke, trage Länge, Material, Marke, Anzahl und den Aufbewahrungsort ein und tippe auf „Hinzufügen“. Mit „Ändern“ korrigierst du einen Eintrag, „Löschen“ fragt zur Sicherheit noch einmal nach.</p></details>
+    <details><summary>Wofür ist „Welche Stärken fehlen mir?“</summary>
+      <p>Wähle über der Liste eine Art, zum Beispiel „Häkelnadel“. Die Seite zeigt dir, welche gängigen Stärken von 2 bis 10 mm du noch nicht hast. Bei den Nadelstärken siehst du außerdem sofort, ob du die gesuchte Stärke schon besitzt.</p></details>
+    <details><summary>Warum soll ich meine Daten sichern?</summary>
+      <p>Deine Einträge liegen nur auf diesem Gerät. Wird die Seite gelöscht oder das Gerät gewechselt, wären sie weg. Tippe im Bereich „Meine Daten sichern“ auf „Sicherung speichern“. Es entsteht eine kleine Datei, die du auf dem iPad zum Beispiel in „Dateien“ ablegst. Mit „Sicherung einspielen“ holst du alles wieder zurück. Die Seite erinnert dich, wenn eine Sicherung länger her ist.</p></details>
+
     <h3>Versionen</h3>
     <details><summary>Was ist neu?</summary><ul id="chg"></ul></details>
 
@@ -338,12 +407,13 @@ td:first-child{padding-left:4px;padding-right:0}
 
 <script>
 const CHANGES=[
-["5.3","11.10.2026","Wörterbuch mit Filtern (Stricken, Häkeln, Tunesisch, Sprache, Thema, häufige Begriffe, Abkürzungen), Sortierung nach Thema, Buchstaben-Leiste und Merkliste mit Sternen. Fehlende Begriffe lassen sich melden, nicht erkannte Wörter werden auf Wunsch anonym gesammelt."],
-["5.2","11.10.2026","Wörterbuch stark erweitert: Brioche, Entrelac, Mosaikmuster, Tunesisch häkeln (neu wählbar), Zopfkreuzungen mit ausformulierter Anweisung, viele Anschläge und Abkettungen (Judys magischer Anschlag, isländisch, russisch …), Krokodilmasche, Filethäkeln, Spitzenarten, Formungsanweisungen und mehr, auch auf Französisch und Niederländisch."],
-["5.1","11.10.2026","Kleine Fragezeichen mit Erklärungen an jedem Bereich. Verständlichere Überschriften („Original-Anleitung einfügen“, „Deine Anleitung auf Deutsch“, „Maschenprobe umrechnen“, „Wunsch oder Idee“)."],
-["5.0","11.10.2026","Niederländisch als neue Sprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenangaben (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
-["4.9","11.10.2026","Neues, ruhigeres Design (andere Hintergrundmotive als im Header, runde Haken, Symbol-Chips), Akzente werden beim Übersetzen ignoriert."],
-["4.8","11.10.2026","Glossar stark erweitert (u. a. Randmasche / maille lisière, Anschläge, Zöpfe, Häkelstiche, Kleidungsteile). Das Datum unten folgt jetzt automatisch der Version."],
+["5.4","22.12.2026","Neue Reiter (Übersetzen, Nadeln & Material, Wörterbuch, Hilfe). Nadelkatalog mit Art, Stärke, Länge, Material und Aufbewahrung, Anzeige des Bestands bei den Nadelstärken, einfache Garn- und Zubehörliste und Sicherung als Datei."],
+["5.3","","Wörterbuch mit Filtern (Stricken, Häkeln, Tunesisch, Sprache, Thema, häufige Begriffe, Abkürzungen), Sortierung nach Thema, Buchstaben-Leiste und Merkliste mit Sternen. Fehlende Begriffe lassen sich melden, nicht erkannte Wörter werden auf Wunsch anonym gesammelt."],
+["5.2","","Wörterbuch stark erweitert: Brioche, Entrelac, Mosaikmuster, Tunesisch häkeln (neu wählbar), Zopfkreuzungen mit ausformulierter Anweisung, viele Anschläge und Abkettungen (Judys magischer Anschlag, isländisch, russisch …), Krokodilmasche, Filethäkeln, Spitzenarten, Formungsanweisungen und mehr, auch auf Französisch und Niederländisch."],
+["5.1","","Kleine Fragezeichen mit Erklärungen an jedem Bereich. Verständlichere Überschriften („Original-Anleitung einfügen“, „Deine Anleitung auf Deutsch“, „Maschenprobe umrechnen“, „Wunsch oder Idee“)."],
+["5.0","","Niederländisch als neue Sprache: rund 230 niederländische Begriffe für Stricken und Häkeln, passende Reihen- und Rundenangaben (naald, rij, ronde), Foto-Erkennung für Niederländisch."],
+["4.9","","Neues, ruhigeres Design (andere Hintergrundmotive als im Header, runde Haken, Symbol-Chips), Akzente werden beim Übersetzen ignoriert."],
+["4.8","","Glossar stark erweitert (u. a. Randmasche / maille lisière, Anschläge, Zöpfe, Häkelstiche, Kleidungsteile). Das Datum unten folgt jetzt automatisch der Version."],
 ["4.7","","Hilfe & FAQ, automatische Reihennummerierung, Beispieltext im Feld entfernt."],
 ["4.6","","Neues Hintergrundmuster, übersichtlicherer Bereich zum Einfügen der Anleitung."],
 ["4.5","","Bessere Foto-Erkennung für Zeitschriftenseiten, Rückfrage zum Anleitungsbereich."],
@@ -1840,6 +1910,150 @@ async function reportUnknown(manual){
 }
 $("unkn").onclick=e=>{if(e.target.id==="unk-send"){e.target.disabled=true;e.target.textContent="Sende …";reportUnknown(true)}};
 
+// ---- Material: Nadelkatalog, Garn & Zubehör, Sicherung, Reiter ----
+const MMLIST=[1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.5,5,5.5,6,6.5,7,8,9,10,12,15,20];
+const ARTEN=["Rundstricknadel","Nadelspiel (Sockennadeln)","Stricknadel gerade","Häkelnadel","Tunesische Häkelnadel","Zopfnadel / Hilfsnadel","Sonstiges"];
+const MATS=["Holz / Bambus","Metall","Kunststoff","Carbon","Sonstiges"];
+const fmm=n=>String(n).replace(".",",");
+const loadList=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch{return[]}};
+const saveList=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const stamp=()=>{try{localStorage.setItem("maschen5changed",Date.now())}catch{}renderBk()};
+const mkId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const optHtml=(a,sel)=>a.map(x=>`<option${x===sel?" selected":""}>${esc(x)}</option>`).join("");
+$("n-art").innerHTML=optHtml(ARTEN);$("n-fart").innerHTML='<option value="">Alle Arten</option>'+optHtml(ARTEN);$("n-mat").innerHTML=optHtml(MATS);
+$("n-mm").innerHTML=MMLIST.map(m=>`<option value="${m}"${m===4?" selected":""}>${fmm(m)} mm</option>`).join("")+'<option value="other">Andere Stärke …</option>';
+$("n-mm").onchange=()=>$("n-mm2").classList.toggle("hide",$("n-mm").value!=="other");
+const sizeInfo=mm=>{const r=NT.find(x=>x[0]===mm);return r?[r[1]!=="–"?"US "+r[1]:"",r[2]!=="–"?"UK "+r[2]:""].filter(Boolean).join(" · "):""};
+
+// Allgemeiner Katalog: speichern, ändern, zweistufig löschen
+function Catalog(o){
+  let items=loadList(o.key),editId=null;
+  const api={all:()=>items,draw};
+  function draw(){o.list.innerHTML=o.html(items);o.after&&o.after(items)}
+  function reset(){editId=null;o.clear();o.save.textContent="Hinzufügen";o.cancel.classList.add("hide");o.status.textContent=""}
+  o.save.onclick=()=>{
+    const it=o.read();if(!it)return;
+    items=editId?items.map(x=>x.id===editId?{...x,...it}:x):[...items,{id:mkId(),...it}];
+    saveList(o.key,items);reset();draw();stamp();o.status.textContent="✓ Gespeichert";setTimeout(()=>{if(!editId)o.status.textContent=""},2500);
+  };
+  o.cancel.onclick=reset;
+  o.list.onclick=e=>{
+    const b=e.target.closest("button[data-a]");if(!b)return;const id=b.dataset.id;
+    if(b.dataset.a==="del"){
+      if(b.dataset.sure){items=items.filter(x=>x.id!==id);saveList(o.key,items);draw();stamp()}
+      else{b.dataset.sure="1";b.textContent="Wirklich löschen?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Löschen"}},4000)}
+    }else if(b.dataset.a==="edit"){
+      const it=items.find(x=>x.id===id);if(!it)return;editId=id;o.write(it);
+      o.save.textContent="Speichern";o.cancel.classList.remove("hide");o.open&&o.open();o.form.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  };
+  draw();return api;
+}
+const btns=id=>`<span class="nd-b"><button type="button" class="ghost" data-a="edit" data-id="${id}">Ändern</button><button type="button" class="ghost" data-a="del" data-id="${id}">Löschen</button></span>`;
+
+// -- Nadeln und Haken
+let needles;
+needles=Catalog({
+  key:"maschen5needles",list:$("n-list"),save:$("n-save"),cancel:$("n-cancel"),status:$("n-st"),form:$("n-formbox"),open:()=>{$("n-formbox").open=true},
+  read(){
+    const sel=$("n-mm").value,mm=sel==="other"?parseFloat($("n-mm2").value.replace(",",".")):parseFloat(sel);
+    if(!(mm>0)){$("n-st").textContent="Bitte die Stärke angeben.";return null}
+    return{art:$("n-art").value,mm,len:$("n-len").value?+$("n-len").value:"",mat:$("n-mat").value,brand:$("n-brand").value.trim(),n:Math.max(1,parseInt($("n-cnt").value)||1),where:$("n-where").value.trim(),note:$("n-note").value.trim()};
+  },
+  write(it){
+    $("n-art").value=it.art;$("n-mat").value=it.mat;
+    if(MMLIST.includes(it.mm)){$("n-mm").value=it.mm}else{$("n-mm").value="other";$("n-mm2").value=it.mm}
+    $("n-mm").onchange();$("n-len").value=it.len;$("n-brand").value=it.brand;$("n-cnt").value=it.n;$("n-where").value=it.where;$("n-note").value=it.note;
+  },
+  clear(){$("n-mm").value="4";$("n-mm2").value="";$("n-mm").onchange();["n-len","n-brand","n-where","n-note"].forEach(id=>$(id).value="");$("n-cnt").value=1},
+  html(items){
+    const q=nz($("n-q").value.trim()),fa=$("n-fart").value;
+    const rows=items.filter(x=>(!fa||x.art===fa)&&(!q||nz([x.art,x.mm,x.mat,x.brand,x.where,x.note].join(" ")).includes(q)));
+    const total=items.reduce((s,x)=>s+(x.n||1),0);
+    $("n-count").textContent=items.length?`${total} Nadeln und Haken in ${items.length} Einträgen${rows.length!==items.length?` · ${rows.length} passen zum Filter`:""}`:"Noch nichts eingetragen. Öffne oben „Nadel oder Haken hinzufügen“.";
+    let out="";
+    for(const art of ARTEN){
+      const g=rows.filter(x=>x.art===art).sort((a,b)=>a.mm-b.mm);if(!g.length)continue;
+      out+=`<h3 class="gh2">${esc(art)}</h3>`+g.map(x=>`<div class="nd"><div><b>${fmm(x.mm)} mm</b>${x.len?` · ${x.len} cm`:""} · ${esc(x.mat)}${x.brand?` · ${esc(x.brand)}`:""} · ×${x.n||1}<br><small>${[sizeInfo(x.mm),x.where&&"Ort: "+esc(x.where),x.note&&esc(x.note)].filter(Boolean).join(" · ")}</small></div>${btns(x.id)}</div>`).join("");
+    }
+    return out;
+  },
+  after(){stockInfo()}
+});
+$("n-fart").onchange=()=>needles.draw();$("n-q").oninput=()=>needles.draw();
+$("n-gaps").onclick=()=>{
+  const art=$("n-fart").value,el=$("n-gapres");
+  if(!art){el.textContent="Bitte oben zuerst eine Art wählen, zum Beispiel „Rundstricknadel“.";return}
+  const have=new Set(needles.all().filter(x=>x.art===art).map(x=>x.mm)),common=[2,2.5,3,3.5,4,4.5,5,5.5,6,7,8,9,10],miss=common.filter(m=>!have.has(m));
+  el.textContent=miss.length?`Bei „${art}“ fehlen dir die gängigen Stärken: ${miss.map(fmm).join(", ")} mm.`:`Bei „${art}“ hast du alle gängigen Stärken von 2 bis 10 mm.`;
+};
+// Bestand bei den Nadelstärken anzeigen
+function stockInfo(){
+  const el=$("nstock");if(!el||!needles)return;const i=$("ns").value;if(i===""||!NT[i]){el.textContent="";return}
+  if(!needles)return;const mm=NT[i][0],hit=needles.all().filter(x=>x.mm===mm);
+  el.innerHTML=hit.length?`✓ In deinem Bestand: ${hit.map(x=>`${esc(x.art)}${x.len?" "+x.len+" cm":""} (×${x.n||1})`).join(", ")}`:`Diese Stärke (${fmm(mm)} mm) hast du noch nicht in deinem Katalog.`;
+}
+{const old=$("ns").onchange;$("ns").onchange=()=>{old();stockInfo()};stockInfo()}
+
+// -- Garn und Zubehör (einfach)
+const SUP=["Garn","Zubehör"];
+$("s-kind").innerHTML=optHtml(SUP);
+Catalog({
+  key:"maschen5supplies",list:$("s-list"),save:$("s-save"),cancel:$("s-cancel"),status:$("s-st"),form:$("s-form"),
+  read(){const name=$("s-name").value.trim();if(!name){$("s-st").textContent="Bitte einen Namen eintragen.";return null}return{kind:$("s-kind").value,name,qty:$("s-qty").value.trim(),note:$("s-note").value.trim()}},
+  write(it){$("s-kind").value=it.kind;$("s-name").value=it.name;$("s-qty").value=it.qty;$("s-note").value=it.note},
+  clear(){["s-name","s-qty","s-note"].forEach(id=>$(id).value="")},
+  html(items){
+    if(!items.length)return'<p class="hint">Noch nichts eingetragen.</p>';
+    return SUP.map(k=>{const g=items.filter(x=>x.kind===k).sort((a,b)=>a.name.localeCompare(b.name,"de"));return g.length?`<h3 class="gh2">${k}</h3>`+g.map(x=>`<div class="nd"><div><b>${esc(x.name)}</b>${x.qty?` · ${esc(x.qty)}`:""}${x.note?`<br><small>${esc(x.note)}</small>`:""}</div>${btns(x.id)}</div>`).join(""):""}).join("");
+  }
+});
+
+// -- Sicherung
+function renderBk(){
+  const keys=Object.keys(localStorage).filter(k=>k.startsWith("maschen")),last=+localStorage.getItem("maschen5backup")||0,chg=+localStorage.getItem("maschen5changed")||0;
+  const days=last?Math.floor((Date.now()-last)/864e5):null,has=needles.all().length+loadList("maschen5supplies").length>0;
+  $("bk-last").textContent=last?`Letzte Sicherung: ${new Date(last).toLocaleDateString("de-DE")} (${days===0?"heute":`vor ${days} ${days===1?"Tag":"Tagen"}`}).`:"Noch keine Sicherung gemacht.";
+  $("bk-warn").textContent=has&&chg>last&&(!last||days>=14)?"Du hast Daten, die noch nicht gesichert sind. Bitte jetzt eine Sicherung speichern.":"";
+}
+$("bk-save").onclick=()=>{
+  const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("maschen"))d[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify({app:"maschen-uebersetzer",version:VERSION,date:new Date().toISOString(),data:d},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`maschen-sicherung-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  try{localStorage.setItem("maschen5backup",Date.now())}catch{}renderBk();$("bk-msg").textContent="Sicherung erstellt. Auf dem iPad kannst du sie unter „In Dateien sichern“ ablegen.";
+};
+let pendingRestore=null;
+$("bk-load").onclick=()=>$("bk-file").click();
+$("bk-file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());if(j.app!=="maschen-uebersetzer"||!j.data)throw 0;
+    pendingRestore=j;
+    $("bk-msg").innerHTML=`Sicherung vom ${new Date(j.date).toLocaleDateString("de-DE")} gefunden (${Object.keys(j.data).length} Datenpakete). Deine aktuellen Daten werden dabei ersetzt. <button type="button" id="bk-yes">Ja, einspielen</button> <button type="button" class="ghost" id="bk-no">Abbrechen</button>`;
+  }catch{pendingRestore=null;$("bk-msg").textContent="Diese Datei ist keine gültige Sicherung dieser Seite."}
+  e.target.value="";
+};
+$("bk-msg").onclick=e=>{
+  if(e.target.id==="bk-no"){pendingRestore=null;$("bk-msg").textContent=""}
+  if(e.target.id==="bk-yes"&&pendingRestore){
+    Object.keys(localStorage).filter(k=>k.startsWith("maschen")).forEach(k=>localStorage.removeItem(k));
+    Object.entries(pendingRestore.data).forEach(([k,v])=>{if(k.startsWith("maschen"))try{localStorage.setItem(k,v)}catch{}});
+    $("bk-msg").textContent="Sicherung eingespielt. Die Seite lädt neu …";setTimeout(()=>location.reload(),600);
+  }
+};
+renderBk();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+// -- Reiter
+const TABOF={inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
+function showTab(t){
+  document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("tab-off",TABOF[s.id]!==t));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  try{localStorage.setItem("maschen5tab",t)}catch{}
+}
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b){showTab(b.dataset.t);window.scrollTo({top:0,behavior:"smooth"})}};
+
 // Wünsche
 $("wi").classList.toggle("hide",!SLUG);
 $("ws").onclick=async()=>{
@@ -1900,6 +2114,9 @@ const HELP={
  szS:"Deine Maschenprobe weicht von der Anleitung ab? Trage ein, wie viele Maschen und Reihen auf 10 cm in der Anleitung und bei dir stehen. Dann rechnet die Seite die Maschen- und Reihenzahlen für dich um.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
  wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
+ nadS:"Hier führst du Buch über deine Stricknadeln und Häkelnadeln: Art, Stärke, Länge, Material und wo sie liegen. So siehst du auf einen Blick, was du hast. Mit „Welche Stärken fehlen mir?“ erfährst du, was dir noch fehlt.",
+ garnS:"Eine einfache Merkliste für Garn und Zubehör, zum Beispiel Knöpfe, Reißverschlüsse oder Markierer. Mehr als Name und Menge brauchst du nicht einzutragen.",
+ bkS:"Speichert alle deine Eintragungen als Datei auf deinem Gerät, auf dem iPad zum Beispiel in „Dateien“. Mit „Sicherung einspielen“ holst du alles zurück, auch auf einem neuen Gerät. Bitte sichere regelmäßig.",
  faqS:"Antworten auf häufige Fragen und eine kurze Erklärung, wie die Seite funktioniert.",
  lang:"Die Seite erkennt meistens selbst, in welcher Sprache die Anleitung geschrieben ist und ob sie zum Stricken, Häkeln oder Tunesisch Häkeln gehört. Liegt sie falsch, wähle es hier selbst aus."
 };
@@ -1916,7 +2133,7 @@ document.addEventListener("click",closeQ);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
 {const lab=document.querySelector(".opts label"),w=document.createElement("span");w.className="qw";lab.after(w);addHelp(w,HELP.lang)}
 // Einklappbare Boxen (Zustand wird gemerkt)
-{const OPEN={inS:1,outS:1,cntS:1,glS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
+{const OPEN={inS:1,outS:1,cntS:1,glS:1,nadS:1,garnS:1,bkS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
  document.querySelectorAll("main>section").forEach(sec=>{
   const h=sec.querySelector("h2"),d=document.createElement("details"),sm=document.createElement("summary"),kids=[...sec.childNodes];
   h.innerHTML=h.innerHTML.replace(/^(\S+)\s+/,'<span class="ico">$1</span>');sm.appendChild(h);d.appendChild(sm);addHelp(sm,HELP[sec.id]);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
@@ -1924,6 +2141,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
   d.ontoggle=()=>{UI[sec.id]=d.open;try{localStorage.setItem(KEY+"ui",JSON.stringify(UI))}catch{}};
  })}
 
+showTab((()=>{try{return localStorage.getItem("maschen5tab")||"u"}catch{return"u"}})());
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{
   const S=JSON.parse(localStorage.getItem(KEY)||"null");
