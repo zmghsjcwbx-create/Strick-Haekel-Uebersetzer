@@ -116,6 +116,8 @@ label{font-size:.95rem;font-weight:700;color:var(--mut);display:block;margin-bot
 #out li.plain{display:block;min-height:0;font-size:1rem;color:var(--mut);padding:6px 14px;cursor:auto}
 #out li.plain.hd{font-weight:800;font-size:1.0625rem;color:var(--plum);padding-top:18px}
 /* Infoblock vor der Anleitung */
+.grb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:4px 14px 12px}.grb.hide{display:none}.grb label{margin:0}.grb small{flex-basis:100%;margin:0}.grb small:empty{display:none}
+.gt .mein{background:var(--soft);font-weight:800}
 #infoB{padding:4px 14px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
 #infoB.zu{display:none}
 #infoB::after{content:"";display:block;clear:both}
@@ -327,6 +329,7 @@ footer b{color:var(--acc)}
   <div id="zwei" class="pk hide noprint"><p id="zw-q"></p><div class="row" id="zw-l"></div></div>
   <div id="fotoS" class="pk hide noprint"><p>Fotos aus der Anleitung</p><p class="hint">Prüfe, wohin jedes Foto gehört.</p><div id="ft-l"></div><div class="row"><button type="button" id="ft-ok">Fertig</button></div></div>
   <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
+  <div class="grb hide noprint" id="grB"><label for="gr-w">Deine Größe</label><select id="gr-w" aria-describedby="gr-h"></select><small class="hint" id="gr-h"></small></div>
   <button type="button" class="matz zu hide noprint" id="matz" aria-expanded="false" aria-controls="infoB"></button>
   <div id="infoB" class="zu hide">
     <div id="erg" class="hide"></div>
@@ -612,6 +615,8 @@ footer b{color:var(--acc)}
       <p>Ja. Neben „Foto einlesen“ gibt es den Knopf „PDF einlesen“. Die Seite liest den Text direkt aus der Datei, auch bei mehreren Spalten, und ist dabei meist genauer als bei einem Foto. Eingescannte PDF-Dateien enthalten nur Bilder, sie liest die Seite nicht. Dafür nimmst du ein Foto oder einen Screenshot. Beim ersten Mal wird der PDF-Leser nachgeladen, dafür brauchst du Internet. Die Datei bleibt auf deinem Gerät.</p></details>
     <details><summary>Wo stehen Material, Größen und Maschenprobe?</summary>
       <p>Wenn deine Anleitung Abschnitte wie „Materials“, „Sizes“ oder „Gauge“ hat (oder „Materiaal“, „Maten“, „Stekenproef“, „Fournitures“, „Tailles“, „Échantillon“), übersetzt die Seite sie und zeigt sie ganz oben, ohne Haken. Tippe dort auf „Zeigen“. Haken gibt es nur bei den Reihen und Runden der Anleitung.</p></details>
+    <details><summary>Wie stelle ich meine Größe ein?</summary>
+      <p>Hat die Anleitung mehrere Größen, steht über der Anleitung das Feld „Deine Größe“. Wähle dort deine aus. Dann siehst du statt „80 (84: 88: 92)“ nur noch deine Zahl. Mit „Alle zeigen“ kommen die anderen Größen zurück. Haken und Zähler bleiben erhalten.</p></details>
     <details><summary>Was passiert mit Text, der keine Anleitung ist?</summary>
       <p>Materiallisten, Hinweise und andere Texte bleiben unverändert stehen. Übersetzt werden nur die Anweisungen, die Reihen mit Haken erscheinen an der passenden Stelle. Den Beginn erkennt die Seite an Überschriften wie „Pattern“ oder „Anleitung“.</p>
       <p>Ist sie unsicher, fragt sie nach: Tippe auf den Absatz, mit dem die Anleitung beginnt, und danach auf den, mit dem sie endet. Das geht auch jederzeit über „Mehr“ und „Anleitung festlegen“.</p></details>
@@ -706,6 +711,7 @@ footer b{color:var(--acc)}
 
 <script>
 const CHANGES=[
+["5.20","25.12.2026","Neu: „Deine Größe“. Hat eine Anleitung mehrere Größen, zum Beispiel „80 (84: 88: 92)“, wählst du deine einmal aus. Danach stehen in der Anleitung nur noch deine Zahlen. Die Wahl bleibt beim Projekt gespeichert, „Alle zeigen“ holt die anderen Größen zurück."],
 ["5.19","25.12.2026","Falsche und fehlende Übersetzungen behoben, gefunden mit vollständigen Heftseiten. Zum Beispiel: „do not fasten off“ heißt jetzt „den Faden nicht abschneiden“, französisch „côté“ ist die Seite und nicht mehr das Rippenmuster, niederländisch „meerder“ wird mit „zunehmen“ übersetzt. Reihen bekommen keine erfundenen Nummern mehr, wenn die Seite gar keine Anleitung enthält."],
 ["5.18","25.12.2026","Bessere Übersetzung, vor allem beim Häkeln: Lm-Bögen, Fächer, Kanten und Nähte lesen sich flüssiger, Kommazahlen stehen mit Komma. Tabellen in PDF-Dateien bleiben ganz, auch wenn sie über mehrere Textspalten reichen. Beim Einlesen von Fotos und PDF-Dateien gehen Zeilen mit vielen Zahlen, zum Beispiel Anschlag oder Größen, nicht mehr verloren."],
 ["5.17","25.12.2026","Material, Größen, Maschenprobe, Muster, Hinweise und Tabellen stehen übersetzt in einem eigenen Block vor der Anleitung, Haken gibt es erst ab dem Arbeitsbeginn. „Alles Material ist da“ macht das Projekt startbereit. Garn, Nadeln und Maschenprobe werden zum Übernehmen vorgeschlagen. Mehrere Seiten lassen sich auf einmal einlesen und werden geordnet, Fotos aus der Anleitung kommen an die passende Stelle. Zwei Anleitungen auf einer Seite werden getrennt. Deutsche Anleitungen werden geordnet."],
@@ -736,6 +742,7 @@ const CHANGES=[
 const NAME="Kerstin",VERSION=CHANGES[0][0],STAND=CHANGES[0][1];
 let lastUsed=new Map();
 let rng=null,rngN=0,UNITS=[];
+let GW=null,gw=null,gwO=0;   // Größen der Anleitung {n,l,k,sl}, gewählte Größe {i,k}, Stellen, die offen bleiben
 // [Muster, Deutsch (Text oder fn(m,lang)), Glossar-Name, Bedeutung, Tag: en|fr|us|uk|leer=alle]
 const HK={us:{sc:"fM",hdc:"hStb",dc:"Stb",tr:"DStb"},uk:{dc:"fM",htr:"hStb",tr:"Stb"}};
 const fold=s=>s.replace(/[\u00C0-\u024F]/g,c=>{const b=c.normalize("NFD")[0];return/[A-Za-z]/.test(b)?b:c});
@@ -2583,6 +2590,7 @@ function row(line,lang,used,cr){
     rest=line.slice(v[0].length);
   }else if(g){lb=esc(g[0].replace(/\s*:\s*$/,"").trim());rest=line.slice(g[0].length)}
   if(lang!=="de")rest=rest.replace(/^(\s*)knit(?: (?:all|every) (?:sts?|stitches))?\s*\.?\s*$/i,"$1knit all sts").replace(/^(\s*)purl(?: (?:all|every) (?:sts?|stitches))?\s*\.?\s*$/i,"$1purl all sts");
+  rest=gKurz(rest);
   const li=document.createElement("li");
   if(!lb)li.className="nolb";
   li.dataset.src=line.slice(0,240);
@@ -2765,12 +2773,70 @@ function tabHtml(T,lang,cr){
     return esc((m||(b?hdTxt(l.replace(/\s*\b(in|inches|ins|cm)$/i,""),lang,cr):""))+e+(/\d+\s?g\b/.test(l)&&m?" ("+l.match(/\d+\s?g\b/)[0]+")":""))};
   // Zoll-Zeilen weglassen, wenn dieselbe Angabe in Zentimeter darüber steht
   T={...T,r:T.r.filter((r,i)=>!(i&&/^in(?:ch(?:es)?|s)?$/i.test(r.l)&&/\bcm$/i.test(T.r[i-1].l)))};
-  const kopf=!T.r[0].c.some(c=>/cm|mm|[¼½¾]|\d[.,]\d/.test(c)),z=(r,t)=>`<tr><th scope="row">${lb(r.l)}</th>${r.c.map(c=>`<${t}>${esc(T.r[0].tab&&!/\d/.test(c)?tr(c,lang,new Map(),cr).replace(/<[^>]+>/g,""):c)}</${t}>`).join("")}</tr>`;
+  const kopf=!T.r[0].c.some(c=>/cm|mm|[¼½¾]|\d[.,]\d/.test(c)),z=(r,t)=>`<tr><th scope="row">${lb(r.l)}</th>${r.c.map((c,i)=>`<${t}${gw&&gw.i===i&&r.c.length===GW.n?' class="mein"':""}>${esc(T.r[0].tab&&!/\d/.test(c)?tr(c,lang,new Map(),cr).replace(/<[^>]+>/g,""):c)}</${t}>`).join("")}</tr>`;
   return`<div class="tabw"><table class="gt">${kopf?`<thead>${z(T.r[0],"th")}</thead>`:""}<tbody>${T.r.slice(kopf?1:0).map(r=>z(r,"td")).join("")}</tbody></table></div>`;
 }
 const satz=u=>u.split(/(?<=[^.\s]{2}[.!?]\)?)\s+(?=[\p{Lu}“"])/u);
+// ---- Größe wählen: aus „80 (84: 88: 92)“ bleibt nur die eigene Zahl ----
+const GZ="(?:\\d+(?:[.,]\\d+)?(?:\\s?[¼½¾⅓⅔⅛])?|[¼½¾⅓⅔⅛])",GZG=new RegExp("^(?:"+GZ+"|[-–—])$");
+const gListe=t=>{
+  const c=(/[:;]/.test(t)?t.split(/\s*[:;]\s*/):/,\s/.test(t)?t.split(/\s*,\s+/):(t.match(/,/g)||[]).length>1?t.split(","):/\//.test(t)?t.split(/\s*\/\s*/):(t.match(/[-–]/g)||[]).length>1?t.split(/\s*[-–]\s*/):[t]).map(x=>x.trim());
+  return c.every(x=>GZG.test(x))?c:null};
+// Alle Zahlengruppen einer Zeile. „e“ nennt je Anzahl die Stelle, an der die Gruppe enden könnte
+function gGruppen(s){
+  const G=[],re=new RegExp("(?<![\\d.,/¼½¾-])"+GZ,"g"),kl=/\s*["”″]?\s*[([]\s*([^()[\]]+?)\s*[)\]]/y,za=new RegExp("\\s*["+"\"”″]?\\s*("+GZ+")(?![\\d/])","y");let m;
+  while(m=re.exec(s)){
+    const x=[m[0].trim()],e=[];let p=m.index+m[0].trimEnd().length,k,n=false;
+    for(;;){
+      kl.lastIndex=p;k=kl.exec(s);const l=k&&gListe(k[1]);
+      if(l){x.push(...l);p=kl.lastIndex;e.push({n:x.length,p});n=true;continue}
+      za.lastIndex=p;if(n&&(k=za.exec(s))){x.push(k[1].trim());p=za.lastIndex;e.push({n:x.length,p});n=false;continue}
+      break}
+    if(e.length){G.push({a:m.index,x,e});re.lastIndex=e[e.length-1].p}
+  }
+  const st=new RegExp("(?<![\\d.,/-])"+GZ+"(?:\\s?[-–]\\s?"+GZ+"){2,}(?![\\d/-])","g");
+  while(m=st.exec(s))if(!G.some(g=>m.index<g.e[g.e.length-1].p&&g.a<st.lastIndex)){const x=m[0].split(/\s?[-–]\s?/);G.push({a:m.index,x,e:[{n:x.length,p:st.lastIndex}]})}
+  return G.sort((a,b)=>a.a-b.a)}
+const gZahl=t=>parseFloat(t.replace(",","."))+({"¼":.25,"½":.5,"¾":.75}[t.slice(-1)]||0);
+// „10 (25)“ kann auch Zoll und Zentimeter sein
+const gZoll=x=>{const q=gZahl(x[1])/gZahl(x[0]);return Math.abs(q-2.54)<.1||Math.abs(1/q-2.54)<.1};
+const gPasst=(g,n)=>{const e=g.e.find(e=>e.n===n);return e&&!(n===2&&gZoll(g.x))?e:null};
+const GSL=/(?<![\d\/])\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)+(?=\s*(?:cm|nldn?|naalden|stn?|steken|toeren|bollen|rijen|g|sts?|rows?|rnds?|m|rgs?|M|R)\b)/g;
+function groessen(units,K,T){
+  const ins=units.filter((u,i)=>K[i].k==="ins"),GG=ins.flatMap(gGruppen),halt=n=>GG.filter(g=>gPasst(g,n)).length,sl=n=>ins.flatMap(u=>u.match(GSL)||[]).filter(x=>x.split("/").length===n).length;
+  const L=[],kopf=/\b(sizes?|tailles?|maten|maat|gr(?:ö|oe)(?:ß|ss)en?|to fit|width|breite|chest|bust|circumference)\b\s*:?\s*/i;
+  T.forEach(t=>t.r.forEach(z=>{if(/^(sizes?|tailles?|maten|maat|gr(?:ö|o)(?:ß|ss)en?)\b/i.test(norm(z.l)))L.push(z.c)}));
+  units.forEach((u,i)=>{
+    if(K[i].k==="ins"||K[i].k==="tab"||!(K[i].t==="Größen"||kopf.test(u)))return;
+    gGruppen(u).forEach(g=>g.e.forEach(e=>{const d=u.slice(e.p).match(/^\s*(cm|["”″]|in\b)/);L.push(g.x.slice(0,e.n).map(x=>x+(d?d[1]==="cm"?" cm":" Zoll":"")))}));
+    const b=u.replace(new RegExp("^.*?"+kopf.source,"i"),""),c=b.replace(/[()[\]]/g,"|").split(/\s*(?:[|:;,]|\s[-–\/]\s)\s*/).map(x=>x.replace(/\.$/,"").trim()).filter(Boolean);
+    [c,...(c.length===1?[c[0].split("/"),c[0].split("-")]:[])].forEach(c=>{if(c.length>1&&c.every(x=>x.length<=16&&/^[\p{L}\d][\p{L}\d\-\/ .+½¼¾]*$/u.test(x)))L.push(c)});
+  });
+  let b=null;L.forEach(l=>{const h=halt(l.length);if(h&&(!b||h>b.h))b={n:l.length,l,h}});
+  if(!b)L.forEach(l=>{const h=sl(l.length);if(!b&&h>1&&!GG.length)b={n:l.length,l,h,sl:true}});
+  // Keine Größenangabe gefunden: erst ab drei Größen und drei gleichen Stellen
+  if(!b)for(const g of GG){const n=g.x.length,h=halt(n);if(n>2&&h>2&&(!b||h>b.h))b={n,l:g.x.map((_,i)=>`${i+1}. Größe${i?i===n-1?" (letzte)":"":" (erste)"}`),h}}
+  return b&&{...b,k:b.n+"|"+b.l.join("|")}}
+function gKurz(s){
+  if(!gw||!GW)return s;const{n,sl}=GW,i=gw.i;
+  if(sl)return s.replace(GSL,x=>{const t=x.split("/");return t.length===n?t[i]:x});
+  // „1 fs 5 m. et 3 fs 4 m. [1 fs 6 m. et 3 fs 5 m.]“: gleicher Wortlaut, nur andere Zahlen
+  if(n===2)s=s.replace(/\s*[([]([^()[\]]*\p{L}[^()[\]]*)[)\]]/gu,(x,t,p,g)=>{
+    if(!/\d/.test(t))return x;const v=g.slice(0,p),f=t.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\d+/g,"\\d+").replace(/\s+/g,"\\s*"),m=v.match(new RegExp("(?<!\\d)"+f+"$"));
+    if(!m||gZoll([m[0].match(/\d+/)[0],t.match(/\d+/)[0]]))return x;return i?"\u0001"+m[0].length+"\u0002"+t.trim():""});
+  for(let m;m=/\u0001(\d+)\u0002/.exec(s);)s=s.slice(0,m.index-m[1])+s.slice(m.index+m[0].length);
+  gGruppen(s).reverse().forEach(g=>{const e=gPasst(g,n);
+    if(e&&/\d|[¼½¾⅓⅔⅛]/.test(g.x[i]))s=s.slice(0,g.a)+g.x[i]+s.slice(e.p);else if(e||g.x.length>2)gwO++});
+  return s}
+function zeigGr(){
+  const da=!!GW&&rowsNow().length>0;$("grB").classList.toggle("hide",!da);if(!da)return;
+  $("gr-w").innerHTML='<option value="">Alle zeigen</option>'+GW.l.map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join("");$("gr-w").value=gw?gw.i:"";
+  $("gr-h").textContent=gw&&gwO?`An ${gwO===1?"einer Stelle":gwO+" Stellen"} stehen noch mehrere Größen. Sieh dort bitte selbst nach.`:"";
+}
+$("gr-w").onchange=e=>{if(!GW)return;gw=e.target.value===""?null:{i:+e.target.value,k:GW.k};run()};
 function build(units,lang,cr,used,rg){
   const {K,T,unc}=gliedern(units,lang,cr,rg),kinds=K.map(x=>x.k),els=[],info={};
+  GW=groessen(units,K,T);gwO=0;if(gw&&(!GW||gw.k!==GW.k))gw=null;
   const add=(t,h)=>(info[t]=info[t]||[]).push(h);
   const NONROW=/^(?:cast on|bind off|cast off|fasten off|weave in|break yarn|cut yarn|block|finish|monter|rabattre|arr[êe]ter|rentrer|couper|opzetten|opz|zet \d+|afkanten|afk|kant|draad afknippen|knip|hecht|afhechten|draden|werk af|afwerken|naai|spannen|stomen|vul|co|bo|fo)\b/i;
   const anyLab=units.some((u,i)=>kinds[i]==="ins"&&(LABS.test(u)||chunks(u).length>1));
@@ -2783,7 +2849,7 @@ function build(units,lang,cr,used,rg){
     const x=K[i],k=x.k;
     if(k==="ihead"||k==="weg")return;
     if(k==="tab"){if(x.first)add(/size|bust|chest|length|brust|taille|maat|größe|poitrine|longueur|lengte|borst/i.test(x.T.r.map(r=>r.l).join(" "))||x.T.r[0].c.some(c=>/^(?:\d?X{0,3}[SL]|M)$/.test(c))?"Größen":"Material",tabHtml(x.T,lang,cr));return}
-    if(k==="info"){add(x.t,`<li>${trI(ohneP(x.s||u),x.t,lang,used,cr)}</li>`);return}
+    if(k==="info"){add(x.t,`<li>${trI(["Größen","Maschenprobe"].includes(x.t)?ohneP(x.s||u):gKurz(ohneP(x.s||u)),x.t,lang,used,cr)}</li>`);return}
     if(k==="desc"){if(!(i===0&&titelVon(units)))add("Beschreibung",`<li>${esc(ohneP(u))}</li>`);return}
     if(k==="head"){kopf(u);return}
     if(k!=="ins"){els.push(plain(u));return}
@@ -2816,8 +2882,8 @@ function run(){
   res.els.forEach(li=>out.appendChild(li));
   keepTicks(old);ranT=$("in").value;lastCr=cr;
   $("outS").classList.toggle("hide",!units.length);
-  if(!units.length){matDa=false;ftWeg()}
-  zeigInfo(res.info,units,res.K,cr);zeigFotos();zeigZwei(raw,lang,cr);$("out-h").textContent=!curProj()&&TITEL||"Deine Anleitung auf Deutsch";
+  if(!units.length){matDa=false;gw=null;ftWeg()}
+  zeigInfo(res.info,units,res.K,cr);zeigGr();zeigFotos();zeigZwei(raw,lang,cr);$("out-h").textContent=!curProj()&&TITEL||"Deine Anleitung auf Deutsch";
   $("in-h").textContent=units.length?"Originaltext ansehen und ändern":"Original-Anleitung einfügen";if(!units.length)inAuf(true);
   if(res.unc&&!rng&&units.length&&$("zwei").classList.contains("hide"))openPk(true);else $("pk").classList.add("hide");
   updCur();save();lastUsed=used;renderGl();renderUnk();renderBar();
@@ -2913,7 +2979,7 @@ const rowsNow=()=>[...$("out").children].filter(li=>li.dataset.src!==undefined);
 const tick=li=>{li.classList.add("done");li.firstChild.checked=true};
 function workState(){
   const L=rowsNow(),t=$("in").value;
-  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?[i,li.dataset.src]:0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,at:Date.now()};
+  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?[i,li.dataset.src]:0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,gw:gw||undefined,at:Date.now()};
 }
 function save(){
   if(loading||noSave)return;
@@ -2936,7 +3002,7 @@ function applyW(w){
   loading=true;still();
   try{
     snap=null;photo=null;ocrText="";pend=null;afterSp=null;["un","rv","dfA","spS","repS"].forEach(i=>$(i).classList.add("hide"));$("ocr").textContent="";
-    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;matDa=!!w.mat;seitenB=[];SEITEN=[];["seiten","fotoS","zwei"].forEach(i=>$(i).classList.add("hide"));zahl();
+    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;matDa=!!w.mat;gw=w.gw||null;seitenB=[];SEITEN=[];["seiten","fotoS","zwei"].forEach(i=>$(i).classList.add("hide"));zahl();
     $("out").innerHTML="";$("in").value=w.rt!=null?w.rt:w.t||"";run();
     const L=rowsNow();
     if(w.k)w.k.forEach(([i,src])=>{const li=L[i]&&L[i].dataset.src===src?L[i]:L.find(x=>x.dataset.src===src&&!x.classList.contains("done"));if(li)tick(li)});
@@ -2975,7 +3041,7 @@ $("df-s").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(
 // Neuer Text ohne alte Haken; start = Projekt (oder Entwurf), für das er gedacht ist
 function fresh(start){
   if(cur!==start){if(start&&projects.all().some(x=>x.id===start))openP(start,true);else closeP()}
-  $("out").innerHTML="";rng=null;zc=0;matDa=false;zahl();updCm();still();
+  $("out").innerHTML="";rng=null;zc=0;matDa=false;gw=null;zahl();updCm();still();
 }
 function askTitle(f){
   afterSp=f||null;
@@ -3065,13 +3131,13 @@ function shrink(f){return new Promise(res=>{
 let snap=null;
 function clearAll(){
   const t=$("in").value;if(!t&&!$("out").children.length)return;
-  snap={t,c:zc,p:photo,m:matDa,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
+  snap={t,c:zc,p:photo,m:matDa,g:gw,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
   $("in").value="";run();setC(0);oben();$("un").classList.remove("hide");
 }
 $("cl").onclick=$("cl2").onclick=()=>neu(clearAll);
 $("un").onclick=()=>{
   if(!snap)return;
-  $("in").value=snap.t;photo=snap.p||null;matDa=!!snap.m;[rng,rngN]=snap.r||[null,0];run();
+  $("in").value=snap.t;photo=snap.p||null;matDa=!!snap.m;gw=snap.g||null;[rng,rngN]=snap.r||[null,0];run();
   snap.d.forEach((v,i)=>{const li=$("out").children[i];if(v&&li){li.classList.add("done");li.firstChild.checked=true}});
   updCur();setC(snap.c||0);snap=null;$("un").classList.add("hide");
 };
