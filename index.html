@@ -561,6 +561,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
 
 <script>
 const CHANGES=[
+["5.12","25.12.2026","Foto: Seiten mit wenig Text werden nicht mehr mitten im Satz zerteilt. Mehrspaltige Seiten werden weiterhin Spalte für Spalte gelesen."],
 ["5.11","25.12.2026","PDF einlesen: Zwei- und mehrspaltige Seiten werden jetzt auch dann in richtiger Reihenfolge gelesen, wenn rechts ein breiter leerer Rand ist."],
 ["5.10","25.12.2026","Neuer Reiter „Projekte“: Projekte mit Status, Projektart (auch eigene), Technik, Maschenart, Garndicke, Person, Frist, Komplexität (1 bis 3 Knäuel), Dauer, Lauflänge, Garnmenge, Anleitung und Notizen. Zu jedem Projekt gibt es ein Änderungsprotokoll mit Datum und einen Abgleich der benötigten Nadeln mit deinem Nadelkatalog. Dazu eine Personenliste mit Maßen und Beispieldaten zum Ausprobieren. Außerdem: Material, Größen und Maschenprobe stehen übersetzt oben und ohne Haken. Nach einem Foto gibt es eine Prüfansicht für die erkannten Textblöcke. PDF-Dateien lassen sich direkt einlesen. Zeilen mit vielen Zahlen gehen bei der Foto-Erkennung nicht mehr verloren. Mehrere Fehler im Wörterbuch behoben."],
 ["5.9","25.12.2026","Eigene Begriffe lassen sich selbst ins Wörterbuch eintragen (versteckt im Bereich „Fehlt ein Begriff?“). Sie gelten sofort, bleiben bei Updates erhalten und lassen sich als Datei dauerhaft ins Repo übernehmen."],
@@ -2494,19 +2495,49 @@ $("un").onclick=()=>{
 
 $("ph").onclick=()=>$("pf").click();
 const loadImg=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
-// Textspalten über helle Zwischenräume finden (robust gegen große Fotos im Layout)
+// Textspalten über helle Zwischenräume finden. Gezählt werden nur Textzeilen (keine leere Fläche, keine Fotos),
+// und eine Spaltenlücke muss breiter sein als eine Wortlücke. Sonst zerfallen Seiten mit wenigen Zeilen mitten im Satz.
 function findStrips(g,W,H){
-  const y0=Math.floor(H*.3),y1=Math.floor(H*.95),bh=y1-y0,dens=new Float32Array(W);
-  for(let x=1;x<W;x++){let c=0;for(let y=y0;y<y1;y++)if(Math.abs(g[y*W+x]-g[y*W+x-1])>40)c++;dens[x]=c/bh}
-  const sm=new Float32Array(W);
-  for(let x=0;x<W;x++){let t=0,n=0;for(let k=-2;k<=2;k++){const xx=x+k;if(xx>=0&&xx<W){t+=dens[xx];n++}}sm[x]=t/n}
-  const minG=Math.max(5,Math.round(W*.005)),minS=Math.round(W*.05),out=[];let start=0,run=0;
-  for(let x=0;x<=W;x++){
-    if(x<W&&sm[x]<.015)run++;
-    else{if(run>=minG){if(x-run-start>=minS)out.push([start,x-run]);start=x}run=0}
+  const y0=Math.floor(H*.3),bh=Math.floor(H*.95)-y0,S=12,sw=Math.ceil(W/S),E=new Uint8Array(W*bh),runs=[];
+  for(let y=0;y<bh;y++)for(let x=1;x<W;x++){const p=(y+y0)*W+x;if(Math.abs(g[p]-g[p-1])>40)E[y*W+x]=1}
+  for(let s=0;s<S;s++){                          // zusammenhängende Höhen je Streifen: Textzeilen sind niedrig, Fotos hoch
+    let r=0;
+    for(let y=0;y<=bh;y++){
+      let c=0;if(y<bh)for(let x=s*sw;x<Math.min(W,(s+1)*sw);x++)c+=E[y*W+x];
+      if(c>1)r++;else{if(r>3)runs.push([s,y-r,r]);r=0}
+    }
   }
-  if(W-start>=minS)out.push([start,W]);
-  return out.filter(([a,b])=>{let t=0;for(let x=a;x<b;x++)t+=sm[x];return t/(b-a)>.02});
+  const hs=runs.map(r=>r[2]).filter(h=>h<H*.06).sort((a,b)=>a-b);
+  if(!hs.length)return[[0,W]];
+  const th=Math.max(5,hs[hs.length>>1]),n0=Math.ceil(bh/th);
+  const count=mask=>{
+    const M=mask?E.slice():E;
+    if(mask)runs.forEach(([s,y,h])=>{if(h>th*5)for(let j=y;j<y+h;j++)M.fill(0,j*W+s*sw,j*W+Math.min(W,(s+1)*sw))});
+    const ink=[];
+    for(let k=0;k<n0;k++){
+      const a=new Uint8Array(W);let t=0;
+      for(let y=k*th;y<Math.min(bh,(k+1)*th);y++)for(let x=0;x<W;x++)a[x]+=M[y*W+x];
+      for(let x=0;x<W;x++){a[x]=a[x]>1?1:0;t+=a[x]}
+      if(t>4)ink.push(a);
+    }
+    return ink;
+  };
+  let ink=count(true);if(ink.length<4)ink=count(false);
+  const n=ink.length;if(n<4)return[[0,W]];
+  const max=Math.floor(n*.05),minG=Math.max(5,Math.round(W*.005),th*(n>=30?.6:.95)),out=[];let start=-1,run=0;
+  for(let x=0;x<=W;x++){
+    let c=0;if(x<W)for(const a of ink)c+=a[x];
+    if(x<W&&c<=max)run++;
+    else{if(run>=minG||start<0){if(start>=0)out.push([start,x-run]);start=x}run=0}
+  }
+  if(start>=0&&start<W)out.push([start,W]);
+  // Schmale oder fast leere Stücke (Zeilenenden, Reihennummern) gehören zur Nachbarspalte
+  const weak=([a,b])=>b-a<W*.1||ink.filter(r=>{for(let x=a;x<b;x++)if(r[x])return true}).length<3;
+  for(let i;out.length>1&&(i=out.findIndex(weak))>=0;){
+    const l=i?out[i][0]-out[i-1][1]:1/0,r=i<out.length-1?out[i+1][0]-out[i][1]:1/0,j=l<=r?i-1:i;
+    out.splice(j,2,[out[j][0],out[j+1][1]]);
+  }
+  return out;
 }
 // Ausschnitt vergrößern, Graustufen, Kontrast spreizen
 function prep(img,sx,sy,sw,sh,k){
