@@ -159,6 +159,10 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
 .pc-m{font-size:.86rem;color:var(--mut);flex:1 1 100%}
 .pc-b{padding:12px 14px 14px}
 .sb{border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:800;white-space:nowrap}
+.fo{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin:6px 0 12px}.fo button.th{padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;overflow:hidden;width:96px;height:96px}.fo .th img{width:100%;height:100%;object-fit:cover;display:block}
+#fv{border:none;border-radius:18px;padding:14px;max-width:min(96vw,1000px);max-height:94vh;background:#fff}#fv::backdrop{background:rgba(60,25,40,.6)}#fv img{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:12px}
+.sb-bereit{background:#e3f1ee;color:#1f5f58}
+#pbS{order:-6;padding:14px 18px;background:#fff8fa}.pbr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pbr b{font-size:1.08rem;color:var(--plum);overflow-wrap:anywhere}.pbr .sp{flex:1 1 auto}
 .sb-idee{background:#f1ecf6;color:#5a3550}.sb-geplant{background:#e0eefb;color:#25588a}.sb-arbeit{background:#fff3cc;color:#7a5b00}.sb-pause{background:#fde8dc;color:#9a4a1f}.sb-fertig{background:#dcefe4;color:#2f6b4d}.sb-geschenkt{background:#fbe9ef;color:#8a2f52}
 .ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:0 0 12px}
 .ov div{background:var(--soft);border-radius:12px;padding:8px 10px;text-align:center;line-height:1.25}
@@ -198,9 +202,19 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <button type="button" role="tab" data-t="h" aria-selected="false">Hilfe</button>
 </nav>
 
+<section class="noprint hide" id="pbS">
+  <div class="pbr" id="pb"></div>
+  <p class="hint" id="pb-h" style="margin:6px 0 0"></p>
+  <p class="hint hide" id="pb-full" role="alert" style="color:#b4476d;font-weight:700;margin:6px 0 0">Der Speicher auf diesem Gerät ist voll. Die letzten Änderungen sind nicht gespeichert. Bitte lege eine Sicherung an und lösche alte Projekte.</p>
+</section>
+
 <section class="noprint" id="inS">
   <h2>🧶 Original-Anleitung einfügen</h2>
   <p class="hint lead">Füge hier den Text deiner Anleitung ein oder tippe ihn ab. Englisch, Französisch und Niederländisch sind möglich. Für jede neue Reihe beginnst du eine neue Zeile.</p>
+  <div id="dfA" class="pk hide" role="alertdialog" aria-label="Entwurf speichern?">
+    <p>Dein Entwurf ist noch kein Projekt. Was soll damit passieren?</p>
+    <div class="row"><button type="button" id="df-s">Als Projekt speichern</button><button type="button" class="ghost" id="df-x">Verwerfen</button><button type="button" class="ghost" id="df-n">Abbrechen</button></div>
+  </div>
   <textarea id="in" aria-label="Original-Anleitung"></textarea>
   <div class="row">
     <button id="go">Übersetzen</button>
@@ -229,7 +243,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <div id="rv-list"></div>
     <div class="row"><button type="button" class="ghost" id="rv-big">Bild größer</button><button type="button" class="ghost" id="rv-close">Schließen</button></div>
   </div>
-  <p style="margin:8px 0 0"><button type="button" class="ghost" id="pdfb" style="padding:2px 12px;font-size:.78rem;font-weight:400">PDF-Datei einlesen</button><input type="file" id="pdff" accept="application/pdf,.pdf" class="hide"></p>
+  <p style="margin:8px 0 0" id="pdfP"><button type="button" class="ghost" id="pdfb" style="padding:2px 12px;font-size:.78rem;font-weight:400">PDF-Datei einlesen</button><input type="file" id="pdff" accept="application/pdf,.pdf" class="hide"></p>
   <p class="hint" id="det">Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein.</p>
 </section>
 
@@ -237,6 +251,12 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <h2>🪡 Deine Anleitung auf Deutsch</h2>
   <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
   <ol id="out"></ol>
+  <div class="row noprint" id="spB"><button type="button" id="sp">Als Projekt speichern</button></div>
+  <div id="spS" class="pk hide noprint" style="margin-top:12px">
+    <label for="sp-t">Wie soll das Projekt heißen?</label>
+    <input id="sp-t" type="text" autocomplete="off" maxlength="80">
+    <div class="row"><button type="button" id="sp-ok">Speichern</button><button type="button" class="ghost" id="sp-no">Abbrechen</button><span id="sp-st" class="hint" role="status"></span></div>
+  </div>
   <p class="hint noprint">Haken setzen = Reihe erledigt. Gestrichelt unterstrichen = nicht erkannt.</p>
   <p class="hint noprint" id="unkn"></p>
   <div class="row"><button class="ghost" id="pr">Drucken</button><button class="ghost" id="pkb">Anleitung festlegen</button><button class="ghost" id="rk">Haken zurücksetzen</button><button class="ghost" id="cl2">Leeren</button><button class="ghost" id="rb">Fehler melden</button></div>
@@ -447,7 +467,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
 </section>
 <section class="noprint" id="bkS">
   <h2>💾 Meine Daten sichern</h2>
-  <p class="hint" style="margin-top:0">Deine Nadeln, Merklisten und Einstellungen liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls das Gerät gelöscht oder gewechselt wird.</p>
+  <p class="hint" style="margin-top:0">Deine Projekte mit Anleitungen und Fotos, deine Nadeln, Merklisten und Einstellungen liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls das Gerät gelöscht oder gewechselt wird.</p>
   <div class="row"><button type="button" id="bk-save">Sicherung speichern</button><button type="button" class="ghost" id="bk-load">Sicherung einspielen</button><input type="file" id="bk-file" accept="application/json,.json" class="hide"></div>
   <p class="hint" id="bk-last"></p>
   <p class="hint" id="bk-warn" style="color:#b4476d;font-weight:700"></p>
@@ -528,6 +548,12 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <h3>Nadeln und Sicherung</h3>
     <details><summary>Wie lege ich ein Projekt an?</summary>
       <p>Wechsle oben auf „Projekte“ und öffne „Projekt anlegen“. Nur der Titel ist Pflicht, alles andere trägst du ein, wenn du magst: Status, Projektart, Technik, Maschenart, Garndicke, für wen, Frist, Größe, Komplexität (1 bis 3 Knäuel), geschätzte Dauer, Lauflänge, Garnmenge, die Anleitung und die benötigten Nadeln. Tippe in der Liste auf ein Projekt, dann siehst du oben die Übersicht und unten das Änderungsprotokoll. Den Status kannst du dort direkt ändern.</p></details>
+    <details><summary>Wie speichere ich eine Übersetzung als Projekt?</summary>
+      <p>Tippe unter der Übersetzung auf „Als Projekt speichern“ und gib einen Titel ein. Das Projekt bekommt den Status „Startbereit“ und behält Text, Haken und Zähler für sich. Unter „Projekte“ machst du mit „Weiterstricken“ genau dort weiter. Sobald du einen Haken setzt oder zählst, wechselt der Status auf „In Arbeit“. Den Text kannst du jederzeit verbessern: ändern und auf „Übersetzen“ tippen, die Haken bleiben stehen.</p></details>
+    <details><summary>Wie füge ich Fotos zu einem Projekt hinzu?</summary>
+      <p>Öffne das Projekt unter „Projekte“. Bei „Fotos“ kannst du ein Foto vom fertigen Stück und bis zu fünf Fotos der Anleitung hinzufügen. Tippe auf ein Foto, um es groß zu sehen oder zu löschen. Die Fotos werden verkleinert und bleiben auf deinem Gerät. In der Sicherung sind sie enthalten.</p></details>
+    <details><summary>Was ist ein Entwurf?</summary>
+      <p>Solange du eine Übersetzung nicht als Projekt gespeichert hast, ist sie ein Entwurf. Er bleibt auf diesem Gerät erhalten, auch wenn du zwischendurch ein Projekt öffnest. Bevor etwas Neues den Entwurf ersetzt, fragt die Seite nach.</p></details>
     <details><summary>Wozu ist das Änderungsprotokoll?</summary>
       <p>Bei jedem Projekt hält die Seite mit Datum fest, wann es angelegt wurde, wann sich der Status geändert hat und was du sonst geändert hast. So siehst du später zum Beispiel, wann du etwas verschenkt hast. Beim Ändern des Status kannst du ein eigenes Datum eintragen, falls es schon länger her ist.</p></details>
     <details><summary>Passen meine Nadeln zum Projekt?</summary>
@@ -555,12 +581,16 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
       <p>Unter deiner deutschen Anleitung findest du „Fehler melden“. Beschreibe kurz, was falsch ist oder was du erwartet hättest. Dein Originaltext und die Übersetzung werden automatisch mitgeschickt. Neue Ideen schreibst du in die Box „Wunsch oder Idee“.</p></details>
   </div>
 </section>
+<input type="file" id="fo-in" accept="image/*" class="hide">
+<dialog id="fv" aria-label="Foto"><img id="fv-i" alt="Foto"><div class="row" style="justify-content:center"><button type="button" id="fv-x">Schließen</button><button type="button" class="ghost" id="fv-d">Foto löschen</button></div></dialog>
 <div class="stitches deco" style="order:98"></div>
 <footer id="ver" style="order:99"></footer>
 </main>
 
 <script>
 const CHANGES=[
+["5.15","25.12.2026","Fotos in Projekten: ein Foto vom fertigen Stück und bis zu fünf von der Anleitung. Ein für die Übersetzung aufgenommenes Foto kommt beim Speichern automatisch ins Projekt. Die Sicherung enthält jetzt auch alle Projekte mit Anleitungen, Haken, Zählern und Fotos. Beim Einspielen wird entweder alles übernommen oder nichts verändert."],
+["5.14","25.12.2026","Übersetzung als Projekt speichern: Jedes Projekt hat jetzt seine eigene Anleitung, eigene Haken und einen eigenen Zähler. Mit „Weiterstricken“ machst du genau dort weiter. Neuer Status „Startbereit“. Noch nicht gespeicherte Texte bleiben als Entwurf erhalten, und beim Ändern des Textes bleiben die Haken stehen. Beim nächsten Öffnen ist die Seite wieder dort, wo du aufgehört hast."],
 ["5.13","25.12.2026","Foto: Bei mehrspaltigen Seiten wird jetzt auch der obere Teil mit Titel und Material gelesen. Übersetzung: „herhaal vanaf *“ und „loosely“ werden jetzt richtig übersetzt, und nach „wdh.“ steht kein doppelter Punkt mehr."],
 ["5.12","25.12.2026","Foto: Seiten mit wenig Text werden nicht mehr mitten im Satz zerteilt. Mehrspaltige Seiten werden weiterhin Spalte für Spalte gelesen."],
 ["5.11","25.12.2026","PDF einlesen: Zwei- und mehrspaltige Seiten werden jetzt auch dann in richtiger Reihenfolge gelesen, wenn rechts ein breiter leerer Rand ist."],
@@ -2297,7 +2327,7 @@ function row(line,lang,used,cr){
   if(!lb)li.className="nolb";
   li.dataset.src=line.slice(0,240);
   li.innerHTML=`<input type="checkbox" aria-label="erledigt">${lb?`<span class="lb">${lb}</span>`:""}<span class="st">${tr(rest.trim(),lang,used,cr)}</span>`;
-  li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save()};
+  li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save();if(e.target.checked)working()};
   return li;
 }
 
@@ -2397,15 +2427,16 @@ function run(){
   $("det").textContent=!raw.trim()?"Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein."
     :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
   resetRb();
-  const used=new Map(),out=$("out");
+  const used=new Map(),out=$("out"),old=rowsNow().map(li=>({s:li.dataset.src,d:li.classList.contains("done")}));
   out.innerHTML="";
   const units=raw.split("\n").map(l=>l.trim().replace(/\b(\d+)\s?(?:e|ste|de|er|re|[èe]re|[èe]me)\s+(naald|nld|rij|ronde|toer|rang|tour)\b(?=\s*[:.\-–])/gi,"$2 $1")).filter(Boolean);
   UNITS=units;if(rng&&rngN!==units.length)rng=null;
   const res=build(units,lang,cr,used,rng);
   res.els.forEach(li=>out.appendChild(li));
+  keepTicks(old);ranT=$("in").value;lastCr=cr;
   $("outS").classList.toggle("hide",!units.length);
   if(res.unc&&!rng&&units.length)openPk(true);else $("pk").classList.add("hide");
-  updCur();save();lastUsed=used;renderGl();renderUnk();
+  updCur();save();lastUsed=used;renderGl();renderUnk();renderBar();
 }
 
 const EXS=[
@@ -2415,7 +2446,7 @@ const EXS=[
 let ei=0;
 $("go").onclick=()=>{run();reportUnknown(false);$("outS").querySelector("details").open=true;$("outS").scrollIntoView({behavior:"smooth",block:"start"})};
 $("mode").onchange=run;$("craft").onchange=run;
-$("ex").onclick=()=>{$("in").value=EXS[ei++%EXS.length];run()};
+$("ex").onclick=()=>neu(()=>{fresh(cur);$("in").value=EXS[ei++%EXS.length];run()});
 $("pr").onclick=()=>print();
 
 // ---- Fehler melden ----
@@ -2471,11 +2502,132 @@ $("ri").onclick=async()=>{
 };
 
 // ---- Speichern, Zähler, Foto, Nadeln, App ----
-const KEY="maschen4";let zc=0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({t:$("in").value,c:zc,d:[...$("out").children].map(li=>+li.classList.contains("done"))}))}catch{}}
+const KEY="maschen4",CURKEY="maschen5cur",WK=id=>"maschen5w_"+id;
+// cur = geöffnetes Projekt, sonst null (Entwurf). Entwurf liegt unter KEY, jede Projekt-Anleitung unter WK(id).
+let zc=0,cur=null,loading=false,noSave=false,ranT="",lastCr="k",pend=null,afterSp=null;
+const readW=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
+const rowsNow=()=>[...$("out").children].filter(li=>li.dataset.src!==undefined);
+const tick=li=>{li.classList.add("done");li.firstChild.checked=true};
+function workState(){
+  const L=rowsNow(),t=$("in").value;
+  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?[i,li.dataset.src]:0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,at:Date.now()};
+}
+function save(){
+  if(loading||noSave)return;
+  let ok=true;try{localStorage.setItem(cur?WK(cur):KEY,JSON.stringify(workState()))}catch{ok=false}
+  $("pb-full").classList.toggle("hide",ok);if(!ok)$("pbS").classList.remove("hide");
+  if(cur)stamp();
+}
+// Haken nach Textänderungen an der richtigen Zeile lassen
+function keepTicks(old){
+  if(!old.some(o=>o.d))return;
+  const L=rowsNow(),n=L.length,m=old.length,eq=(i,j)=>old[i].s===L[j].dataset.src;
+  const nr=x=>(x.match(/^\s*\S+\s*\d+\w*/)||[""])[0].toLowerCase(),like=(i,j)=>eq(i,j)||(nr(old[i].s)&&nr(old[i].s)===nr(L[j].dataset.src));
+  if(n===m){let same=0;for(let i=0;i<n;i++)same+=eq(i,i);if(same*2>=n-1){old.forEach((o,i)=>{if(o.d)tick(L[i])});return}}
+  let p=0,q=0;while(p<n&&p<m&&eq(p,p))p++;
+  while(q<n-p&&q<m-p&&eq(m-1-q,n-1-q))q++;
+  old.forEach((o,i)=>{if(!o.d)return;if(i<p)tick(L[i]);else if(i>=m-q)tick(L[n-m+i])});
+  let j=p;for(let i=p;i<m-q;i++){let k=j;while(k<n-q&&!like(i,k))k++;if(k<n-q){if(old[i].d)tick(L[k]);j=k+1}}
+}
+function applyW(w){
+  loading=true;
+  try{
+    snap=null;photo=null;ocrText="";pend=null;afterSp=null;["un","rv","dfA","spS","repS"].forEach(i=>$(i).classList.add("hide"));$("ocr").textContent="";
+    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;$("cv").textContent=zc;
+    $("out").innerHTML="";$("in").value=w.rt!=null?w.rt:w.t||"";run();
+    const L=rowsNow();
+    if(w.k)w.k.forEach(([i,src])=>{const li=L[i]&&L[i].dataset.src===src?L[i]:L.find(x=>x.dataset.src===src&&!x.classList.contains("done"));if(li)tick(li)});
+    else(w.d||[]).forEach((v,i)=>{const li=$("out").children[i];if(v&&li&&li.dataset.src!==undefined)tick(li)});   // Stand vor 5.14
+    if(w.rt!=null)$("in").value=w.t||"";
+    updCur();
+  }finally{loading=false}
+}
+function leave(){if(rvTm){clearTimeout(rvTm);rvTm=null;rvApply()}save()}
+function setCur(id){cur=id;try{id?localStorage.setItem(CURKEY,id):localStorage.removeItem(CURKEY)}catch{}}
+const curProj=()=>cur&&projects?projects.all().find(x=>x.id===cur):null;
+function openP(id,quiet){
+  if(cur!==id){leave();setCur(id);applyW(readW(WK(id))||{});updCm();save()}
+  renderBar();if(quiet)return;
+  showTab("u");
+  const has=$("in").value.trim(),sec=$(has?"outS":"inS");sec.querySelector("details").open=true;
+  const li=has&&$("out").querySelector("li.cur");(li&&rowsNow().some(x=>x.classList.contains("done"))?li:has?$("pbS"):sec).scrollIntoView({behavior:"smooth",block:li?"center":"start"});
+}
+function closeP(){if(!cur)return;leave();setCur(null);applyW(readW(KEY)||{});updCm();renderBar()}
+function goneP(id){
+  try{localStorage.removeItem(WK(id))}catch{}
+  fDelP(id).catch(()=>{});
+  if(cur===id){clearTimeout(rvTm);rvTm=null;setCur(null);applyW(readW(KEY)||{});updCm();renderBar()}
+}
+// Vor etwas Neuem: Entwurf nicht einfach überschreiben
+function neu(fn){
+  const t=$("in").value;
+  if(cur||!t.trim()||EXS.includes(t))return fn();
+  pend=fn;$("inS").querySelector("details").open=true;$("dfA").classList.remove("hide");$("dfA").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("df-n").onclick=()=>{pend=null;$("dfA").classList.add("hide")};
+$("df-x").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(f)f()};
+$("df-s").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(ranT!==$("in").value)run();askTitle(f)};
+// Neuer Text ohne alte Haken; start = Projekt (oder Entwurf), für das er gedacht ist
+function fresh(start){
+  if(cur!==start){if(start&&projects.all().some(x=>x.id===start))openP(start,true);else closeP()}
+  $("out").innerHTML="";rng=null;zc=0;$("cv").textContent=0;updCm();
+}
+function askTitle(f){
+  afterSp=f||null;
+  const first=(UNITS.find(u=>u.length>2)||"").replace(/\s+/g," ").trim();
+  $("sp-t").value=first.length<=50&&!LABS.test(first)&&!/[:;*]|\d+\s*(?:sts?|m|cm)\b/i.test(first)&&UNITS.length>1?first:"";
+  $("sp-st").textContent="";$("outS").querySelector("details").open=true;$("spS").classList.remove("hide");$("spS").scrollIntoView({behavior:"smooth",block:"center"});$("sp-t").focus({preventScroll:true});
+}
+$("sp").onclick=()=>askTitle();
+$("sp-no").onclick=()=>{afterSp=null;$("spS").classList.add("hide")};
+$("sp-t").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("sp-ok").click()}};
+$("sp-ok").onclick=()=>{
+  const title=$("sp-t").value.trim();if(!title){$("sp-st").textContent="Bitte einen Titel eintragen.";$("sp-t").focus();return}
+  const id=mkId(),f=afterSp,ph=photo,it={id,title,status:"Startbereit",art:"Sonstiges",tech:[lastCr],masche:[],garn:"",person:"",due:"",size:"",cx:0,hours:"",m:"",g:"",nadeln:[],apt:"",apd:"",apl:"",note:"",log:[{d:todayISO(),t:"Aus einer Übersetzung angelegt (Status: Startbereit)"}]};
+  try{
+    localStorage.setItem(WK(id),JSON.stringify(workState()));
+    localStorage.setItem("maschen5proj",JSON.stringify([...projects.all(),it]));   // erst sicher speichern, dann den Entwurf leeren
+  }catch{try{localStorage.removeItem(WK(id))}catch{}$("sp-st").textContent="Der Speicher auf diesem Gerät ist voll. Dein Entwurf bleibt erhalten.";return}
+  projects.set([...projects.all(),it]);try{localStorage.removeItem(KEY)}catch{}
+  if(ph)fotoAdd(id,"a",[ph]).catch(()=>{});
+  setCur(id);afterSp=null;$("spS").classList.add("hide");$("un").classList.add("hide");snap=null;stamp();renderBar();
+  if(f){closeP();f()}else $("pbS").scrollIntoView({behavior:"smooth",block:"start"});
+};
+// Wer einen Haken setzt oder zählt, arbeitet am Projekt
+function working(){
+  const p=curProj();if(!p||!["Idee","Geplant","Startbereit","Pausiert"].includes(p.status))return;
+  const was=p.status;projects.update(x=>x.id===cur?{...x,status:"In Arbeit",log:[...(x.log||[]),{d:todayISO(),t:`Status: ${was} → In Arbeit`}]}:x);
+  if(curP&&curP.id===cur){curP=curProj();if($("p-status").value===was)$("p-status").value="In Arbeit"}
+  stamp();renderBar();
+}
+const goLabel=p=>["Fertig","Verschenkt"].includes(p.status)?"Anleitung ansehen":(p.tech||[]).length&&!(p.tech||[]).includes("k")?"Weiterhäkeln":"Weiterstricken";
+function renderBar(){
+  if(!projects)return;
+  const p=curProj(),has=!!$("in").value.trim();let h="",t="";
+  if(p){
+    h=`<b>🧶 ${esc(p.title)}</b><span class="sb sb-${SCLS[p.status]||"idee"}">${esc(p.status)}</span><span class="sp"></span><button type="button" class="ghost" data-b="show">Zum Projekt</button><button type="button" class="ghost" data-b="close">Projekt schließen</button>`;
+    t=has?"Text, Haken und Zähler werden in diesem Projekt gespeichert. Für eine neue Übersetzung schließe das Projekt.":"Füge unten die Anleitung ein. Sie wird in diesem Projekt gespeichert.";
+  }else{
+    const l=projects.all().filter(x=>!["Fertig","Verschenkt"].includes(x.status)).map(x=>({x,w:readW(WK(x.id))})).filter(z=>z.w&&(z.w.t||"").trim()).sort((a,b)=>(b.w.at||0)-(a.w.at||0))[0];
+    if(l){h=`<span>Zuletzt geöffnet:</span><b>${esc(l.x.title)}</b><span class="sp"></span><button type="button" data-b="open" data-id="${esc(l.x.id)}">${goLabel(l.x)}</button>`;if(has)t="Der Text unten ist ein Entwurf. Er bleibt erhalten, auch wenn du ein Projekt öffnest."}
+  }
+  $("pb").innerHTML=h;$("pb-h").textContent=t;$("pbS").classList.toggle("hide",!h&&$("pb-full").classList.contains("hide"));
+  ["ph","pdfP"].forEach(i=>$(i).classList.toggle("hide",!!p&&has));["ex","cl","cl2","spB"].forEach(i=>$(i).classList.toggle("hide",!!p));
+}
+$("pb").onclick=e=>{
+  const b=e.target.closest("button[data-b]");if(!b)return;
+  if(b.dataset.b==="open")openP(b.dataset.id);
+  else if(b.dataset.b==="close"){closeP();window.scrollTo({top:0,behavior:"smooth"})}
+  else{const id=cur;popen.add(id);["p-fs","p-fa","p-ft","p-fp","p-q"].forEach(i=>$(i).value="");showTab("p");$("pjS").querySelector("details").open=true;const c=[...$("p-list").querySelectorAll(".pc")].find(x=>x.dataset.id===id);if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}
+};
+$("in").addEventListener("paste",e=>{
+  const x=$("in"),v=x.value,t=e.clipboardData&&e.clipboardData.getData("text");
+  if(cur||!t||!v.trim()||EXS.includes(v)||x.selectionStart>0||x.selectionEnd<v.length)return;
+  e.preventDefault();neu(()=>{fresh(null);$("in").value=t;run()});
+});
 function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur")}
 function setC(n){zc=Math.max(0,n);$("cv").textContent=zc;updCm();save()}
-$("cplus").onclick=()=>setC(zc+1);$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>setC(0);
+$("cplus").onclick=()=>{setC(zc+1);working()};$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>setC(0);
 $("rk").onclick=()=>{[...$("out").children].forEach(li=>{li.classList.remove("done");li.firstChild.checked=false});updCur();save()};
 $("in").oninput=()=>{save();if($("in").value.trim())$("un").classList.add("hide")};
 function shrink(f){return new Promise(res=>{
@@ -2487,18 +2639,18 @@ function shrink(f){return new Promise(res=>{
 let snap=null;
 function clearAll(){
   const t=$("in").value;if(!t&&!$("out").children.length)return;
-  snap={t,p:photo,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
-  $("in").value="";run();$("un").classList.remove("hide");
+  snap={t,c:zc,p:photo,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
+  $("in").value="";run();setC(0);$("un").classList.remove("hide");
 }
-$("cl").onclick=clearAll;$("cl2").onclick=clearAll;
+$("cl").onclick=$("cl2").onclick=()=>neu(clearAll);
 $("un").onclick=()=>{
   if(!snap)return;
   $("in").value=snap.t;photo=snap.p||null;[rng,rngN]=snap.r||[null,0];run();
   snap.d.forEach((v,i)=>{const li=$("out").children[i];if(v&&li){li.classList.add("done");li.firstChild.checked=true}});
-  updCur();save();snap=null;$("un").classList.add("hide");
+  updCur();setC(snap.c||0);snap=null;$("un").classList.add("hide");
 };
 
-$("ph").onclick=()=>$("pf").click();
+$("ph").onclick=()=>neu(()=>$("pf").click());
 const loadImg=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
 // Textspalten über helle Zwischenräume finden. Gezählt werden nur Textzeilen (keine leere Fläche, keine Fotos),
 // und eine Spaltenlücke muss breiter sein als eine Wortlücke. Sonst zerfallen Seiten mit wenigen Zeilen mitten im Satz.
@@ -2655,13 +2807,13 @@ $("rv-list").onclick=e=>{
   else return;
   rvDraw();rvApply();
 };
-$("rv-list").oninput=e=>{const t=e.target.closest("textarea[data-i]");if(!t)return;rvB[+t.dataset.i]=t.value;clearTimeout(rvTm);rvTm=setTimeout(rvApply,700)};
+$("rv-list").oninput=e=>{const t=e.target.closest("textarea[data-i]");if(!t)return;rvB[+t.dataset.i]=t.value;clearTimeout(rvTm);rvTm=setTimeout(()=>{rvTm=null;rvApply()},700)};
 $("rv-close").onclick=()=>$("rv").classList.add("hide");
 $("rv-big").onclick=()=>{const big=$("rv-img").classList.toggle("big");$("rv-big").textContent=big?"Bild kleiner":"Bild größer"};
 
 $("pf").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  const o=$("ocr");o.textContent="Lade Texterkennung …";
+  const o=$("ocr"),start=cur;o.textContent="Lade Texterkennung …";
   const sh=shrink(f).then(b=>{photo=b;return b});
   try{
     if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
@@ -2669,7 +2821,7 @@ $("pf").onchange=async e=>{
     const SEP="\n\n\u2063\n\n";
     const joined=parts.map(p=>unwrap(p).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean).join(SEP);
     const blocks=fixOcr(joined).split(SEP).map(b=>b.trim()).filter(Boolean);
-    $("in").value=blocks.join("\n\n");ocrText=$("in").value;rng=null;
+    fresh(start);photo=await sh;if(cur&&photo)fotoAdd(cur,"a",[photo]).catch(()=>{});$("in").value=blocks.join("\n\n");ocrText=$("in").value;
     o.textContent="Text erkannt. Bitte lies ihn kurz durch. Unter „Erkannte Textblöcke prüfen“ kannst du Blöcke verschieben, löschen oder verbessern. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
     rvShow(blocks,await sh);
     run();$("outS").scrollIntoView({behavior:"smooth"});
@@ -2730,10 +2882,10 @@ function pdfBlocks(items,W){
   flush();flushSpan();
   return blocks.map(b=>pdfLines(b,H));
 }
-$("pdfb").onclick=()=>$("pdff").click();
+$("pdfb").onclick=()=>neu(()=>$("pdff").click());
 $("pdff").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
-  const o=$("ocr");o.textContent="Lade PDF-Leser …";
+  const o=$("ocr"),start=cur;o.textContent="Lade PDF-Leser …";
   try{
     if(!window.pdfjsLib){
       await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
@@ -2747,7 +2899,7 @@ $("pdff").onchange=async e=>{
     }
     const blocks=raw.map(b=>unwrap(b).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean);
     if(!blocks.length){o.textContent="In dieser PDF-Datei habe ich keinen Text gefunden. Vielleicht ist sie eingescannt. Bitte lies sie als Foto oder Screenshot ein.";return}
-    $("in").value=blocks.join("\n\n");ocrText="";rng=null;
+    fresh(start);$("in").value=blocks.join("\n\n");ocrText="";
     o.textContent=`PDF gelesen (${n} ${n===1?"Seite":"Seiten"}${pdf.numPages>n?", mehr als 12 Seiten werden nicht gelesen":""}). Bitte lies den Text kurz durch. Die Datei bleibt auf deinem Gerät.`;
     rvShow(blocks,null);run();$("outS").scrollIntoView({behavior:"smooth"});
   }catch{o.textContent="Die PDF-Datei konnte nicht gelesen werden (der PDF-Leser braucht Internet). Bitte probiere ein Foto oder einen Screenshot."}
@@ -2973,12 +3125,12 @@ function Catalog(o){
   o.list.onclick=e=>{
     const b=e.target.closest("button[data-a]");if(!b)return;const id=b.dataset.id;
     if(b.dataset.a==="del"){
-      if(b.dataset.sure){items=items.filter(x=>x.id!==id);saveList(o.key,items);draw();stamp()}
+      if(b.dataset.sure){items=items.filter(x=>x.id!==id);saveList(o.key,items);o.gone&&o.gone(id);draw();stamp()}
       else{b.dataset.sure="1";b.textContent="Wirklich löschen?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Löschen"}},4000)}
     }else if(b.dataset.a==="edit"){
       const it=items.find(x=>x.id===id);if(!it)return;editId=id;o.write(it);
       o.save.textContent="Speichern";o.cancel.classList.remove("hide");o.open&&o.open();o.form.scrollIntoView({behavior:"smooth",block:"center"});
-    }
+    }else if(o.act)o.act(b.dataset.a,id);
   };
   draw();return api;
 }
@@ -3103,8 +3255,8 @@ $("o-list").onclick=e=>{
 needles.draw();supplies.draw();
 
 // -- Projekte und Personen
-const STATI=["Idee","Geplant","In Arbeit","Pausiert","Fertig","Verschenkt"],SORDER=["In Arbeit","Geplant","Pausiert","Idee","Fertig","Verschenkt"];
-const SCLS={"Idee":"idee","Geplant":"geplant","In Arbeit":"arbeit","Pausiert":"pause","Fertig":"fertig","Verschenkt":"geschenkt"};
+const STATI=["Idee","Geplant","Startbereit","In Arbeit","Pausiert","Fertig","Verschenkt"],SORDER=["In Arbeit","Startbereit","Geplant","Pausiert","Idee","Fertig","Verschenkt"];
+const SCLS={"Idee":"idee","Geplant":"geplant","Startbereit":"bereit","In Arbeit":"arbeit","Pausiert":"pause","Fertig":"fertig","Verschenkt":"geschenkt"};
 const PARTEN=["Mütze","Schal","Tuch","Decke","Handschuhe","Socken","Pullover","Strickjacke","Weste","Kinderkleidung","Amigurumi","Deko"];
 const GDICKE=["Lace","Sockengarn (4-fach)","Sport","DK","Worsted / Aran","Chunky","Super Chunky"];
 const CXL=["","🧶 Einsteiger","🧶🧶 Mittel","🧶🧶🧶 Fortgeschritten"];
@@ -3240,10 +3392,11 @@ projects=Catalog({
     $("p-count").textContent=items.length?`${items.length} ${items.length===1?"Projekt":"Projekte"}${rows.length!==items.length?` · ${rows.length} passen zum Filter`:""} · ${items.filter(x=>x.status==="In Arbeit").length} in Arbeit`:"Noch keine Projekte. Öffne oben „Projekt anlegen“ oder lade Beispieldaten zum Ausprobieren.";
     return SORDER.map(s=>{const g=rows.filter(x=>x.status===s).sort((a,b)=>byDe(a.title,b.title));return g.length?`<h3 class="gh2">${s} (${g.length})</h3>`+g.map(projCard).join(""):""}).join("");
   },
-  after(items){fillArtSel();mtTags&&mtTags.redraw()}
+  act(a,id){if(a==="work")openP(id);else if(a==="foto-r"||a==="foto-a")fotoPick(id,a.slice(5));else if(a.startsWith("foto:"))fotoShow(id,a.slice(5))},gone:goneP,
+  after(items){fillArtSel();mtTags&&mtTags.redraw();renderBar();popen.forEach(fotoDraw)}
 });
 function projCard(x){
-  const od=x.due&&x.due<todayISO()&&["Idee","Geplant","In Arbeit","Pausiert"].includes(x.status);
+  const od=x.due&&x.due<todayISO()&&["Idee","Geplant","Startbereit","In Arbeit","Pausiert"].includes(x.status),w=readW(WK(x.id)),hasW=!!(w&&(w.t||"").trim());
   const tiles=[[x.m!==""&&x.m!=null?fmm(x.m)+" m":"","Lauflänge"],[x.g!==""&&x.g!=null?fmm(x.g)+" g":"","Garn"],[x.hours!==""&&x.hours!=null?fmm(x.hours)+" Std.":"","Dauer (geschätzt)"],[x.cx?"🧶".repeat(x.cx):"","Komplexität"]].filter(t=>t[0]);
   const nd=(x.nadeln||[]).map(n=>({n,c:needleCheck(n)})),have=nd.filter(z=>z.c.ok).length;
   const info=[
@@ -3255,14 +3408,16 @@ function projCard(x){
     (x.apt||x.apd||x.apl)?`Anleitung: ${esc(x.apt||"")}${x.apd?" von "+esc(x.apd):""}${/^https?:\/\//i.test(x.apl||"")?` · <a href="${esc(x.apl)}" target="_blank" rel="noopener">Link öffnen</a>`:x.apl?" · "+esc(x.apl):""}`:""
   ].filter(Boolean);
   return`<details class="pc" data-id="${esc(x.id)}"${popen.has(x.id)?" open":""}><summary><span class="pc-t">${esc(x.title)}${x.mock?' <small style="color:var(--mut);font-weight:400">(Beispiel)</small>':""}</span><span class="sb sb-${SCLS[x.status]||"idee"}">${esc(x.status)}</span><span class="pc-m">${[esc(x.art||""),x.person?"für "+esc(personName(x.person)||"?"):"",x.cx?"🧶".repeat(x.cx):"",od?"⏰ "+fd(x.due):""].filter(Boolean).join(" · ")}</span></summary><div class="pc-b">`
+  +`<div class="row" style="margin:0 0 12px"><button type="button"${hasW?"":' class="ghost"'} data-a="work" data-id="${esc(x.id)}">${hasW?goLabel(x):"Anleitung einfügen"}</button>${hasW?`<span class="hint">${(w.k||[]).length} von ${w.n||0} Reihen abgehakt · Zähler: ${w.c||0}</span>`:""}</div>`
   +(tiles.length?`<div class="ov">${tiles.map(t=>`<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join("")}</div>`:'<p class="hint" style="margin:0 0 10px">Noch keine Angaben zu Lauflänge, Garnmenge, Dauer oder Komplexität.</p>')
   +(nd.length?`<h4 class="gh3">Benötigte Nadeln: ${have} von ${nd.length} vorhanden</h4>`+nd.map(z=>`<div class="ndc ${z.c.ok?"ok":"warn"}">${z.c.ok?"✓":"⚠"} <b>${esc(ndLabel(z.n))}</b>: ${esc(z.c.txt)}</div>`).join(""):"")
   +(info.length?`<p class="pinfo">${info.join(" · ")}</p>`:"")+((x.masche&&x.masche.length)?tagChips(x.masche):"")
   +(x.note?`<p class="pinfo" style="white-space:pre-wrap">${esc(x.note)}</p>`:"")
   +`<div class="row"><label for="qs-${esc(x.id)}" style="margin:0">Status ändern</label><select class="p-qs" id="qs-${esc(x.id)}" data-id="${esc(x.id)}">${optHtml(STATI,x.status)}</select>${btns(x.id)}</div>`
+  +`<h4 class="gh3">Fotos</h4><div class="fo" data-fo="${esc(x.id)}"></div><p class="hint" data-fm="${esc(x.id)}" role="status" style="margin:0"></p>`
   +`<h4 class="gh3">Änderungsprotokoll</h4><ul class="plog">${(x.log||[]).map((l,i)=>({l,i})).sort((p,q)=>p.l.d<q.l.d?1:p.l.d>q.l.d?-1:q.i-p.i).map(({l})=>`<li><b>${fd(l.d)}</b> ${esc(l.t)}</li>`).join("")||"<li>Noch keine Einträge.</li>"}</ul></div></details>`;
 }
-$("p-list").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("pc")){d.open?popen.add(d.dataset.id):popen.delete(d.dataset.id)}},true);
+$("p-list").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("pc")){d.open?(popen.add(d.dataset.id),fotoDraw(d.dataset.id)):popen.delete(d.dataset.id)}},true);
 $("p-list").addEventListener("change",e=>{
   const s=e.target.closest("select.p-qs");if(!s)return;
   const id=s.dataset.id,v=s.value;
@@ -3299,52 +3454,148 @@ function addMock(){
   stamp();
 }
 function removeMock(){
-  projects.set(projects.all().filter(x=>!x.mock));persons.set(persons.all().filter(x=>!x.mock));needles.set(needles.all().filter(x=>!x.mock));stamp();
+  const weg=projects.all().filter(x=>x.mock).map(x=>x.id);
+  projects.set(projects.all().filter(x=>!x.mock));persons.set(persons.all().filter(x=>!x.mock));needles.set(needles.all().filter(x=>!x.mock));weg.forEach(goneP);stamp();
 }
 $("p-mock-add").onclick=()=>{addMock();$("p-mock-st").textContent="Beispieldaten geladen. Sie sind mit „(Beispiel)“ gekennzeichnet."};
 $("p-mock-del").onclick=()=>{removeMock();$("p-mock-st").textContent="Beispieldaten entfernt. Deine eigenen Einträge bleiben erhalten."};
 
+// -- Fotos der Projekte (eigener Speicher, weil localStorage dafür zu klein ist)
+// Eintrag: {id, p: Projekt, a: "r" fertiges Stück | "a" Anleitung, at, ty, b: ArrayBuffer}
+const FMAX=5;let dbP=null;
+function fdb(){
+  return dbP||(dbP=new Promise((ok,no)=>{
+    const q=indexedDB.open("maschen-fotos",1);
+    q.onupgradeneeded=()=>q.result.createObjectStore("f",{keyPath:"id"}).createIndex("p","p");
+    q.onsuccess=()=>{const d=q.result;d.onclose=()=>{dbP=null};d.onversionchange=()=>{d.close();dbP=null};ok(d)};
+    q.onerror=q.onblocked=()=>no(q.error||new Error("Fotospeicher"));
+  }).catch(e=>{dbP=null;throw e}));
+}
+async function fTx(mode,fn,again=true){
+  try{
+    const d=await fdb();
+    return await new Promise((ok,no)=>{const t=d.transaction("f",mode),q=fn(t.objectStore("f"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error||new Error("Fotospeicher"))});
+  }catch(e){
+    // Das iPad trennt die Verbindung manchmal im Hintergrund: einmal neu verbinden
+    if(again&&e&&(e.name==="InvalidStateError"||e.name==="UnknownError")){dbP=null;return fTx(mode,fn,false)}
+    throw e;
+  }
+}
+const fAll=()=>fTx("readonly",o=>o.getAll()),fOf=p=>fTx("readonly",o=>o.index("p").getAll(p)).then(l=>l.sort((a,b)=>a.at-b.at));
+const fDelP=p=>fTx("readwrite",o=>{const q=o.index("p").getAllKeys(p);q.onsuccess=()=>q.result.forEach(k=>o.delete(k))});
+const fSet=l=>fTx("readwrite",o=>{o.clear();l.forEach(x=>o.put(x))});
+const fMsg=(p,t)=>{const e=[...document.querySelectorAll("[data-fm]")].find(x=>x.dataset.fm===p);if(e)e.textContent=t};
+const isPic=b=>b&&b.type==="image/jpeg";
+async function fotoAdd(p,a,blobs){
+  const have=await fOf(p),old=have.filter(x=>x.a===a),max=a==="r"?1:FMAX,take=blobs.slice(0,a==="r"?1:Math.max(0,max-old.length)),recs=[];
+  for(const b of take)recs.push({id:mkId(),p,a,at:Date.now()+recs.length,ty:b.type||"image/jpeg",b:await b.arrayBuffer()});
+  if(!projects.all().some(x=>x.id===p))return 0;
+  if(recs.length)await fTx("readwrite",o=>{if(a==="r")old.forEach(x=>o.delete(x.id));recs.forEach(x=>o.put(x))});
+  stamp();fotoDraw(p);return blobs.length-take.length;
+}
+const fUrl=new Map();
+async function fotoDraw(p){
+  const box=()=>[...document.querySelectorAll("[data-fo]")].find(x=>x.dataset.fo===p);if(!box())return;
+  let l=[];try{l=await fOf(p)}catch{fMsg(p,"Fotos sind auf diesem Gerät gerade nicht verfügbar.");return}
+  const e=box();if(!e)return;
+  (fUrl.get(p)||[]).forEach(u=>URL.revokeObjectURL(u));const us=[];fUrl.set(p,us);
+  const th=x=>{const u=URL.createObjectURL(new Blob([x.b],{type:x.ty}));us.push(u);return`<button type="button" class="th" data-a="foto:${esc(x.id)}" data-id="${esc(p)}" aria-label="Foto groß ansehen"><img src="${u}" alt=""></button>`};
+  const R=l.filter(x=>x.a==="r"),A=l.filter(x=>x.a==="a"),b=(k,t)=>`<button type="button" class="ghost" data-a="foto-${k}" data-id="${esc(p)}">${t}</button>`;
+  e.innerHTML=`<div><small class="hint">Fertiges Stück</small><div class="fo" style="margin:4px 0 0">${R.map(th).join("")}${b("r",R.length?"Ersetzen":"Foto hinzufügen")}</div></div><div><small class="hint">Anleitung (${A.length} von ${FMAX})</small><div class="fo" style="margin:4px 0 0">${A.map(th).join("")}${A.length<FMAX?b("a","Foto hinzufügen"):""}</div></div>`;
+}
+let foT=null,fvT=null;
+function fotoPick(p,a){foT={p,a};$("fo-in").multiple=a==="a";$("fo-in").value="";$("fo-in").click()}
+$("fo-in").onchange=async e=>{
+  const fs=[...e.target.files],t=foT;e.target.value="";if(!t||!fs.length)return;
+  fMsg(t.p,"Foto wird gespeichert …");
+  try{
+    const ok=[];let bad=0;for(const f of fs.slice(0,FMAX+1)){const b=await shrink(f);if(b!==f&&isPic(b))ok.push(b);else bad++}
+    const over=ok.length?await fotoAdd(t.p,t.a,ok):0,more=over+Math.max(0,fs.length-FMAX-1);
+    fMsg(t.p,[bad?"Ein Foto konnte nicht gelesen werden.":"",more>0&&t.a==="a"?`Mehr als ${FMAX} Fotos der Anleitung passen nicht in ein Projekt.`:""].filter(Boolean).join(" ")||"✓ Gespeichert");
+  }catch{fMsg(t.p,"Das Foto konnte nicht gespeichert werden. Vielleicht ist der Speicher auf diesem Gerät voll.")}
+};
+async function fotoShow(p,id){
+  const x=(await fOf(p).catch(()=>[])).find(z=>z.id===id);if(!x)return;
+  fvClose();fvT={p,id,u:URL.createObjectURL(new Blob([x.b],{type:x.ty}))};$("fv-i").src=fvT.u;$("fv-d").textContent="Foto löschen";
+  $("fv").showModal?$("fv").showModal():$("fv").setAttribute("open","");
+}
+function fvClose(){if(fvT){URL.revokeObjectURL(fvT.u);fvT=null}$("fv-i").removeAttribute("src");if($("fv").open)$("fv").close?$("fv").close():$("fv").removeAttribute("open")}
+$("fv-x").onclick=fvClose;$("fv").onclick=e=>{if(e.target===$("fv"))fvClose()};$("fv").addEventListener("close",()=>{if(fvT)fvClose()});
+$("fv-d").onclick=async()=>{
+  if($("fv-d").textContent!=="Wirklich löschen?"){$("fv-d").textContent="Wirklich löschen?";return}
+  const {p,id}=fvT;fvClose();try{await fTx("readwrite",o=>{o.delete(id)});stamp()}catch{fMsg(p,"Das Foto konnte nicht gelöscht werden.")}fotoDraw(p);
+};
+
 // -- Sicherung
+const b64=x=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(String(f.result));f.onerror=no;f.readAsDataURL(new Blob([x.b],{type:x.ty}))});
+function unb64(d){const m=/^data:(image\/[a-z+.-]+);base64,([A-Za-z0-9+/=]*)$/.exec(d);if(!m)throw 0;const t=atob(m[2]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return{ty:m[1],b:a.buffer}}
+const mData=()=>{const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("maschen"))d[k]=localStorage.getItem(k)}return d};
+const fmb=n=>n<1e5?"unter 0,1 MB":`${(n/1e6).toFixed(1).replace(".",",")} MB`,pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+async function makeBackup(){
+  leave();
+  let F=[],ohne=false;try{F=await fAll()}catch{ohne=typeof indexedDB!=="undefined"}
+  const head=JSON.stringify({app:"maschen-uebersetzer",version:VERSION,date:new Date().toISOString(),data:mData()}),parts=[head.slice(0,-1),',"photos":['];
+  for(let i=0;i<F.length;i++){const x=F[i];parts.push(new Blob([(i?",":"")+JSON.stringify({id:x.id,p:x.p,a:x.a,at:x.at,d:await b64(x)})]))}   // Stück für Stück, schont den Arbeitsspeicher
+  parts.push("]}");
+  return{blob:new Blob(parts,{type:"application/json"}),n:F.length,ohne};
+}
 function renderBk(){
   const keys=Object.keys(localStorage).filter(k=>k.startsWith("maschen")),last=+localStorage.getItem("maschen5backup")||0,chg=+localStorage.getItem("maschen5changed")||0;
   const days=last?Math.floor((Date.now()-last)/864e5):null,has=needles.all().length+loadList("maschen5supplies").length+loadList("maschen5proj").length+loadList("maschen5pers").length>0;
   $("bk-last").textContent=last?`Letzte Sicherung: ${new Date(last).toLocaleDateString("de-DE")} (${days===0?"heute":`vor ${days} ${days===1?"Tag":"Tagen"}`}).`:"Noch keine Sicherung gemacht.";
   $("bk-warn").textContent=has&&chg>last&&(!last||days>=14)?"Du hast Daten, die noch nicht gesichert sind. Bitte jetzt eine Sicherung speichern.":"";
 }
-$("bk-save").onclick=()=>{
-  const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("maschen"))d[k]=localStorage.getItem(k)}
-  const blob=new Blob([JSON.stringify({app:"maschen-uebersetzer",version:VERSION,date:new Date().toISOString(),data:d},null,1)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`maschen-sicherung-${new Date().toISOString().slice(0,10)}.json`;
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-  try{localStorage.setItem("maschen5backup",Date.now())}catch{}renderBk();$("bk-msg").textContent="Sicherung erstellt. Auf dem iPad kannst du sie unter „In Dateien sichern“ ablegen.";
+$("bk-save").onclick=async()=>{
+  $("bk-save").disabled=true;$("bk-msg").textContent="Sicherung wird erstellt …";
+  try{
+    const {blob,n,ohne}=await makeBackup(),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=`maschen-sicherung-${todayISO()}.json`;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+    if(!ohne)try{localStorage.setItem("maschen5backup",Date.now())}catch{}
+    renderBk();$("bk-msg").textContent=ohne?"Achtung: Die Fotos konnten nicht gelesen werden. Die Datei enthält alles andere. Lade die Seite neu und versuche es noch einmal.":`Sicherung erstellt: ${pl(projects.all().length,"Projekt","Projekte")}, ${pl(n,"Foto","Fotos")}, ${fmb(blob.size)}. Auf dem iPad kannst du sie unter „In Dateien sichern“ ablegen.`;
+  }catch{$("bk-msg").textContent="Die Sicherung konnte nicht erstellt werden. Bitte versuche es noch einmal."}
+  $("bk-save").disabled=false;
 };
 let pendingRestore=null;
 $("bk-load").onclick=()=>$("bk-file").click();
 $("bk-file").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
-    const j=JSON.parse(await f.text());if(j.app!=="maschen-uebersetzer"||!j.data)throw 0;
-    pendingRestore=j;
-    $("bk-msg").innerHTML=`Sicherung vom ${new Date(j.date).toLocaleDateString("de-DE")} gefunden (${Object.keys(j.data).length} Datenpakete). Deine aktuellen Daten werden dabei ersetzt. <button type="button" id="bk-yes">Ja, einspielen</button> <button type="button" class="ghost" id="bk-no">Abbrechen</button>`;
+    const j=JSON.parse(await f.text());if(j.app!=="maschen-uebersetzer"||!j.data||typeof j.data!=="object")throw 0;
+    if(j.photos&&j.photos.some(x=>!/^[a-z0-9]+$/i.test(x.id)))throw 0;
+    const F=j.photos?j.photos.map(x=>({id:String(x.id),p:String(x.p),a:x.a==="r"?"r":"a",at:+x.at||0,...unb64(x.d)})):null;
+    let np=0;try{np=JSON.parse(j.data.maschen5proj||"[]").length}catch{}
+    pendingRestore={date:j.date,data:j.data,F};
+    $("bk-msg").innerHTML=`Sicherung vom ${new Date(j.date).toLocaleDateString("de-DE")} gefunden: ${pl(np,"Projekt","Projekte")}, ${F?pl(F.length,"Foto","Fotos"):"noch ohne Fotos"}. Deine aktuellen Daten werden dabei ersetzt. <button type="button" id="bk-yes">Ja, einspielen</button> <button type="button" class="ghost" id="bk-no">Abbrechen</button>`;
   }catch{pendingRestore=null;$("bk-msg").textContent="Diese Datei ist keine gültige Sicherung dieser Seite."}
   e.target.value="";
 };
-$("bk-msg").onclick=e=>{
+$("bk-msg").onclick=async e=>{
   if(e.target.id==="bk-no"){pendingRestore=null;$("bk-msg").textContent=""}
   if(e.target.id==="bk-yes"&&pendingRestore){
-    Object.keys(localStorage).filter(k=>k.startsWith("maschen")).forEach(k=>localStorage.removeItem(k));
-    Object.entries(pendingRestore.data).forEach(([k,v])=>{if(k.startsWith("maschen"))try{localStorage.setItem(k,v)}catch{}});
-    $("bk-msg").textContent="Sicherung eingespielt. Die Seite lädt neu …";setTimeout(()=>location.reload(),600);
+    const R=pendingRestore,old=mData();pendingRestore=null;noSave=true;clearTimeout(rvTm);rvTm=null;   // sonst überschreibt der offene Stand die eingespielten Daten
+    const put=d=>{Object.keys(mData()).forEach(k=>localStorage.removeItem(k));Object.entries(d).forEach(([k,v])=>{if(k.startsWith("maschen")&&typeof v==="string")localStorage.setItem(k,v)})};
+    $("bk-msg").textContent="Sicherung wird eingespielt …";
+    try{
+      put(R.data);
+      if(R.F)await fSet(R.F);
+      else{const ids=new Set(loadList("maschen5proj").map(x=>x.id)),F=await fAll().catch(()=>[]);if(F.some(x=>!ids.has(x.p)))await fSet(F.filter(x=>ids.has(x.p)))}
+      $("bk-msg").textContent="Sicherung eingespielt. Die Seite lädt neu …";setTimeout(()=>location.reload(),600);
+    }catch{
+      try{put(old)}catch{}noSave=false;
+      $("bk-msg").textContent="Das Einspielen hat nicht geklappt, vielleicht ist der Speicher voll. Deine bisherigen Daten sind unverändert.";
+    }
   }
 };
 renderBk();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 // -- Reiter
-const TABOF={pjS:"p",perS:"p",inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ortS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
+const TABOF={pbS:"u",pjS:"p",perS:"p",inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ortS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
 function showTab(t){
   document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("tab-off",TABOF[s.id]!==t));
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  if(t==="p"&&projects)projects.draw();
   try{localStorage.setItem("maschen5tab",t)}catch{}
 }
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b){showTab(b.dataset.t);window.scrollTo({top:0,behavior:"smooth"})}};
@@ -3468,7 +3719,7 @@ const Q=[
 const HELP={
  inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
  outS:"Hier steht deine Anleitung auf Deutsch. Material, Größen und Maschenprobe stehen oben auf Deutsch ohne Haken. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Andere Texte, die keine Anweisungen sind, bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
- cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
+ cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert, bei jedem Projekt ein eigener. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
  glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Stern merkst du dir Begriffe und findest sie unter „Meine Begriffe“. Unter „Filter und Sortierung“ wählst du Stricken oder Häkeln, die Sprache und das Thema. Fehlt ein Wort, kannst du es melden.",
  szS:"Hier rechnest du in beide Richtungen: Zentimeter in Maschen und Reihen und zurück, und die Zahlen der Anleitung auf deine Maschenprobe. Trage zuerst oben die Maschenproben ein (Maschen und Reihen auf 10 cm) und dann nur das, was du weißt. Der Rest wird berechnet.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
@@ -3497,6 +3748,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
 // Einklappbare Boxen (Zustand wird gemerkt)
 {const OPEN={inS:1,outS:1,cntS:1,glS:1,nadS:1,garnS:1,bkS:1,pjS:1,perS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
  document.querySelectorAll("main>section").forEach(sec=>{
+  if(sec.id==="pbS")return;
   const h=sec.querySelector("h2"),d=document.createElement("details"),sm=document.createElement("summary"),kids=[...sec.childNodes];
   h.innerHTML=h.innerHTML.replace(/^(\S+)\s+/,'<span class="ico">$1</span>');sm.appendChild(h);d.appendChild(sm);addHelp(sm,HELP[sec.id]);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
   d.open=sec.id in UI?UI[sec.id]:!!OPEN[sec.id];
@@ -3506,14 +3758,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
 showTab((()=>{try{return localStorage.getItem("maschen5tab")||"u"}catch{return"u"}})());
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{
-  const S=JSON.parse(localStorage.getItem(KEY)||"null");
-  if(S){zc=S.c||0;$("cv").textContent=zc}
-  if(S&&S.t){
-    $("in").value=S.t;run();
-    (S.d||[]).forEach((v,i)=>{const li=$("out").children[i];if(v&&li){li.classList.add("done");li.firstChild.checked=true}});
-    updCur();save();
-  }
+  const id=localStorage.getItem(CURKEY);if(id&&projects.all().some(x=>x.id===id))cur=id;
+  const S=readW(cur?WK(cur):KEY);if(S)applyW(S);
 }catch{}
+renderBar();
 
 // ---- Maschenprobe: Umrechnung in beide Richtungen ----
 const GKEY="maschen5gauge";
@@ -3559,6 +3807,18 @@ $("c-basis").onchange=()=>{gSave();dim(lastDim.w);dim(lastDim.h)};
 ["nm","nm2","nr","nr2"].forEach(id=>$(id).oninput=()=>conv(id));
 $("sz-clear").onclick=()=>{["c-w","c-m","c-h","c-r","nm","nm2","nr","nr2"].forEach(id=>$(id).value="");$("c-msg").textContent="";$("sz").textContent=""};
 gLoad();updCm();
+
+// Beim nächsten Öffnen wieder an derselben Stelle weitermachen
+{const PK="maschen5pos";let tm=null,moved=false;
+ const put=()=>{if(noSave)return;try{localStorage.setItem(PK,String(Math.round(window.scrollY||0)))}catch{}};
+ let y=0;try{y=+localStorage.getItem(PK)||0;if("scrollRestoration" in history)history.scrollRestoration="manual"}catch{}
+ const go=()=>{if(y>0&&!moved)window.scrollTo(0,y)};
+ ["pointerdown","wheel","touchstart","keydown"].forEach(n=>addEventListener(n,()=>{moved=true},{passive:true,once:true}));
+ requestAnimationFrame(go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+ addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(put,300)},{passive:true});
+ const bye=()=>{put();if(rvTm){clearTimeout(rvTm);rvTm=null;rvApply()}};
+ addEventListener("pagehide",bye);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")bye()});
+}
 </script>
 </body>
 </html>
