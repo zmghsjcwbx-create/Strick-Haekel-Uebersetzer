@@ -151,6 +151,32 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
 .tagbox{margin-top:14px}
 .tchips{min-height:34px}
 .tsug{margin-top:4px}
+.pc{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:#fff;overflow:hidden}
+.pc>summary{display:flex;gap:10px;align-items:center;padding:12px 14px;list-style:none;cursor:pointer;flex-wrap:wrap}
+.pc>summary::-webkit-details-marker{display:none}
+.pc[open]>summary{background:#fff9fb;border-bottom:1px dashed #ecd7de}
+.pc-t{font-weight:800;font-size:1.05rem;color:var(--plum);flex:1 1 170px}
+.pc-m{font-size:.86rem;color:var(--mut);flex:1 1 100%}
+.pc-b{padding:12px 14px 14px}
+.sb{border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:800;white-space:nowrap}
+.sb-idee{background:#f1ecf6;color:#5a3550}.sb-geplant{background:#e0eefb;color:#25588a}.sb-arbeit{background:#fff3cc;color:#7a5b00}.sb-pause{background:#fde8dc;color:#9a4a1f}.sb-fertig{background:#dcefe4;color:#2f6b4d}.sb-geschenkt{background:#fbe9ef;color:#8a2f52}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:0 0 12px}
+.ov div{background:var(--soft);border-radius:12px;padding:8px 10px;text-align:center;line-height:1.25}
+.ov b{display:block;font-size:1.12rem;color:var(--plum)}.ov small{color:var(--mut);font-size:.78rem}
+.gh3{font:600 .95rem Fraunces,Georgia,serif;color:var(--plum);margin:14px 0 6px}
+.ndc{padding:6px 10px;border-radius:10px;margin:4px 0;font-size:.95rem;line-height:1.4}
+.ndc.ok{background:var(--sage);color:var(--sagd)}.ndc.warn{background:#fff3cc;color:#7a5b00}
+.pinfo{margin:10px 0 0;font-size:.95rem}
+.plog{margin:0;padding-left:1.1em;font-size:.88rem;color:var(--mut)}.plog b{color:var(--fg)}
+.ndrow{display:flex;gap:8px;margin:6px 0;align-items:center;flex-wrap:wrap}
+.ndrow select{flex:2 1 170px;width:auto;border-radius:14px}.ndrow input{flex:1 1 90px;width:auto;min-width:80px}.ndrow button{padding:6px 14px}
+ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:8px;margin:2px 0;padding:6px 10px;color:var(--fg);font-size:1rem}
+.rvb{margin:10px 0;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.rvb textarea{min-height:70px;font-family:inherit;font-size:.95rem}
+.rvb .nd-b button{padding:5px 12px;font-size:.82rem}
+#rv-img{display:block;max-width:100%;max-height:280px;margin:6px auto 10px;border-radius:12px;border:1px solid var(--line)}
+#rv-img.big{max-height:none}
 </style>
 </head>
 <body>
@@ -166,6 +192,7 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
 <div class="stitches deco" style="order:-7"></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche der Seite">
   <button type="button" role="tab" data-t="u" aria-selected="true">Übersetzen</button>
+  <button type="button" role="tab" data-t="p" aria-selected="false">Projekte</button>
   <button type="button" role="tab" data-t="m" aria-selected="false">Nadeln &amp; Material</button>
   <button type="button" role="tab" data-t="w" aria-selected="false">Wörterbuch</button>
   <button type="button" role="tab" data-t="h" aria-selected="false">Hilfe</button>
@@ -195,6 +222,14 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
     <select id="craft" aria-label="Stricken oder Häkeln"><option value="auto">Stricken/Häkeln: automatisch</option><option value="k">Stricken</option><option value="h">Häkeln</option><option value="t">Tunesisch häkeln</option></select>
   </div>
   <p class="hint" id="ocr"></p>
+  <div id="rv" class="pk hide noprint" style="margin-top:12px">
+    <p>Erkannte Textblöcke prüfen</p>
+    <img id="rv-img" class="hide" alt="Dein Foto">
+    <p class="hint" id="rv-tip" style="margin-top:0"></p>
+    <div id="rv-list"></div>
+    <div class="row"><button type="button" class="ghost" id="rv-big">Bild größer</button><button type="button" class="ghost" id="rv-close">Schließen</button></div>
+  </div>
+  <p style="margin:8px 0 0"><button type="button" class="ghost" id="pdfb" style="padding:2px 12px;font-size:.78rem;font-weight:400">PDF-Datei einlesen</button><input type="file" id="pdff" accept="application/pdf,.pdf" class="hide"></p>
   <p class="hint" id="det">Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein.</p>
 </section>
 
@@ -261,6 +296,26 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
     <label for="m-ex" style="margin-top:10px">Satz aus der Anleitung (freiwillig)</label>
     <input id="m-ex" type="text" autocomplete="off">
     <div class="row"><button id="m-send">Melden</button><button class="ghost" id="m-cancel">Abbrechen</button><span id="m-st" class="hint"></span></div>
+    <p style="margin:12px 0 0"><button type="button" class="ghost" id="x-open" style="padding:4px 12px;font-size:.8rem;font-weight:400">Für Betreiber: Begriff selbst eintragen</button></p>
+  </div>
+  
+  <div id="gcS" class="pk hide" style="margin-top:12px">
+    <p>Eigenen Begriff ins Wörterbuch eintragen</p>
+    <div class="grid fg">
+      <div><label for="x-en">Begriff (mehrere Schreibweisen mit Komma trennen)</label><input id="x-en" type="text" autocomplete="off"></div>
+      <div><label for="x-de">Deutsche Übersetzung</label><input id="x-de" type="text" autocomplete="off"></div>
+      <div><label for="x-lang">Sprache</label><select id="x-lang"><option value="en">Englisch (US und UK)</option><option value="us">Englisch (nur US)</option><option value="uk">Englisch (nur UK)</option><option value="fr">Französisch</option><option value="nl">Niederländisch</option></select></div>
+      <div><label for="x-tech">Technik</label><select id="x-tech"><option value="">Stricken und Häkeln</option><option value="k">nur Stricken</option><option value="h">nur Häkeln</option><option value="t">nur Tunesisch häkeln</option></select></div>
+      <div><label for="x-cat">Thema</label><select id="x-cat"></select></div>
+    </div>
+    <label for="x-note" style="margin-top:10px">Erklärung (freiwillig)</label>
+    <input id="x-note" type="text" autocomplete="off">
+    <label class="ck"><input type="checkbox" id="x-weak"> Allgemeines Wort oder Material, das nicht als Anweisung zählt</label>
+    <div class="row"><button type="button" id="x-save">Hinzufügen</button><button type="button" class="ghost hide" id="x-cancel">Abbrechen</button><span id="x-st" class="hint"></span></div>
+    <h3 class="gh2">Meine eigenen Begriffe</h3>
+    <div id="x-list"></div>
+    <div class="row"><button type="button" class="ghost" id="x-export">Als Datei speichern (glossar-eigene.json)</button></div>
+    <p class="hint">Neue Begriffe gelten sofort, auch beim Übersetzen, und bleiben auf diesem Gerät erhalten, auch nach Updates der Seite. Wenn du die gespeicherte Datei „glossar-eigene.json“ ins Repo neben die Datei „index.html“ legst, gelten die Begriffe dauerhaft für alle Geräte und bei jedem Update.</p>
   </div>
   <label class="ck"><input type="checkbox" id="g-auto" checked> Wörter, die das Wörterbuch nicht kennt, anonym melden. Das hilft, es zu verbessern.</label>
 </section>
@@ -294,6 +349,51 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
   <div class="res" id="sz" style="font-size:1rem"></div>
   <div class="row"><button type="button" class="ghost" id="sz-clear">Felder leeren</button></div>
   <p class="hint">Fülle von jedem Paar nur das Feld aus, das du kennst. Das andere wird berechnet. Deine Maschenprobe bleibt gespeichert. Bei Mustersätzen bitte auf den Rapport runden.</p>
+</section>
+<section class="noprint" id="pjS">
+  <h2>🗂 Meine Projekte</h2>
+  <details class="flt" id="p-formbox">
+    <summary>Projekt anlegen</summary>
+    <div class="grid fg" style="margin-top:12px">
+      <div style="grid-column:1/-1"><label for="p-title">Titel</label><input id="p-title" type="text" autocomplete="off" maxlength="80"></div>
+      <div><label for="p-status">Status</label><select id="p-status"></select></div>
+      <div><label for="p-sdate">Datum der Statusänderung (leer = heute)</label><input id="p-sdate" type="date"></div>
+      <div><label for="p-art">Projektart</label><select id="p-art"></select><input id="p-art2" type="text" class="hide" placeholder="Eigene Projektart eintippen" maxlength="30" autocomplete="off" style="margin-top:6px"></div>
+      <div><label for="p-garn">Garndicke</label><select id="p-garn"></select></div>
+      <div><label for="p-person">Für wen?</label><select id="p-person"></select></div>
+      <div><label for="p-due">Frist (freiwillig)</label><input id="p-due" type="date"></div>
+      <div><label for="p-size">Größe</label><input id="p-size" type="text" autocomplete="off" placeholder="z. B. M oder Kopfumfang 54 cm"></div>
+      <div><label for="p-cx">Komplexität</label><select id="p-cx"></select></div>
+      <div><label for="p-h">Dauer in Stunden (geschätzt)</label><input id="p-h" type="number" min="0" step="0.5" inputmode="decimal"></div>
+      <div><label for="p-m">Lauflänge in m</label><input id="p-m" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="p-g">Garnmenge in g</label><input id="p-g" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><span class="hint" style="margin:0">Technik:</span><label class="ck" style="margin:0"><input type="checkbox" class="p-tech" value="k"> Stricken</label><label class="ck" style="margin:0"><input type="checkbox" class="p-tech" value="h"> Häkeln</label><label class="ck" style="margin:0"><input type="checkbox" class="p-tech" value="t"> Tunesisch</label></div>
+    <div class="tagbox"><label>Maschenart (mehrere möglich), zum Beispiel „Zopfmuster“</label><div class="tchips" id="p-mt-sel"></div><div class="row" style="margin-top:6px"><input id="p-mt-in" type="text" placeholder="Maschenart eintippen und bestätigen" maxlength="30" autocomplete="off" style="flex:1;min-width:180px;width:auto"><button type="button" class="ghost" id="p-mt-add">Hinzufügen</button></div><div class="tsug" id="p-mt-sug"></div></div>
+    <h3 class="gh3">Anleitung</h3>
+    <div class="grid fg"><div><label for="p-pt">Titel der Anleitung</label><input id="p-pt" type="text" autocomplete="off"></div><div><label for="p-pd">Von (Designerin)</label><input id="p-pd" type="text" autocomplete="off"></div><div><label for="p-pl">Link (freiwillig)</label><input id="p-pl" type="text" autocomplete="off" placeholder="https://…"></div></div>
+    <h3 class="gh3">Benötigte Nadeln</h3>
+    <div id="p-nd"></div>
+    <div class="row" style="margin-top:6px"><button type="button" class="ghost" id="p-nd-add">+ Nadel hinzufügen</button></div>
+    <label for="p-note" style="margin-top:12px">Notizen</label>
+    <textarea id="p-note" style="min-height:80px;font-family:inherit"></textarea>
+    <div class="row"><button type="button" id="p-save">Hinzufügen</button><button type="button" class="ghost hide" id="p-cancel">Abbrechen</button><span id="p-st" class="hint"></span></div>
+  </details>
+  <div class="row"><select id="p-fs" aria-label="Nach Status filtern"></select><select id="p-fa" aria-label="Nach Projektart filtern"></select><select id="p-ft" aria-label="Nach Technik filtern"></select><select id="p-fp" aria-label="Nach Person filtern"></select><input type="search" id="p-q" placeholder="Suchen …" aria-label="Projekte durchsuchen"></div>
+  <div id="p-list" style="margin-top:6px"></div>
+  <p class="hint" id="p-count"></p>
+  <div class="row"><button type="button" class="ghost" id="p-mock-add" style="padding:4px 14px;font-size:.82rem;font-weight:400">Beispieldaten laden</button><button type="button" class="ghost" id="p-mock-del" style="padding:4px 14px;font-size:.82rem;font-weight:400">Beispieldaten entfernen</button><span class="hint" id="p-mock-st" style="margin:0"></span></div>
+</section>
+<section class="noprint" id="perS">
+  <h2>👤 Personen und Maße</h2>
+  <details class="flt" id="pe-formbox">
+    <summary>Person hinzufügen</summary>
+    <div class="grid fg" style="margin-top:12px"><div style="grid-column:1/-1"><label for="pe-name">Name</label><input id="pe-name" type="text" autocomplete="off" maxlength="40"></div></div>
+    <div class="grid fg" id="pe-grid" style="margin-top:10px"></div>
+    <div class="grid fg" style="margin-top:10px"><div><label for="pe-am">Maße genommen am</label><input id="pe-am" type="date"></div><div><label for="pe-note">Notiz</label><input id="pe-note" type="text" autocomplete="off"></div></div>
+    <div class="row"><button type="button" id="pe-save">Hinzufügen</button><button type="button" class="ghost hide" id="pe-cancel">Abbrechen</button><span id="pe-st" class="hint"></span></div>
+  </details>
+  <div id="pe-list" style="margin-top:6px"></div>
 </section>
 <section class="noprint" id="nadS">
   <h2>🪡 Meine Nadeln und Haken</h2>
@@ -374,7 +474,13 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
     <details><summary>Wie funktioniert die Foto-Erkennung?</summary>
       <p>Tippe auf „📷 Foto“ und wähle ein Bild. Die Seite liest den Text, trägt ihn in das Textfeld ein und übersetzt ihn. Beim ersten Mal wird die Texterkennung nachgeladen, dafür brauchst du Internet. Das kann einen Moment dauern.</p>
       <p><b>Für gute Ergebnisse:</b> gutes Licht, gerade von oben fotografieren, nah herangehen und nur die Anleitung aufnehmen. Gedruckter Text klappt gut, mehrspaltige Zeitschriftenseiten meist auch. Handschrift und Strickschriften mit Symbolen werden nicht erkannt.</p>
-      <p><b>Wichtig:</b> Lies den erkannten Text im Feld kurz durch und korrigiere Lesefehler. Tippe danach noch einmal auf „Übersetzen“. Das Foto bleibt auf deinem Gerät.</p></details>
+      <p><b>Wichtig:</b> Lies den erkannten Text im Feld kurz durch und korrigiere Lesefehler. Tippe danach noch einmal auf „Übersetzen“. Das Foto bleibt auf deinem Gerät.</p>
+      <p><b>Prüfansicht:</b> Nach dem Foto erscheint „Erkannte Textblöcke prüfen“. Dort siehst du dein Foto und den erkannten Text in Blöcken (zum Beispiel Spalten). Du kannst Blöcke mit den Pfeilen verschieben, löschen, zusammenfügen oder den Text verbessern. Die Übersetzung passt sich sofort an.</p>
+      <p><b>Tipp für das iPad:</b> Das iPad kann Text in Bildern selbst sehr gut erkennen. Tippe in der Prüfansicht auf den Text im Bild und halte gedrückt, wähle „Alles auswählen“ und „Kopieren“ und füge den Text oben im Textfeld ein.</p></details>
+    <details><summary>Kann ich auch eine PDF-Datei einlesen?</summary>
+      <p>Ja. Unter dem Foto-Bereich gibt es den kleinen Knopf „PDF-Datei einlesen“. Die Seite liest den Text direkt aus der Datei, auch bei mehreren Spalten, und ist dabei meist genauer als bei einem Foto. Eingescannte PDF-Dateien enthalten nur Bilder, sie liest die Seite nicht. Dafür nimmst du ein Foto oder einen Screenshot. Beim ersten Mal wird der PDF-Leser nachgeladen, dafür brauchst du Internet. Die Datei bleibt auf deinem Gerät.</p></details>
+    <details><summary>Wo stehen Material, Größen und Maschenprobe?</summary>
+      <p>Wenn deine Anleitung Abschnitte wie „Materials“, „Sizes“ oder „Gauge“ hat (oder „Materiaal“, „Maten“, „Stekenproef“, „Fournitures“, „Tailles“, „Échantillon“), übersetzt die Seite sie und zeigt sie ganz oben, ohne Haken. Haken gibt es nur bei den Reihen und Runden der Anleitung.</p></details>
     <details><summary>Was passiert mit Text, der keine Anleitung ist?</summary>
       <p>Materiallisten, Hinweise und andere Texte bleiben unverändert stehen. Übersetzt werden nur die Anweisungen, die Reihen mit Haken erscheinen an der passenden Stelle. Den Beginn erkennt die Seite an Überschriften wie „Pattern“ oder „Anleitung“.</p>
       <p>Ist sie unsicher, fragt sie nach: Tippe auf den Absatz, mit dem die Anleitung beginnt, und danach auf den, mit dem sie endet. Das geht auch jederzeit über „Anleitung festlegen“.</p></details>
@@ -398,6 +504,8 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
     <h3>Weitere Funktionen</h3>
     <details><summary>Wörterbuch: Wie finde ich schnell einen Begriff?</summary>
       <p>„Diese Übersetzung“ zeigt nur die Begriffe aus deiner Anleitung, „Gesamtglossar“ alle Begriffe, die die Seite kennt. Mit dem Suchfeld findest du ein Wort sofort, Akzente musst du nicht beachten. Unter „Filter und Sortierung“ kannst du nach Stricken, Häkeln oder Tunesisch, nach Sprache und nach Thema (zum Beispiel „Zöpfe“ oder „Anschlag und Abketten“) filtern. „Nur häufige Begriffe“ zeigt den Grundwortschatz für den Einstieg, „Nur Abkürzungen“ blendet ausgeschriebene Wörter aus. Die Buchstaben-Leiste springt zum gewünschten Anfangsbuchstaben.</p></details>
+    <details><summary>Wie trage ich selbst einen Begriff ins Wörterbuch ein?</summary>
+      <p>Das ist für die Betreiberin der Seite gedacht und bewusst etwas versteckt: Im Wörterbuch unten auf „Fehlt ein Begriff? Melden“ tippen, dann ganz unten auf „Für Betreiber: Begriff selbst eintragen“. Dort gibst du den englischen (oder französischen, niederländischen) Begriff und die deutsche Übersetzung ein. Der Begriff gilt sofort beim Übersetzen und im Wörterbuch und bleibt auf diesem Gerät auch nach Updates erhalten. Mit „Als Datei speichern“ erzeugst du die Datei „glossar-eigene.json“. Legst du sie ins Repo neben „index.html“, gelten deine Begriffe dauerhaft für alle Geräte und gehen bei keinem Update verloren.</p></details>
     <details><summary>Wie merke ich mir wichtige Begriffe?</summary>
       <p>Tippe in der Liste auf den Stern (☆). Alle gemerkten Begriffe findest du unter „★ Meine Begriffe“. Sie bleiben auf diesem Gerät gespeichert.</p></details>
     <details><summary>Ein Begriff fehlt im Wörterbuch. Was tun?</summary>
@@ -418,6 +526,16 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
       <p><b>iPhone:</b> in Safari auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen. <b>Android:</b> im Chrome-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen. Die Textübersetzung funktioniert danach meist auch ohne Internet. Foto-Erkennung und Meldungen brauchen eine Verbindung.</p></details>
 
     <h3>Nadeln und Sicherung</h3>
+    <details><summary>Wie lege ich ein Projekt an?</summary>
+      <p>Wechsle oben auf „Projekte“ und öffne „Projekt anlegen“. Nur der Titel ist Pflicht, alles andere trägst du ein, wenn du magst: Status, Projektart, Technik, Maschenart, Garndicke, für wen, Frist, Größe, Komplexität (1 bis 3 Knäuel), geschätzte Dauer, Lauflänge, Garnmenge, die Anleitung und die benötigten Nadeln. Tippe in der Liste auf ein Projekt, dann siehst du oben die Übersicht und unten das Änderungsprotokoll. Den Status kannst du dort direkt ändern.</p></details>
+    <details><summary>Wozu ist das Änderungsprotokoll?</summary>
+      <p>Bei jedem Projekt hält die Seite mit Datum fest, wann es angelegt wurde, wann sich der Status geändert hat und was du sonst geändert hast. So siehst du später zum Beispiel, wann du etwas verschenkt hast. Beim Ändern des Status kannst du ein eigenes Datum eintragen, falls es schon länger her ist.</p></details>
+    <details><summary>Passen meine Nadeln zum Projekt?</summary>
+      <p>Trägst du beim Projekt die benötigten Nadeln ein (Art, Stärke und Länge), vergleicht die Seite sie mit deinen Nadeln unter „Nadeln und Material“. Ein grünes Häkchen heißt: vorhanden. Gelb heißt: Diese Stärke fehlt, ist nur als andere Art vorhanden oder nur in anderer Länge. Vielleicht hast du die Nadel nur noch nicht eingetragen, oder du musst sie besorgen.</p></details>
+    <details><summary>Eigene Projektarten und Personen</summary>
+      <p>Fehlt dir eine Projektart, wähle „Andere … (selbst eintippen)“. Deine Eingabe steht danach immer zur Auswahl und im Filter. Unter „Personen und Maße“ legst du Menschen mit ihren Maßen an und wählst sie dann beim Projekt aus.</p></details>
+    <details><summary>Was sind die Beispieldaten?</summary>
+      <p>Mit „Beispieldaten laden“ (ganz unten bei den Projekten) füllt die Seite einige Beispiel-Projekte, Personen und Nadeln ein, damit du alles in Ruhe ausprobieren kannst. Sie sind mit „(Beispiel)“ gekennzeichnet. „Beispieldaten entfernen“ löscht nur sie, deine eigenen Einträge bleiben.</p></details>
     <details><summary>Wie lege ich meine Nadeln und Haken an?</summary>
       <p>Wechsle oben auf „Nadeln &amp; Material“ und öffne „Nadel oder Haken hinzufügen“. Wähle Art und Stärke, trage Länge, Material, Marke, Anzahl und einen oder mehrere Orte ein und tippe auf „Hinzufügen“. Mit „Ändern“ korrigierst du einen Eintrag, „Löschen“ fragt zur Sicherheit noch einmal nach.</p></details>
     <details><summary>Wie halte ich fest, wo etwas liegt? (Orte)</summary>
@@ -443,6 +561,8 @@ button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
 
 <script>
 const CHANGES=[
+["5.10","25.12.2026","Neuer Reiter „Projekte“: Projekte mit Status, Projektart (auch eigene), Technik, Maschenart, Garndicke, Person, Frist, Komplexität (1 bis 3 Knäuel), Dauer, Lauflänge, Garnmenge, Anleitung und Notizen. Zu jedem Projekt gibt es ein Änderungsprotokoll mit Datum und einen Abgleich der benötigten Nadeln mit deinem Nadelkatalog. Dazu eine Personenliste mit Maßen und Beispieldaten zum Ausprobieren. Außerdem: Material, Größen und Maschenprobe stehen übersetzt oben und ohne Haken. Nach einem Foto gibt es eine Prüfansicht für die erkannten Textblöcke. PDF-Dateien lassen sich direkt einlesen. Zeilen mit vielen Zahlen gehen bei der Foto-Erkennung nicht mehr verloren. Mehrere Fehler im Wörterbuch behoben."],
+["5.9","25.12.2026","Eigene Begriffe lassen sich selbst ins Wörterbuch eintragen (versteckt im Bereich „Fehlt ein Begriff?“). Sie gelten sofort, bleiben bei Updates erhalten und lassen sich als Datei dauerhaft ins Repo übernehmen."],
 ["5.8","25.12.2026","Wörterbuch: Schreibvarianten werden jetzt in der Liste angezeigt („auch: selvage …“) und lassen sich suchen. „Selvage“ und „selvage stitch“ ergeben Randmasche."],
 ["5.7","25.12.2026","Wörterbuch um rund 600 weitere Begriffe aus einer Vokabelliste erweitert (Werkzeug, Garn und Fasern, Muster, Zöpfe, Häkeln, Maße, Szene-Wörter). Wo die Liste eine andere Übersetzung vorgibt, gilt jetzt ihre."],
 ["5.6","25.12.2026","Umrechnung jetzt in beide Richtungen (cm ⇄ Maschen/Reihen, Anleitung ⇄ meine Zahlen), gespeicherte Maschenprobe, Höhe in cm am Reihenzähler. Über 50 weitere Strickbegriffe, darunter Schindelmuster (Shingle), Brombeer-, Ähren- und Hahnentrittmuster, Zopfarten, Garnfasern und Community-Begriffe."],
@@ -665,11 +785,11 @@ const FV=[
 ["snood(?:s|es)?","Schlauchschal","snood",5,"en","",0],
 ["beret(?:s|es)?","Baskenmütze","beret",5,"en","",0],
 ["balaclava(?:s|es)?","Sturmhaube","balaclava",5,"en","",0],
-["mittens","Fäustlinge","mittens",5,"en","k",0],
+["mittens", "Fäustlinge", "mittens", 5, "en", "k", 1],
 ["fingerless[- ]gloves","fingerlose Handschuhe","fingerless gloves",5,"en","",0],
-["gloves","Handschuhe","gloves",5,"en","k",0],
-["socks","Socken","socks",5,"en","k",0],
-["slippers","Hausschuhe","slippers",5,"en","",0],
+["gloves", "Handschuhe", "gloves", 5, "en", "k", 1],
+["socks", "Socken", "socks", 5, "en", "k", 1],
+["slippers", "Hausschuhe", "slippers", 5, "en", "", 1],
 ["leg[- ]warmers","Beinstulpen","leg warmers",5,"en","",0],
 ["vest(?:s|es)?","Weste","vest",5,"en","",0],
 ["waistcoat(?:s|es)?","Weste","waistcoat",5,"uk","",0],
@@ -913,7 +1033,6 @@ const FV=[
 ["tape[- ]yarn(?:s|es)?","Bändchengarn","tape yarn",10,"en","",1],
 ["t[- ]shirt[- ]yarn(?:s|es)?","Textilgarn","t-shirt yarn",10,"en","",1],
 ["roving(?:s|es)?","Vorgarn","roving",10,"en","",1],
-["top(?:s|es)?","Kammzug","top",10,"en","",1],
 ["sliver(?:s|es)?","Lunte","sliver",10,"en","",1],
 ["pencil[- ]roving(?:s|es)?","Pencil Roving","pencil roving",10,"en","",1],
 ["thick[- ]and[- ]thin(?:s|es)?","dick-dünn","thick and thin",10,"en","",1],
@@ -1033,13 +1152,12 @@ const FV=[
 ["gauge:[- ]sts[- ]per[- ]4[- ]inches","Maschen pro 10 cm","gauge: sts per 4 inches",12,"en","",1],
 ["gauge:[- ]sts[- ]per[- ]10[- ]cm","Maschen pro 10 cm","gauge: sts per 10 cm",12,"en","",1],
 ["rows[- ]per[- ]inch(?:s|es)?","Reihen pro Zoll","rows per inch",12,"en","",1],
-["inch(?:s|es)?|in,[- ]\"","Zoll","inch (in, \")",12,"en","",1],
+["inch(?:s|es)?", "Zoll", "inch (in, \")", 12, "en", "", 1],
 ["centimetre(?:s|es)?","Zentimeter","centimetre (cm)",12,"en","",1],
 ["millimetre(?:s|es)?","Millimeter","millimetre (mm)",12,"en","",1],
 ["US[- ]needle[- ]size(?:s|es)?","US-Nadelgröße","US needle size",12,"en","",1],
 ["UK[- ]needle[- ]size(?:s|es)?","UK-Nadelgröße","UK needle size",12,"en","",1],
 ["metric[- ]needle[- ]size(?:s|es)?","metrische Nadelgröße","metric needle size",12,"en","",1],
-["hook[- ]size[- ]letter(?:s|es)?|US","Häkelnadel Buchstabe (US)","hook size letter (US)",12,"en","",1],
 ["hook[- ]size[- ]number(?:s|es)?","alte UK-Häkelnadelnummer","hook size number (UK old)",12,"en","",1],
 ["circumference(?:s|es)?","Umfang","circumference",12,"en","",1],
 ["length(?:s|es)?","Länge","length",12,"en","",1],
@@ -1056,11 +1174,6 @@ const FV=[
 ["neck[- ]depth(?:s|es)?","Halstiefe","neck depth",12,"en","",1],
 ["cast[- ]on[- ]edge(?:s|es)?","Anschlagskante","cast-on edge",12,"en","",1],
 ["finished[- ]size(?:s|es)?","Fertige Größe","finished size",12,"en","",1],
-["XS","XS","XS",12,"en","",1],
-["S","S","S",12,"en","",1],
-["M","M","M",12,"en","",1],
-["L","L","L",12,"en","",1],
-["XL","XL","XL",12,"en","",1],
 ["sizes[- ]in[- ]brackets","Größen in Klammern","sizes in brackets",12,"en","",1],
 ["numbers[- ]in[- ]parentheses","Zahlen in Klammern","numbers in parentheses",12,"en","",1],
 ["skill[- ]level(?:s|es)?","Schwierigkeitsgrad","skill level",12,"en","",1],
@@ -1107,8 +1220,21 @@ const FV=[
 ["rest(?:s|es)?","Rest","rest",13,"en","",1],
 ["equal(?:s|es)?","gleich","equal",13,"en","",1],
 ["spaced(?:s|es)?","verteilt","spaced",13,"en","",1],
-["cm","cm","cm",13,"en","",1]
+["cm","cm","cm",12,"en","",1],
+["mm","mm","mm",12,"en","",1]
 ];
+function sortAlts(p){
+  const parts=[];let depth=0,cls=false,cur="";
+  for(let i=0;i<p.length;i++){const ch=p[i];
+    if(ch==="\\"){cur+=ch+(p[++i]||"");continue}
+    if(cls){cur+=ch;if(ch==="]")cls=false;continue}
+    if(ch==="["){cls=true;cur+=ch;continue}
+    if(ch==="(")depth++;if(ch===")")depth--;
+    if(ch==="|"&&depth===0){parts.push(cur);cur=""}else cur+=ch}
+  parts.push(cur);
+  return parts.length>1?parts.sort((a,b)=>b.length-a.length).join("|"):p;
+}
+function mkEntry([p,d,g,e,t,c0,wk,cat,prio]){const pp=(typeof d==="string"&&!/\((?!\?)/.test(p))?sortAlts(p):p;try{return{cat,prio,src:p,re:new RegExp("(?:"+fold(pp).replace(/ (?!\?)/g,"\\s+")+")(?![\\p{L}\\d])","iuy"),d,g,e,t,c0,wk,len:p.length}}catch(err){console.warn("Glossar-Muster fehlerhaft:",p);return null}}
 const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Abschnitt: "+SECN[x]+")",t,c,w,SECCAT[x],1]),
 
 // ---- Stricken EN ----
@@ -1937,7 +2063,7 @@ const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Absch
 ["(?:de |d')l'aiguille (?:auxiliaire|[àa] torsades?)","von der Zopfnadel","de l'aiguille auxiliaire","Von der Zopfnadel","fr","k"],
 ["les (\\d+) m(?:ailles?)?",m=>`die ${m[1]} M`,"les n m","Die n Maschen","fr"],
 ["(\\d+(?:[.,]\\d+)?) ?(?:inches|inch|in\\.)",m=>`${m[1]} Zoll (≈ ${String(Math.round(parseFloat(m[1].replace(",","."))*25.4)/10).replace(".",",")} cm)`,"inches","Zoll, umgerechnet in Zentimeter (1 Zoll = 2,54 cm)","en"],
-["(\\d+(?:[.,]\\d+)?) ?(?:yds?|yards?)",m=>`${m[1]} yd (≈ ${String(Math.round(parseFloat(m[1].replace(",","."))*91.44)/100).replace(".",",")} m)`,"yards","Yards, umgerechnet in Meter (1 yd = 0,9144 m)","en"],
+["(\\d+(?:[.,]\\d+)?) ?(?:yds?|yards?)",m=>{const v=parseFloat(m[1].replace(",","."))*.9144;return`${m[1]} yd (≈ ${String(v>=20?Math.round(v):Math.round(v*10)/10).replace(".",",")} m)`},"yards","Yards, umgerechnet in Meter (1 yd = 0,9144 m)","en"],
 ["(\\d+(?:[.,]\\d+)?) ?(?:oz|ounces?)",m=>`${m[1]} oz (≈ ${Math.round(parseFloat(m[1].replace(",","."))*28.35)} g)`,"ounces","Unzen, umgerechnet in Gramm (1 oz ≈ 28,35 g)","en"],
 // ---- Stricken FR ----
 ["mail(?:le)?s? (?:de )?lisi[èe]res?|mail(?:le)?s? de bordure|m\\.? lis\\.?|lisi[èe]res?",m=>/mailles|lisières/i.test(m[0])?"Randmaschen":"Randmasche","maille lisière","Randmasche: äußerste Masche am Reihenanfang und -ende, sorgt für eine saubere Kante","fr"],
@@ -2089,7 +2215,7 @@ const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Absch
 ["tb|triple bride","Dreifach-Stb","tb","Dreifaches Stäbchen","fr"],
 ["b|bride","Stb","b","Bride = Stäbchen","fr"],
 ["cercle magique|anneau magique","Fadenring","anneau magique","Magic Ring","fr"],
-].map(([p,d,g,e,t,c0,wk,cat,prio])=>{try{return{cat,prio,src:p,re:new RegExp("(?:"+fold(p).replace(/ (?!\?)/g,"\\s+")+")(?![\\p{L}\\d])","iuy"),d,g,e,t,c0,wk,len:p.length}}catch(err){console.warn("Glossar-Muster fehlerhaft:",p);return null}}).filter(Boolean)
+].map(mkEntry).filter(Boolean)
  .sort((a,b)=>b.len-a.len);
 const KS=new Set(["k2tog tbl","p2tog tbl","k2tog","p2tog","k1tbl","p1tbl","tbl","ssk","sk2p","s2kp / cdd","sl","sl st (stricken)","psso","sl1, k1, psso","sl1, k2tog, psso","p2sso","kfb","m1l","m1r","m1","c4f","c4b","st st","garter","wyif","wyib","cn","k2","p2","k","p","knitwise","purlwise","n m ens (env.)","n m ens","sjs","sjd","m.e / end.","m.env / env.","point mousse","jersey","glisser"]);
 const HS=new Set(["sc2tog","ch 4","ch","sl st","sl st to first sc","sc","hdc / htr","dtr","dc","tr","mr","blo","flo","ch-sp","t-ch","in ring","ml 4","ml","mc","ms","mi-b","db","tb","b","anneau magique","magic loop","miss","into 2nd ch from hook","in back loop only of every st"]);
@@ -2182,6 +2308,28 @@ function chunks(u){
   return idx.map((a,i)=>u.slice(a,idx[i+1]).trim()).filter(Boolean);
 }
 function plain(u,hd){const li=document.createElement("li");li.className="plain"+(hd?" hd":"");li.innerHTML=`<span class="st">${esc(u)}</span>`;return li}
+// Material, Größen und Maschenprobe: übersetzt nach oben, ohne Haken
+const IH=[[FRE(/^(materials?|what you(?:'ll)? need|you will need|supplies|notions|materiaal|materialen|benodigdheden|fournitures|materiel|materialien)$/i),"Material"],[FRE(/^(sizes?|sizing|finished (?:measurements|size)|measurements|maten|tailles?|gro(?:ß|ss|s)en)$/i),"Größen"],[FRE(/^(gauge|tension|stekenproef|echantillon|maschenprobe)$/i),"Maschenprobe"]];
+const STARTACT=/^(cast on|co\b|join\b|work\b|knit\b|purl\b|k\d|p\d|rep\b|repeat\b|begin\b|start\b|monter\b|tricoter\b|travailler\b|commencer\b|opzetten\b|breien\b|zet\b|werk\b|haak\b|crochet\b|chain\b|ch\b)/i;
+function infoScan(units,lang,cr,rg){
+  const info=new Array(units.length).fill(null);let cur=null,cnt=0;
+  units.forEach((u,i)=>{
+    if(rg&&i>=rg[0]&&i<=rg[1]){cur=null;return}
+    const n=norm(u);let h=IH.find(([re])=>re.test(n));
+    if(h){cur=h[1];cnt=0;info[i]={t:cur,head:true};return}
+    const im=u.match(/^([A-Za-zÀ-ÿß' ]{3,28})\s*[:–-]\s+\S/);
+    if(im){h=IH.find(([re])=>re.test(norm(im[1])));if(h){cur=h[1];cnt=0;info[i]={t:cur,head:false,inline:true};return}}
+    if(!cur)return;
+    if(HEADZ.test(n)||STOPH.test(n)||isHead(u,1)||LABS.test(u)||chunks(u).length>1){cur=null;return}
+    if(STARTACT.test(u.trim())||++cnt>14){cur=null;return}
+    if(cur==="Material"){
+      const st={w:0,h:0};tr(u,lang,new Map(),cr,st);
+      if(!/^[A-Za-zÀ-ÿß' ]{2,24}\s*[:–-]\s+/.test(u)&&st.h>=3&&st.h/Math.max(st.w,1)>=.6&&!/^[•›»·▪*+–—-]\s/.test(u)){cur=null;return}
+    }
+    info[i]={t:cur,head:false};
+  });
+  return info;
+}
 function build(units,lang,cr,used,rg){
   let kinds=[],zone=false,hasZ=false,unc=false;
   units.forEach((u,i)=>{
@@ -2209,7 +2357,9 @@ function build(units,lang,cr,used,rg){
     });
     if(units.length>=3&&!kinds.includes("ins"))unc=true;
   }
-  const els=[];
+  const info=infoScan(units,lang,cr,rg);
+  info.forEach((x,i)=>{if(x)kinds[i]=x.head?"ihead":"info"});
+  const els=[],top=[];let lastT=null;
   const NONROW=/^(?:cast on|bind off|cast off|fasten off|weave in|break yarn|cut yarn|block|finish|monter|rabattre|arr[êe]ter|rentrer|couper|opzetten|opz|zet \d+|afkanten|afk|kant|draad afknippen|knip|hecht|afhechten|draden|werk af|afwerken|naai|spannen|stomen|vul|co|bo|fo)\b/i;
   const anyLab=units.some((u,i)=>kinds[i]==="ins"&&(LABS.test(u)||chunks(u).length>1));
   const cand=units.map((u,i)=>kinds[i]==="ins"&&!NONROW.test(u));
@@ -2218,12 +2368,17 @@ function build(units,lang,cr,used,rg){
   let n=0;
   units.forEach((u,i)=>{
     const k=kinds[i];
+    if(k==="ihead"){top.push(plain(info[i].t,true));lastT=info[i].t;return}
+    if(k==="info"){
+      if(info[i].t!==lastT){top.push(plain(info[i].t,true));lastT=info[i].t}
+      const src=info[i].inline?u.replace(/^[^:–-]+[:–-]\s+/,""):u;
+      const li=document.createElement("li");li.className="plain info";li.innerHTML=`<span class="st">${tr(src,lang,used,cr).replace(/<span class="unk">([^<]*)<\/span>/g,"$1")}</span>`;top.push(li);return}
     if(k==="ins"){
       if(auto&&cand[i]){n++;els.push(row((rd?"Rnd ":"Row ")+n+": "+u,lang,used,cr))}
       else chunks(u).forEach(c=>els.push(row(c,lang,used,cr)));
     }else els.push(plain(u,k==="head"));
   });
-  return{els,unc};
+  return{els:[...top,...els],unc};
 }
 
 function run(){
@@ -2385,7 +2540,13 @@ async function ocrPage(f,say,langs){
   await wk.terminate();
   return parts;
 }
-const okLine=t=>{const L=(t.match(/\p{L}/gu)||[]).length;return L>=3&&L/t.length>=.55};
+const isSecHead=l=>{if(l.length>40)return false;const n=norm(l);return IH.some(([re])=>re.test(n))||HEADZ.test(n)||STOPH.test(n)};
+const okLine=t=>{
+  const L=(t.match(/\p{L}/gu)||[]).length,D=(t.match(/\d/g)||[]).length;
+  if(L>=3&&L/t.length>=.55)return true;
+  // Reihen mit vielen Zahlen und Satzzeichen (zum Beispiel „Rnd 1: *k2, p2; rep from *“) nicht wegwerfen
+  return L>=3&&(LABS.test(t)||((L+D)/t.length>=.6&&/(?:^|[\s,;(*])(?:k|p|sl|yo|st|sts|ch|dc|sc|tr|rep|rnd|row|m|r|l|v|st|nld)\d*(?=[\s,;.)*]|$)/i.test(t)))
+};
 // Umbrüche der Spalte zusammenführen, Überschriften/Aufzählungen/Reihen bleiben eigene Zeilen
 function unwrap(t){
   const out=[];
@@ -2394,7 +2555,7 @@ function unwrap(t){
     for(let ln of para.split("\n")){
       ln=ln.trim();if(!ln)continue;
       if(!cur)cur=ln;
-      else if(/^[•›»·▪*+–—-]\s/.test(ln)||LABS.test(ln)||isHead(ln,1)||isHead(cur,1)){flush();cur=ln}
+      else if(/^[•›»·▪*+–—-]\s/.test(ln)||LABS.test(ln)||isHead(ln,1)||isHead(cur,1)||isSecHead(ln)||isSecHead(cur)){flush();cur=ln}
       else if(/[A-Za-z]-$/.test(cur)&&/^[a-z]/.test(ln))cur=cur.slice(0,-1)+ln;
       else cur+=" "+ln;
     }
@@ -2418,19 +2579,123 @@ function fixOcr(t){
   return t.replace(/(\d)\s?(?:de|dC|DC|GC|oC|0C|OC)\b(?=\s+(?:in|into|to|every|each|next)\b)/g,"$1 dc");
 }
 
+// ---- Prüfansicht für erkannte Textblöcke und PDF-Einlesen ----
+let rvB=[],rvTm=null,rvUrl=null;
+function rvDraw(){
+  $("rv-list").innerHTML=rvB.map((t,i)=>`<div class="rvb"><div class="rvh"><b>Block ${i+1} von ${rvB.length}</b><span class="nd-b"><button type="button" class="ghost" data-a="up" data-i="${i}"${i?"":" disabled"} aria-label="Nach oben">▲</button><button type="button" class="ghost" data-a="down" data-i="${i}"${i<rvB.length-1?"":" disabled"} aria-label="Nach unten">▼</button>${i<rvB.length-1?`<button type="button" class="ghost" data-a="join" data-i="${i}">Mit dem nächsten verbinden</button>`:""}<button type="button" class="ghost" data-a="del" data-i="${i}">Löschen</button></span></div><textarea data-i="${i}" rows="${Math.min(12,Math.max(3,t.split("\n").length+1))}" aria-label="Textblock ${i+1}">${esc(t)}</textarea></div>`).join("");
+}
+function rvApply(){$("in").value=rvB.map(b=>b.trim()).filter(Boolean).join("\n\n");ocrText="";rng=null;run()}
+function rvShow(blocks,imgBlob){
+  rvB=blocks.slice();rvDraw();
+  const im=$("rv-img");if(rvUrl){URL.revokeObjectURL(rvUrl);rvUrl=null}
+  if(imgBlob){rvUrl=URL.createObjectURL(imgBlob);im.src=rvUrl;im.classList.remove("hide");$("rv-big").classList.remove("hide");
+    $("rv-tip").textContent="Tipp für das iPad: Oft ist es noch genauer, den Text im Bild von Apple erkennen zu lassen. Tippe dazu auf den Text im Bild und halte gedrückt, wähle „Alles auswählen“ und „Kopieren“ und füge den Text oben im Textfeld ein."}
+  else{im.classList.add("hide");$("rv-big").classList.add("hide");$("rv-tip").textContent="Prüfe, ob alle Blöcke in der richtigen Reihenfolge stehen. Verschiebe oder lösche Blöcke und verbessere den Text. Die Übersetzung passt sich sofort an."}
+  $("rv").classList.remove("hide");
+}
+$("rv-list").onclick=e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a==="up"&&i>0)[rvB[i-1],rvB[i]]=[rvB[i],rvB[i-1]];
+  else if(a==="down"&&i<rvB.length-1)[rvB[i+1],rvB[i]]=[rvB[i],rvB[i+1]];
+  else if(a==="join"&&i<rvB.length-1)rvB.splice(i,2,rvB[i].trim()+"\n"+rvB[i+1].trim());
+  else if(a==="del")rvB.splice(i,1);
+  else return;
+  rvDraw();rvApply();
+};
+$("rv-list").oninput=e=>{const t=e.target.closest("textarea[data-i]");if(!t)return;rvB[+t.dataset.i]=t.value;clearTimeout(rvTm);rvTm=setTimeout(rvApply,700)};
+$("rv-close").onclick=()=>$("rv").classList.add("hide");
+$("rv-big").onclick=()=>{const big=$("rv-img").classList.toggle("big");$("rv-big").textContent=big?"Bild kleiner":"Bild größer"};
+
 $("pf").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   const o=$("ocr");o.textContent="Lade Texterkennung …";
-  shrink(f).then(b=>{photo=b});
+  const sh=shrink(f).then(b=>{photo=b;return b});
   try{
-    if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
     const parts=await ocrPage(f,t=>o.textContent=t,{us:"eng",uk:"eng",fr:"fra",nl:"nld"}[$("mode").value]||"eng+fra+nld");
-    const txt=parts.map(p=>unwrap(p).join("\n")).join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
-    $("in").value=fixOcr(txt);ocrText=$("in").value;rng=null;
-    o.textContent="Text erkannt. Bitte lies den erkannten Text im Textfeld kurz durch, korrigiere Fehler und tippe dann erneut auf „Übersetzen“. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
+    const SEP="\n\n\u2063\n\n";
+    const joined=parts.map(p=>unwrap(p).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean).join(SEP);
+    const blocks=fixOcr(joined).split(SEP).map(b=>b.trim()).filter(Boolean);
+    $("in").value=blocks.join("\n\n");ocrText=$("in").value;rng=null;
+    o.textContent="Text erkannt. Bitte lies ihn kurz durch. Unter „Erkannte Textblöcke prüfen“ kannst du Blöcke verschieben, löschen oder verbessern. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
+    rvShow(blocks,await sh);
     run();$("outS").scrollIntoView({behavior:"smooth"});
   }catch{o.textContent="Texterkennung fehlgeschlagen. Bitte tippe den Text ab oder probiere ein schärferes Foto."}
   e.target.value="";
+};
+
+// PDF-Datei: Text direkt aus der Datei lesen (ohne Texterkennung)
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function pdfLines(its,H){
+  its=[...its].sort((a,b)=>b.y-a.y||a.x-b.x);
+  const lines=[];
+  for(const i of its){const L=lines[lines.length-1];if(L&&Math.abs(L.y-i.y)<=H*.5)L.it.push(i);else lines.push({y:i.y,it:[i]})}
+  const pitch=[];for(let k=1;k<lines.length;k++)pitch.push(lines[k-1].y-lines[k].y);
+  const P=pitch.length?[...pitch].sort((a,b)=>a-b)[pitch.length>>1]:H*1.2,out=[];
+  lines.forEach((L,k)=>{
+    L.it.sort((a,b)=>a.x-b.x);
+    let t="";L.it.forEach((i,j)=>{if(j){const p=L.it[j-1],gap=i.x-(p.x+p.w);if(gap>H*.2&&!/\s$/.test(t)&&!/^\s/.test(i.s))t+=" "}t+=i.s});
+    if(k&&(lines[k-1].y-L.y)>P*1.5)out.push("");
+    out.push(t.replace(/\s+/g," ").trim());
+  });
+  return out.join("\n");
+}
+// Textelemente einer PDF-Seite in Lesereihenfolge bringen (Spalten, durchgehende Überschriften)
+function pdfBlocks(items,W){
+  const it=items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.height)||Math.abs(i.transform[3])||10}));
+  if(!it.length)return[];
+  const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]};
+  const H=med(it.map(i=>i.h))||10,wide=i=>i.w>=W*.55,body=it.filter(i=>!wide(i));
+  let gut=[];
+  if(body.length>=12&&body.filter(i=>i.w>=W*.2).length>=8){
+    // Wo ist (fast) nichts? Einzelne Tabellenzellen im Zwischenraum stören nicht.
+    const N=Math.ceil(W),dc=new Int32Array(N+2);
+    body.forEach(i=>{dc[Math.max(0,Math.floor(i.x))]++;dc[Math.min(N,Math.ceil(i.x+i.w))]--});
+    const thr=Math.max(1,Math.floor(body.length*.06)),gaps=[];let c=0,run=-1;
+    for(let x=0;x<=N;x++){
+      c+=dc[x];const ok=x>=W*.1&&x<=W*.9&&c<=thr;
+      if(ok&&run<0)run=x;
+      if((!ok||x===N)&&run>=0){if(x-run>=W*.025)gaps.push([run,x]);run=-1}
+    }
+    const cuts=[-1e9,...gaps.map(g=>(g[0]+g[1])/2),1e9],cnt=[];
+    for(let k=0;k<cuts.length-1;k++)cnt.push(body.filter(i=>{const cx=i.x+i.w/2;return cx>=cuts[k]&&cx<cuts[k+1]}).length);
+    if(gaps.length&&gaps.length<=3&&cnt.every(n=>n>=5))gut=gaps;
+  }
+  const colOf=i=>{const cx=i.x+i.w/2;let c=0;while(c<gut.length&&cx>=(gut[c][0]+gut[c][1])/2)c++;return c},crosses=i=>gut.some(g=>{const cx=i.x+i.w/2,t=W*.015;return(cx>g[0]-t&&cx<g[1]+t)||(i.x<g[0]&&i.x+i.w>g[1])});
+  const spanYs=gut.length?it.filter(i=>wide(i)||crosses(i)).map(i=>i.y):[];
+  const isSpan=i=>wide(i)||crosses(i)||spanYs.some(y=>Math.abs(y-i.y)<=H*.5);
+  it.sort((a,b)=>b.y-a.y||a.x-b.x);
+  const blocks=[];let buf=Array.from({length:gut.length+1},()=>[]),span=[];
+  const flush=()=>{buf.forEach(c=>{if(c.length)blocks.push(c)});buf=buf.map(()=>[])},flushSpan=()=>{if(span.length){blocks.push(span);span=[]}};
+  for(const i of it){
+    if(gut.length&&isSpan(i)){flush();span.push(i)}
+    else if(gut.length){flushSpan();buf[colOf(i)].push(i)}
+    else buf[0].push(i);
+  }
+  flush();flushSpan();
+  return blocks.map(b=>pdfLines(b,H));
+}
+$("pdfb").onclick=()=>$("pdff").click();
+$("pdff").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  const o=$("ocr");o.textContent="Lade PDF-Leser …";
+  try{
+    if(!window.pdfjsLib){
+      await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    }
+    const pdf=await window.pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=Math.min(pdf.numPages,12),raw=[];
+    for(let p=1;p<=n;p++){
+      o.textContent=`Lese Seite ${p} von ${n} …`;
+      const page=await pdf.getPage(p),vp=page.getViewport({scale:1}),tc=await page.getTextContent();
+      pdfBlocks(tc.items,vp.width).forEach(b=>raw.push(b));
+    }
+    const blocks=raw.map(b=>unwrap(b).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean);
+    if(!blocks.length){o.textContent="In dieser PDF-Datei habe ich keinen Text gefunden. Vielleicht ist sie eingescannt. Bitte lies sie als Foto oder Screenshot ein.";return}
+    $("in").value=blocks.join("\n\n");ocrText="";rng=null;
+    o.textContent=`PDF gelesen (${n} ${n===1?"Seite":"Seiten"}${pdf.numPages>n?", mehr als 12 Seiten werden nicht gelesen":""}). Bitte lies den Text kurz durch. Die Datei bleibt auf deinem Gerät.`;
+    rvShow(blocks,null);run();$("outS").scrollIntoView({behavior:"smooth"});
+  }catch{o.textContent="Die PDF-Datei konnte nicht gelesen werden (der PDF-Leser braucht Internet). Bitte probiere ein Foto oder einen Screenshot."}
 };
 
 // Rückfrage: Wo beginnt die Anleitung?
@@ -2505,14 +2770,15 @@ function plainAlts(src,g){
   }
   return out.sort((x,y)=>x.length-y.length).slice(0,6);
 }
-const ALL=(()=>{const best=new Map(),o=[];
+const ALL=[],ALLMAP=new Map();
+function buildAll(){const best=new Map(),o=[];
   for(const e of V){const k=e.g+"|"+(e.t||"");const old=best.get(k);if(!old||(e.prio||0)>(old.prio||0))best.set(k,e)}
   for(const [k,e] of best){
     let de=e.d;
     if(typeof de==="function"){e.re.lastIndex=0;const m=e.re.exec(fold(e.g))||[e.g,"n","n","n"];de=e.d(m,e.t==="uk"?"uk":"us")}
     o.push({k,c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="nl"?"NL":e.t==="uk"?"UK":e.t==="us"?"US":"EN",alts:plainAlts(e.src||"",e.g),cat:e.cat||catOf(e,de),basic:BASIC.has(e.g),abbr:isAbbr(e)})}
-  return o})();
-const ALLMAP=new Map(ALL.map(r=>[r.k,r]));
+  ALL.length=0;ALL.push(...o);ALLMAP.clear();o.forEach(r=>ALLMAP.set(r.k,r))}
+buildAll();
 const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const ckey=r=>nz(r.orig).replace(/[^a-z0-9äöü]/g,"")||nz(r.orig);
 const byAZ=(a,b)=>nz(a.orig).replace(/^[^a-z0-9]+/,"").localeCompare(nz(b.orig).replace(/^[^a-z0-9]+/,""),"de");
@@ -2640,7 +2906,7 @@ const sizeInfo=mm=>{const r=NT.find(x=>x[0]===mm);return r?[r[1]!=="–"?"US "+r
 // Allgemeiner Katalog: speichern, ändern, zweistufig löschen
 function Catalog(o){
   let items=loadList(o.key).map(x=>({...x,tags:x.tags||(x.where?[x.where]:[])})),editId=null;
-  const api={all:()=>items,draw,update(fn){items=items.map(fn);saveList(o.key,items);draw()}};
+  const api={all:()=>items,draw,update(fn){items=items.map(fn);saveList(o.key,items);draw()},set(a){items=a;saveList(o.key,items);draw()}};
   function draw(){o.list.innerHTML=o.html(items);o.after&&o.after(items)}
   function reset(){editId=null;o.clear();o.save.textContent="Hinzufügen";o.cancel.classList.add("hide");o.status.textContent=""}
   o.save.onclick=()=>{
@@ -2677,16 +2943,17 @@ function renderTagBar(p,items){
   if(TF[p]&&!tags.includes(TF[p]))TF[p]="";
   el.innerHTML=tags.length?`<span class="hint" style="margin:0 6px 0 0">Ort:</span><button type="button" class="chip all${TF[p]?"":" on"}" data-t="">Alle</button>`+tags.map(t=>`<button type="button" class="chip${TF[p]===t?" on":""}" data-t="${esc(t)}" style="${tagStyle(t)}">${esc(t)} (${items.filter(x=>(x.tags||[]).includes(t)).length})</button>`).join(""):"";
 }
-function TagBox(p){
+function TagBox(p,src,emptyTxt,sugLab){
+  src=src||(()=>allTags());
   let sel=[];const selEl=$(p+"-sel"),inp=$(p+"-in"),sug=$(p+"-sug");
   function draw(){
-    selEl.innerHTML=sel.map(t=>`<span class="chip" style="${tagStyle(t)}">${esc(t)}<button type="button" data-t="${esc(t)}" aria-label="${esc(t)} entfernen">×</button></span>`).join("")||'<span class="hint" style="margin:0">Noch kein Ort gewählt</span>';
-    const rest=allTags().filter(t=>!sel.includes(t));
-    sug.innerHTML=rest.length?`<span class="hint" style="margin:0 6px 0 0">Schon benutzt:</span>`+rest.map(t=>`<button type="button" class="chip" data-t="${esc(t)}" style="${tagStyle(t)}">+ ${esc(t)}</button>`).join(""):"";
+    selEl.innerHTML=sel.map(t=>`<span class="chip" style="${tagStyle(t)}">${esc(t)}<button type="button" data-t="${esc(t)}" aria-label="${esc(t)} entfernen">×</button></span>`).join("")||`<span class="hint" style="margin:0">${emptyTxt||"Noch kein Ort gewählt"}</span>`;
+    const rest=src().filter(t=>!sel.includes(t));
+    sug.innerHTML=rest.length?`<span class="hint" style="margin:0 6px 0 0">${sugLab||"Schon benutzt:"}</span>`+rest.map(t=>`<button type="button" class="chip" data-t="${esc(t)}" style="${tagStyle(t)}">+ ${esc(t)}</button>`).join(""):"";
   }
   function add(t){
     t=t.trim().replace(/\s+/g," ").slice(0,30);if(!t)return;
-    if(!sel.some(x=>nz(x)===nz(t)))sel.push(allTags().find(x=>nz(x)===nz(t))||t);
+    if(!sel.some(x=>nz(x)===nz(t)))sel.push(src().find(x=>nz(x)===nz(t))||t);
     inp.value="";draw();
   }
   $(p+"-add").onclick=()=>add(inp.value);
@@ -2780,10 +3047,212 @@ $("o-list").onclick=e=>{
 };
 needles.draw();supplies.draw();
 
+// -- Projekte und Personen
+const STATI=["Idee","Geplant","In Arbeit","Pausiert","Fertig","Verschenkt"],SORDER=["In Arbeit","Geplant","Pausiert","Idee","Fertig","Verschenkt"];
+const SCLS={"Idee":"idee","Geplant":"geplant","In Arbeit":"arbeit","Pausiert":"pause","Fertig":"fertig","Verschenkt":"geschenkt"};
+const PARTEN=["Mütze","Schal","Tuch","Decke","Handschuhe","Socken","Pullover","Strickjacke","Weste","Kinderkleidung","Amigurumi","Deko"];
+const GDICKE=["Lace","Sockengarn (4-fach)","Sport","DK","Worsted / Aran","Chunky","Super Chunky"];
+const CXL=["","🧶 Einsteiger","🧶🧶 Mittel","🧶🧶🧶 Fortgeschritten"];
+const TECHN={k:"Stricken",h:"Häkeln",t:"Tunesisch"};
+const PMASCHEN=["Rechts-links glatt","Kraus rechts","Rippen","Perlmuster","Zopfmuster","Lochmuster","Fair Isle","Intarsia","Streifen","Patentmuster","Brioche","Mosaik","Raglan","Granny Square","Filet","Reliefstäbchen","Feste Maschen (Amigurumi)"];
+const MASSE=[["brust","Brustumfang"],["taille","Taille"],["huefte","Hüfte"],["kopf","Kopfumfang"],["hals","Halsumfang"],["schulter","Schulterbreite"],["arm","Armlänge"],["koerper","Körperlänge"],["hand","Handumfang"],["fuss","Fußlänge"]];
+const ARTKEY="maschen5arten";
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fd=s=>s?String(s).split("-").reverse().join("."):"";
+const numOrEmpty=id=>{const v=String($(id).value).replace(",",".").trim();const x=parseFloat(v);return v!==""&&x>=0?x:""};
+let projects=null,persons=null,curP=null,pn=[],mtTags=null;const popen=new Set();
+const customArts=()=>loadList(ARTKEY);
+function artList(){
+  const extra=dedupe([...customArts(),...(projects?projects.all().map(p=>p.art).filter(Boolean):[])]).filter(a=>!PARTEN.some(p=>nz(p)===nz(a))&&nz(a)!=="sonstiges").sort(byDe);
+  return[...PARTEN,...extra,"Sonstiges"];
+}
+const usedMaschen=()=>projects?dedupe(projects.all().flatMap(p=>p.masche||[])):[];
+const personName=id=>{const p=persons&&persons.all().find(x=>x.id===id);return p?p.name:""};
+
+// Personen
+$("pe-grid").innerHTML=MASSE.map(([k,l])=>`<div><label for="pe-${k}">${l} (cm)</label><input id="pe-${k}" type="number" min="0" max="300" step="0.5" inputmode="decimal"></div>`).join("");
+persons=Catalog({
+  key:"maschen5pers",list:$("pe-list"),save:$("pe-save"),cancel:$("pe-cancel"),status:$("pe-st"),form:$("pe-formbox"),open:()=>{$("pe-formbox").open=true},
+  read(){
+    const name=$("pe-name").value.trim();if(!name){$("pe-st").textContent="Bitte einen Namen eintragen.";return null}
+    const mass={};MASSE.forEach(([k])=>{const v=numOrEmpty("pe-"+k);if(v!=="")mass[k]=v});
+    return{name,mass,am:$("pe-am").value,note:$("pe-note").value.trim()};
+  },
+  write(it){$("pe-name").value=it.name;MASSE.forEach(([k])=>$("pe-"+k).value=(it.mass&&it.mass[k]!=null)?it.mass[k]:"");$("pe-am").value=it.am||"";$("pe-note").value=it.note||""},
+  clear(){["pe-name","pe-am","pe-note"].forEach(id=>$(id).value="");MASSE.forEach(([k])=>$("pe-"+k).value="")},
+  html(items){
+    if(!items.length)return'<p class="hint">Noch keine Personen. Lege zum Beispiel dich selbst und die Menschen an, für die du strickst.</p>';
+    return[...items].sort((a,b)=>byDe(a.name,b.name)).map(x=>{
+      const m=MASSE.filter(([k])=>x.mass&&x.mass[k]!=null).map(([k,l])=>`${l.replace("umfang","")} ${fmm(x.mass[k])}`),pr=projects?projects.all().filter(p=>p.person===x.id):[];
+      return`<div class="nd"><div><b>${esc(x.name)}</b>${x.mock?' <small>(Beispiel)</small>':""}<br><small>${m.length?m.join(" · ")+" cm"+(x.am?` · Maße vom ${fd(x.am)}`:""):"Noch keine Maße eingetragen"}</small>${x.note?`<br><small>${esc(x.note)}</small>`:""}${pr.length?`<br><small>${pr.length} ${pr.length===1?"Projekt":"Projekte"}: ${pr.map(p=>esc(p.title)).join(", ")}</small>`:""}</div>${btns(x.id)}</div>`;
+    }).join("");
+  },
+  after(){fillPersonSel();projects&&projects.draw()}
+});
+function fillPersonSel(){
+  if(!persons)return;
+  const opts=sel=>{const v=sel.value;sel.innerHTML=(sel.id==="p-fp"?'<option value="">Alle Personen</option>':'<option value="">niemand / nicht festgelegt</option>')+[...persons.all()].sort((a,b)=>byDe(a.name,b.name)).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");if([...sel.options].some(o=>o.value===v))sel.value=v};
+  opts($("p-person"));opts($("p-fp"));
+}
+
+// Nadeln im Projekt
+function drawNd(){
+  $("p-nd").innerHTML=pn.map((n,i)=>`<div class="ndrow"><select data-i="${i}" data-f="art" aria-label="Art der Nadel">${optHtml(ARTEN,n.art)}</select><input type="number" data-i="${i}" data-f="mm" min="0.5" max="40" step="0.25" inputmode="decimal" placeholder="mm" value="${n.mm===""?"":n.mm}" aria-label="Stärke in Millimeter"><input type="number" data-i="${i}" data-f="len" min="1" max="300" inputmode="numeric" placeholder="Länge cm" value="${n.len===""?"":n.len}" aria-label="Länge in Zentimeter"><button type="button" class="ghost" data-i="${i}" data-f="del" aria-label="Nadel entfernen">×</button></div>`).join("")||'<p class="hint" style="margin:0">Noch keine Nadel eingetragen.</p>';
+}
+$("p-nd").oninput=e=>{const t=e.target,i=+t.dataset.i,f=t.dataset.f;if(f==="mm"||f==="len"){const v=parseFloat(String(t.value).replace(",","."));pn[i][f]=v>0?v:""}else if(f==="art")pn[i].art=t.value};
+$("p-nd").onchange=$("p-nd").oninput;
+$("p-nd").onclick=e=>{const b=e.target.closest("button[data-f=del]");if(b){pn.splice(+b.dataset.i,1);drawNd()}};
+$("p-nd-add").onclick=()=>{pn.push({art:"Rundstricknadel",mm:"",len:""});drawNd()};
+
+// Abgleich mit dem Nadelkatalog
+function needleCheck(n){
+  const all=needles.all(),same=all.filter(x=>Math.abs(x.mm-n.mm)<.01);
+  if(!same.length)return{ok:false,txt:"fehlt: noch nicht im Katalog eingetragen oder zu besorgen"};
+  const art=same.filter(x=>x.art===n.art);
+  if(!art.length)return{ok:false,txt:`diese Stärke ist nur als ${[...new Set(same.map(x=>x.art))].join(", ")} vorhanden, nicht als ${n.art}`};
+  if(n.len){const fit=art.filter(x=>!x.len||x.len===n.len);if(!fit.length)return{ok:false,txt:`diese Stärke ist nur in ${art.map(x=>x.len+" cm").join(", ")} vorhanden`}}
+  const f=art[0];return{ok:true,txt:`vorhanden${f.len?" ("+f.len+" cm)":""}${(f.tags&&f.tags.length)?", Ort: "+f.tags.join("/"):""}`};
+}
+
+// Formular
+const ndLabel=n=>`${fmm(n.mm)} mm ${n.art}${n.len?" "+n.len+" cm":""}`;
+function fillArtSel(){
+  const v=$("p-art").value;$("p-art").innerHTML=optHtml(artList())+'<option value="__o">Andere … (selbst eintippen)</option>';
+  if([...$("p-art").options].some(o=>o.value===v))$("p-art").value=v;
+  const f=$("p-fa"),fv=f.value;f.innerHTML='<option value="">Alle Arten</option>'+optHtml(artList());if([...f.options].some(o=>o.value===fv))f.value=fv;
+}
+$("p-art").onchange=()=>{$("p-art2").classList.toggle("hide",$("p-art").value!=="__o");if($("p-art").value==="__o")$("p-art2").focus()};
+$("p-status").innerHTML=optHtml(STATI,"Idee");$("p-fs").innerHTML='<option value="">Alle Stati</option>'+optHtml(SORDER);
+$("p-garn").innerHTML='<option value="">–</option>'+optHtml(GDICKE);
+$("p-cx").innerHTML=CXL.map((l,i)=>`<option value="${i}">${i?l:"–"}</option>`).join("");
+$("p-ft").innerHTML='<option value="">Alle Techniken</option>'+Object.entries(TECHN).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+mtTags=TagBox("p-mt",()=>dedupe([...PMASCHEN,...usedMaschen()]).sort(byDe),"Noch keine Maschenart gewählt","Vorschläge:");
+
+const FLAB={title:"Titel",art:"Projektart",garn:"Garndicke",size:"Größe",cx:"Komplexität",hours:"Dauer",m:"Lauflänge",g:"Garnmenge"};
+function diffP(o,n){
+  const ch=[],val=(k,v)=>k==="cx"?(CXL[v]||"–"):k==="hours"?(v===""?"–":fmm(v)+" Std."):k==="m"?(v===""?"–":fmm(v)+" m"):k==="g"?(v===""?"–":fmm(v)+" g"):(v===""||v==null?"–":v);
+  Object.keys(FLAB).forEach(k=>{if((o[k]??"")!==(n[k]??""))ch.push(`${FLAB[k]}: ${val(k,o[k]??"")} → ${val(k,n[k]??"")}`)});
+  if((o.person||"")!==(n.person||""))ch.push(`Person: ${personName(o.person)||"–"} → ${personName(n.person)||"–"}`);
+  if((o.due||"")!==(n.due||""))ch.push(`Frist: ${fd(o.due)||"–"} → ${fd(n.due)||"–"}`);
+  if(JSON.stringify(o.tech||[])!==JSON.stringify(n.tech||[]))ch.push("Technik geändert");
+  if(JSON.stringify(o.masche||[])!==JSON.stringify(n.masche||[]))ch.push("Maschenart geändert");
+  if(JSON.stringify(o.nadeln||[])!==JSON.stringify(n.nadeln||[]))ch.push("Nadeln geändert");
+  if((o.apt||"")!==(n.apt||"")||(o.apd||"")!==(n.apd||"")||(o.apl||"")!==(n.apl||""))ch.push("Anleitung geändert");
+  if((o.note||"")!==(n.note||""))ch.push("Notiz geändert");
+  return ch;
+}
+
+projects=Catalog({
+  key:"maschen5proj",list:$("p-list"),save:$("p-save"),cancel:$("p-cancel"),status:$("p-st"),form:$("p-formbox"),open:()=>{$("p-formbox").open=true},
+  read(){
+    const title=$("p-title").value.trim();if(!title){$("p-st").textContent="Bitte einen Titel eintragen.";return null}
+    let art=$("p-art").value,newArt=null;
+    if(art==="__o"){
+      art=$("p-art2").value.trim().replace(/\s+/g," ").slice(0,30);
+      if(art.length<2){$("p-st").textContent="Bitte die eigene Projektart eintippen.";return null}
+      const known=artList().find(a=>nz(a)===nz(art));if(known)art=known;else newArt=art;
+    }
+    const it={title,status:$("p-status").value,art,tech:[...document.querySelectorAll(".p-tech:checked")].map(x=>x.value),masche:mtTags.get(),garn:$("p-garn").value,person:$("p-person").value,due:$("p-due").value,size:$("p-size").value.trim(),cx:+$("p-cx").value||0,hours:numOrEmpty("p-h"),m:numOrEmpty("p-m"),g:numOrEmpty("p-g"),
+      nadeln:pn.filter(x=>x.mm>0).map(x=>({art:x.art,mm:+x.mm,len:x.len?+x.len:""})),apt:$("p-pt").value.trim(),apd:$("p-pd").value.trim(),apl:$("p-pl").value.trim(),note:$("p-note").value.trim()};
+    const dt=$("p-sdate").value||todayISO(),log=[...((curP&&curP.log)||[])];
+    if(!curP)log.push({d:dt,t:`Projekt angelegt (Status: ${it.status})`});
+    else{
+      if(curP.status!==it.status)log.push({d:dt,t:`Status: ${curP.status} → ${it.status}`});
+      const ch=diffP(curP,it);if(ch.length)log.push({d:todayISO(),t:"Geändert: "+ch.join("; ")});
+    }
+    it.log=log;
+    if(newArt)saveList(ARTKEY,dedupe([...customArts(),newArt]));
+    return it;
+  },
+  write(it){
+    curP=it;$("p-title").value=it.title;$("p-status").value=it.status||"Idee";$("p-sdate").value="";
+    fillArtSel();$("p-art").value=it.art&&[...$("p-art").options].some(o=>o.value===it.art)?it.art:"Sonstiges";$("p-art").onchange();$("p-art2").value="";
+    $("p-garn").value=it.garn||"";$("p-person").value=it.person||"";$("p-due").value=it.due||"";$("p-size").value=it.size||"";$("p-cx").value=it.cx||0;
+    $("p-h").value=it.hours===""||it.hours==null?"":it.hours;$("p-m").value=it.m===""||it.m==null?"":it.m;$("p-g").value=it.g===""||it.g==null?"":it.g;
+    document.querySelectorAll(".p-tech").forEach(c=>c.checked=(it.tech||[]).includes(c.value));
+    mtTags.set(it.masche||[]);pn=(it.nadeln||[]).map(x=>({...x}));drawNd();
+    $("p-pt").value=it.apt||"";$("p-pd").value=it.apd||"";$("p-pl").value=it.apl||"";$("p-note").value=it.note||"";
+  },
+  clear(){
+    curP=null;["p-title","p-size","p-h","p-m","p-g","p-pt","p-pd","p-pl","p-note","p-art2","p-sdate","p-due"].forEach(id=>$(id).value="");
+    $("p-status").value="Idee";fillArtSel&&fillArtSel();$("p-art").value="Mütze";$("p-art").onchange();$("p-garn").value="";$("p-person").value="";$("p-cx").value=0;
+    document.querySelectorAll(".p-tech").forEach(c=>c.checked=false);mtTags&&mtTags.set([]);pn=[];drawNd();
+  },
+  html(items){
+    const q=nz($("p-q").value.trim()),fs=$("p-fs").value,fa=$("p-fa").value,ft=$("p-ft").value,fp=$("p-fp").value;
+    const rows=items.filter(x=>(!fs||x.status===fs)&&(!fa||x.art===fa)&&(!ft||(x.tech||[]).includes(ft))&&(!fp||x.person===fp)&&(!q||nz([x.title,x.art,x.garn,x.size,x.note,x.apt,x.apd,(x.masche||[]).join(" "),personName(x.person)].join(" ")).includes(q)));
+    $("p-count").textContent=items.length?`${items.length} ${items.length===1?"Projekt":"Projekte"}${rows.length!==items.length?` · ${rows.length} passen zum Filter`:""} · ${items.filter(x=>x.status==="In Arbeit").length} in Arbeit`:"Noch keine Projekte. Öffne oben „Projekt anlegen“ oder lade Beispieldaten zum Ausprobieren.";
+    return SORDER.map(s=>{const g=rows.filter(x=>x.status===s).sort((a,b)=>byDe(a.title,b.title));return g.length?`<h3 class="gh2">${s} (${g.length})</h3>`+g.map(projCard).join(""):""}).join("");
+  },
+  after(items){fillArtSel();mtTags&&mtTags.redraw()}
+});
+function projCard(x){
+  const od=x.due&&x.due<todayISO()&&["Idee","Geplant","In Arbeit","Pausiert"].includes(x.status);
+  const tiles=[[x.m!==""&&x.m!=null?fmm(x.m)+" m":"","Lauflänge"],[x.g!==""&&x.g!=null?fmm(x.g)+" g":"","Garn"],[x.hours!==""&&x.hours!=null?fmm(x.hours)+" Std.":"","Dauer (geschätzt)"],[x.cx?"🧶".repeat(x.cx):"","Komplexität"]].filter(t=>t[0]);
+  const nd=(x.nadeln||[]).map(n=>({n,c:needleCheck(n)})),have=nd.filter(z=>z.c.ok).length;
+  const info=[
+    (x.tech&&x.tech.length)?`Technik: ${x.tech.map(t=>TECHN[t]).join(", ")}`:"",
+    x.garn?`Garndicke: ${esc(x.garn)}`:"",
+    x.size?`Größe: ${esc(x.size)}`:"",
+    x.due?`Frist: ${fd(x.due)}${od?" ⏰ überschritten":""}`:"",
+    x.person?`Für: ${esc(personName(x.person)||"(Person gelöscht)")}`:"",
+    (x.apt||x.apd||x.apl)?`Anleitung: ${esc(x.apt||"")}${x.apd?" von "+esc(x.apd):""}${/^https?:\/\//i.test(x.apl||"")?` · <a href="${esc(x.apl)}" target="_blank" rel="noopener">Link öffnen</a>`:x.apl?" · "+esc(x.apl):""}`:""
+  ].filter(Boolean);
+  return`<details class="pc" data-id="${esc(x.id)}"${popen.has(x.id)?" open":""}><summary><span class="pc-t">${esc(x.title)}${x.mock?' <small style="color:var(--mut);font-weight:400">(Beispiel)</small>':""}</span><span class="sb sb-${SCLS[x.status]||"idee"}">${esc(x.status)}</span><span class="pc-m">${[esc(x.art||""),x.person?"für "+esc(personName(x.person)||"?"):"",x.cx?"🧶".repeat(x.cx):"",od?"⏰ "+fd(x.due):""].filter(Boolean).join(" · ")}</span></summary><div class="pc-b">`
+  +(tiles.length?`<div class="ov">${tiles.map(t=>`<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join("")}</div>`:'<p class="hint" style="margin:0 0 10px">Noch keine Angaben zu Lauflänge, Garnmenge, Dauer oder Komplexität.</p>')
+  +(nd.length?`<h4 class="gh3">Benötigte Nadeln: ${have} von ${nd.length} vorhanden</h4>`+nd.map(z=>`<div class="ndc ${z.c.ok?"ok":"warn"}">${z.c.ok?"✓":"⚠"} <b>${esc(ndLabel(z.n))}</b>: ${esc(z.c.txt)}</div>`).join(""):"")
+  +(info.length?`<p class="pinfo">${info.join(" · ")}</p>`:"")+((x.masche&&x.masche.length)?tagChips(x.masche):"")
+  +(x.note?`<p class="pinfo" style="white-space:pre-wrap">${esc(x.note)}</p>`:"")
+  +`<div class="row"><label for="qs-${esc(x.id)}" style="margin:0">Status ändern</label><select class="p-qs" id="qs-${esc(x.id)}" data-id="${esc(x.id)}">${optHtml(STATI,x.status)}</select>${btns(x.id)}</div>`
+  +`<h4 class="gh3">Änderungsprotokoll</h4><ul class="plog">${(x.log||[]).map((l,i)=>({l,i})).sort((p,q)=>p.l.d<q.l.d?1:p.l.d>q.l.d?-1:q.i-p.i).map(({l})=>`<li><b>${fd(l.d)}</b> ${esc(l.t)}</li>`).join("")||"<li>Noch keine Einträge.</li>"}</ul></div></details>`;
+}
+$("p-list").addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("pc")){d.open?popen.add(d.dataset.id):popen.delete(d.dataset.id)}},true);
+$("p-list").addEventListener("change",e=>{
+  const s=e.target.closest("select.p-qs");if(!s)return;
+  const id=s.dataset.id,v=s.value;
+  projects.update(x=>x.id===id&&x.status!==v?{...x,status:v,log:[...(x.log||[]),{d:todayISO(),t:`Status: ${x.status} → ${v}`}]}:x);stamp();
+});
+["p-fs","p-fa","p-ft","p-fp"].forEach(id=>$(id).onchange=()=>projects.draw());$("p-q").oninput=()=>projects.draw();
+$("p-title").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("p-save").click()}});
+fillPersonSel();fillArtSel();drawNd();
+
+// Beispieldaten (zum Ausprobieren)
+function addMock(){
+  const D=n=>addDays(-n);
+  const pe=[
+    {id:"mock-pe1",name:"Mama",mass:{brust:96,taille:80,huefte:102,kopf:56,hals:34,schulter:40,arm:60,koerper:64,hand:20,fuss:24},am:D(40),note:"",mock:true},
+    {id:"mock-pe2",name:"Lena (7 Jahre)",mass:{brust:62,taille:56,kopf:52,arm:46,koerper:44,fuss:19},am:D(12),note:"wächst schnell",mock:true},
+    {id:"mock-pe3",name:"Opa Karl",mass:{brust:110,kopf:58,hand:23,fuss:28},am:D(90),note:"",mock:true}];
+  const nd=[
+    {id:"mock-n1",art:"Rundstricknadel",mm:4.5,len:80,mat:"Metall",brand:"Beispiel",n:1,tags:["Beispiel"],note:"",mock:true},
+    {id:"mock-n2",art:"Rundstricknadel",mm:3.5,len:60,mat:"Holz / Bambus",brand:"Beispiel",n:1,tags:["Beispiel"],note:"",mock:true},
+    {id:"mock-n3",art:"Nadelspiel (Sockennadeln)",mm:2.5,len:20,mat:"Holz / Bambus",brand:"Beispiel",n:1,tags:["Beispiel"],note:"",mock:true},
+    {id:"mock-n4",art:"Häkelnadel",mm:4,len:"",mat:"Metall",brand:"Beispiel",n:1,tags:["Beispiel"],note:"",mock:true}];
+  const L=(...a)=>a.map(([n,t])=>({d:D(n),t}));
+  const pr=[
+    {id:"mock-p1",title:"Socken für Opa Karl",status:"In Arbeit",art:"Socken",tech:["k"],masche:["Rippen"],garn:"Sockengarn (4-fach)",person:"mock-pe3",due:addDays(21),size:"Schuhgröße 44",cx:2,hours:14,m:420,g:100,nadeln:[{art:"Nadelspiel (Sockennadeln)",mm:2.5,len:20},{art:"Nadelspiel (Sockennadeln)",mm:3,len:20}],apt:"Basis-Socken",apd:"",apl:"",note:"Ferse in Käppchenform, Bündchen 2 rechts, 2 links.",log:L([25,"Projekt angelegt (Status: Idee)"],[24,"Status: Idee → Geplant"],[18,"Status: Geplant → In Arbeit"],[3,"Geändert: Nadeln geändert"]),mock:true},
+    {id:"mock-p2",title:"Weihnachtsmütze mit Zopf",status:"Verschenkt",art:"Mütze",tech:["k"],masche:["Zopfmuster","Rippen"],garn:"DK",person:"mock-pe2",due:addDays(-1),size:"Kopfumfang 52 cm",cx:2,hours:10,m:200,g:70,nadeln:[{art:"Rundstricknadel",mm:3.5,len:60},{art:"Rundstricknadel",mm:4,len:40}],apt:"Zopfmütze für Kinder",apd:"",apl:"https://example.com",note:"",log:L([45,"Projekt angelegt (Status: Geplant)"],[40,"Status: Geplant → In Arbeit"],[8,"Status: In Arbeit → Fertig"],[1,"Status: Fertig → Verschenkt"]),mock:true},
+    {id:"mock-p3",title:"Granny-Decke",status:"Pausiert",art:"Decke",tech:["h"],masche:["Granny Square"],garn:"Worsted / Aran",person:"",due:"",size:"120 × 150 cm",cx:1,hours:60,m:1500,g:900,nadeln:[{art:"Häkelnadel",mm:4,len:""},{art:"Häkelnadel",mm:5,len:""}],apt:"",apd:"",apl:"",note:"Quadrate in Resten, später zusammenhäkeln.",log:L([120,"Projekt angelegt (Status: In Arbeit)"],[60,"Status: In Arbeit → Pausiert"]),mock:true},
+    {id:"mock-p4",title:"Raglanpullover",status:"Geplant",art:"Pullover",tech:["k"],masche:["Raglan","Rippen","Rechts-links glatt"],garn:"DK",person:"mock-pe1",due:addDays(80),size:"M",cx:3,hours:45,m:1100,g:550,nadeln:[{art:"Rundstricknadel",mm:4.5,len:80},{art:"Rundstricknadel",mm:3.5,len:60},{art:"Rundstricknadel",mm:3.75,len:80}],apt:"Raglan von oben",apd:"",apl:"",note:"",log:L([10,"Projekt angelegt (Status: Idee)"],[2,"Status: Idee → Geplant"]),mock:true},
+    {id:"mock-p5",title:"Amigurumi-Hase",status:"Idee",art:"Amigurumi",tech:["h"],masche:["Feste Maschen (Amigurumi)"],garn:"Sport",person:"mock-pe2",due:"",size:"",cx:1,hours:"",m:"",g:"",nadeln:[],apt:"",apd:"",apl:"",note:"",log:L([4,"Projekt angelegt (Status: Idee)"]),mock:true},
+    {id:"mock-p6",title:"Lochmuster-Tuch",status:"Fertig",art:"Tuch",tech:["k"],masche:["Lochmuster"],garn:"Lace",person:"mock-pe1",due:"",size:"",cx:3,hours:30,m:800,g:100,nadeln:[{art:"Rundstricknadel",mm:3.5,len:60}],apt:"",apd:"",apl:"",note:"",log:L([100,"Projekt angelegt (Status: Geplant)"],[95,"Status: Geplant → In Arbeit"],[30,"Status: In Arbeit → Fertig"]),mock:true}];
+  const ids=new Set([...persons.all(),...projects.all(),...needles.all()].map(x=>x.id));
+  persons.set([...persons.all(),...pe.filter(x=>!ids.has(x.id))]);
+  needles.set([...needles.all(),...nd.filter(x=>!ids.has(x.id))]);
+  projects.set([...projects.all(),...pr.filter(x=>!ids.has(x.id))]);
+  stamp();
+}
+function removeMock(){
+  projects.set(projects.all().filter(x=>!x.mock));persons.set(persons.all().filter(x=>!x.mock));needles.set(needles.all().filter(x=>!x.mock));stamp();
+}
+$("p-mock-add").onclick=()=>{addMock();$("p-mock-st").textContent="Beispieldaten geladen. Sie sind mit „(Beispiel)“ gekennzeichnet."};
+$("p-mock-del").onclick=()=>{removeMock();$("p-mock-st").textContent="Beispieldaten entfernt. Deine eigenen Einträge bleiben erhalten."};
+
 // -- Sicherung
 function renderBk(){
   const keys=Object.keys(localStorage).filter(k=>k.startsWith("maschen")),last=+localStorage.getItem("maschen5backup")||0,chg=+localStorage.getItem("maschen5changed")||0;
-  const days=last?Math.floor((Date.now()-last)/864e5):null,has=needles.all().length+loadList("maschen5supplies").length>0;
+  const days=last?Math.floor((Date.now()-last)/864e5):null,has=needles.all().length+loadList("maschen5supplies").length+loadList("maschen5proj").length+loadList("maschen5pers").length>0;
   $("bk-last").textContent=last?`Letzte Sicherung: ${new Date(last).toLocaleDateString("de-DE")} (${days===0?"heute":`vor ${days} ${days===1?"Tag":"Tagen"}`}).`:"Noch keine Sicherung gemacht.";
   $("bk-warn").textContent=has&&chg>last&&(!last||days>=14)?"Du hast Daten, die noch nicht gesichert sind. Bitte jetzt eine Sicherung speichern.":"";
 }
@@ -2817,13 +3286,77 @@ renderBk();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 // -- Reiter
-const TABOF={inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ortS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
+const TABOF={pjS:"p",perS:"p",inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ortS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
 function showTab(t){
   document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("tab-off",TABOF[s.id]!==t));
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   try{localStorage.setItem("maschen5tab",t)}catch{}
 }
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b){showTab(b.dataset.t);window.scrollTo({top:0,behavior:"smooth"})}};
+
+// ---- Eigene Begriffe (für den Betreiber) ----
+const CKEY="maschen5custom",LANGN={en:"Englisch",us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch",nl:"Niederländisch"};
+let fileCustom=[],hadCustom=false;
+$("x-cat").innerHTML='<option value="">Thema automatisch</option>'+CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+function customPat(t){
+  t=t.trim().replace(/’/g,"'");let p=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/'/g,"'?").replace(/[- ]+/g,"[- ]");
+  const last=t.split(/[- ]/).pop();
+  if(/[a-zà-ÿ]$/i.test(last)&&last.length>=3&&!/s$/i.test(last)&&!/[A-Z]{2,}$/.test(last)&&!/^\d/.test(last))p+="(?:s|es)?";
+  return p;
+}
+const termsOf=c=>String(c.en||"").split(/[,;\n]+/).map(x=>x.trim()).filter(x=>x.length>=2);
+function customEntry(c){
+  const terms=termsOf(c);if(!terms.length||!c.de)return null;
+  const e=mkEntry([terms.map(customPat).join("|"),String(c.de),terms[0],c.note||"Eigener Begriff",c.lang||"en",c.tech||"",c.weak?1:0,c.cat||undefined,2]);
+  if(e){e.custom=true;e.c=e.c0||""}
+  return e;
+}
+const ckeyOf=c=>nz(termsOf(c)[0]||"")+"|"+(c.lang||"en");
+function customAll(){
+  const m=new Map();
+  fileCustom.forEach(c=>m.set(ckeyOf(c),{...c,src:"file"}));
+  loadList(CKEY).forEach(c=>m.set(ckeyOf(c),{...c,src:"local"}));
+  return[...m.values()];
+}
+function applyCustom(){
+  const list=customAll();
+  if(!list.length&&!hadCustom)return;
+  for(let i=V.length-1;i>=0;i--)if(V[i].custom)V.splice(i,1);
+  for(const c of list){const e=customEntry(c);if(e)V.push(e)}
+  V.sort((a,b)=>b.len-a.len);hadCustom=list.length>0;
+  buildAll();renderGl();if($("in").value.trim())run();
+}
+const customCatalog=Catalog({
+  key:CKEY,list:$("x-list"),save:$("x-save"),cancel:$("x-cancel"),status:$("x-st"),form:$("gcS"),open:()=>$("gcS").classList.remove("hide"),
+  read(){
+    const en=$("x-en").value.trim(),de=$("x-de").value.trim();
+    if(!en||!de){$("x-st").textContent="Bitte Begriff und Übersetzung eintragen.";return null}
+    if(!termsOf({en}).length){$("x-st").textContent="Der Begriff ist zu kurz.";return null}
+    return{en,de,lang:$("x-lang").value,tech:$("x-tech").value,cat:$("x-cat").value,note:$("x-note").value.trim(),weak:$("x-weak").checked};
+  },
+  write(it){$("x-en").value=it.en;$("x-de").value=it.de;$("x-lang").value=it.lang||"en";$("x-tech").value=it.tech||"";$("x-cat").value=it.cat||"";$("x-note").value=it.note||"";$("x-weak").checked=!!it.weak},
+  clear(){["x-en","x-de","x-note"].forEach(id=>$(id).value="");$("x-lang").value="en";$("x-tech").value="";$("x-cat").value="";$("x-weak").checked=false},
+  html(items){
+    const local=items.map(x=>({...x,src:"local"})),have=new Set(local.map(ckeyOf));
+    const L=[...local,...fileCustom.filter(f=>!have.has(ckeyOf(f))).map(x=>({...x,src:"file"}))];
+    if(!L.length)return'<p class="hint">Noch keine eigenen Begriffe.</p>';
+    return L.sort((a,b)=>String(a.en).localeCompare(String(b.en),"de")).map(x=>`<div class="nd"><div><b>${esc(String(x.en))}</b> → ${esc(String(x.de))}<br><small>${LANGN[x.lang||"en"]||"Englisch"}${x.tech?" · "+TECH[x.tech]:""}${x.cat?" · "+esc(x.cat):""} · ${x.src==="file"?"aus der Datei glossar-eigene.json":"nur auf diesem Gerät"}${x.note?" · "+esc(x.note):""}</small></div>${x.src==="local"?btns(x.id):""}</div>`).join("");
+  },
+  after(){applyCustom()}
+});
+$("x-open").onclick=()=>$("gcS").classList.toggle("hide");
+$("x-export").onclick=()=>{
+  const out=customAll().map(({src,...c})=>c);
+  if(!out.length){$("x-st").textContent="Es gibt noch keine eigenen Begriffe zum Speichern.";return}
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="glossar-eigene.json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $("x-st").textContent="Datei erstellt. Lege sie zu den anderen Dateien ins Repo (neben index.html).";
+};
+// Dauerhafte Begriffe aus der Datei im Repo (bleiben bei jedem Update erhalten)
+try{fetch("glossar-eigene.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(a=>{
+  if(Array.isArray(a)){fileCustom=a.filter(x=>x&&x.en&&x.de).slice(0,3000).map(x=>({id:String(x.id||""),en:String(x.en),de:String(x.de),lang:x.lang||"en",tech:x.tech||"",cat:x.cat||"",note:x.note||"",weak:!!x.weak}));applyCustom();customCatalog.draw()}
+}).catch(()=>{})}catch{}
 
 // Wünsche
 $("wi").classList.toggle("hide",!SLUG);
@@ -2879,12 +3412,14 @@ const Q=[
 // Kleine Erklärungen (Fragezeichen)
 const HELP={
  inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
- outS:"Hier steht deine Anleitung auf Deutsch. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Texte, die keine Anweisungen sind (zum Beispiel die Materialliste), bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
+ outS:"Hier steht deine Anleitung auf Deutsch. Material, Größen und Maschenprobe stehen oben auf Deutsch ohne Haken. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Andere Texte, die keine Anweisungen sind, bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
  cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
  glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Stern merkst du dir Begriffe und findest sie unter „Meine Begriffe“. Unter „Filter und Sortierung“ wählst du Stricken oder Häkeln, die Sprache und das Thema. Fehlt ein Wort, kannst du es melden.",
  szS:"Hier rechnest du in beide Richtungen: Zentimeter in Maschen und Reihen und zurück, und die Zahlen der Anleitung auf deine Maschenprobe. Trage zuerst oben die Maschenproben ein (Maschen und Reihen auf 10 cm) und dann nur das, was du weißt. Der Rest wird berechnet.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
  wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
+ pjS:"Hier behältst du den Überblick über deine Projekte: was du planst, gerade arbeitest, pausiert hast oder schon fertig ist. Zu jedem Projekt siehst du oben eine kleine Übersicht (Lauflänge, Garn, Dauer, Komplexität), die benötigten Nadeln mit einem Abgleich mit deinen Nadeln und ein Änderungsprotokoll mit Datum, zum Beispiel wann du etwas verschenkt hast.",
+ perS:"Hier legst du Menschen an, für die du strickst oder häkelst, und trägst ihre Maße ein. Beim Projekt wählst du dann, für wen es ist.",
  nadS:"Hier führst du Buch über deine Stricknadeln und Häkelnadeln: Art, Stärke, Länge, Material und mit Orts-Etiketten, wo sie liegen. So siehst du auf einen Blick, was du hast. Mit „Welche Stärken fehlen mir?“ erfährst du, was dir noch fehlt.",
  garnS:"Eine einfache Merkliste für Garn und Zubehör, zum Beispiel Knöpfe, Reißverschlüsse oder Markierer, ebenfalls mit Orts-Etiketten. Mehr als Name und Menge brauchst du nicht einzutragen.",
  ortS:"Hier siehst du alle Orte, die du vergeben hast, mit der Zahl der Einträge. Du kannst einen Ort umbenennen (er ändert sich dann überall) oder löschen. Gelöscht wird nur das Etikett, nicht die Nadel.",
@@ -2905,7 +3440,7 @@ document.addEventListener("click",closeQ);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
 {const lab=document.querySelector(".opts label"),w=document.createElement("span");w.className="qw";lab.after(w);addHelp(w,HELP.lang)}
 // Einklappbare Boxen (Zustand wird gemerkt)
-{const OPEN={inS:1,outS:1,cntS:1,glS:1,nadS:1,garnS:1,bkS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
+{const OPEN={inS:1,outS:1,cntS:1,glS:1,nadS:1,garnS:1,bkS:1,pjS:1,perS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
  document.querySelectorAll("main>section").forEach(sec=>{
   const h=sec.querySelector("h2"),d=document.createElement("details"),sm=document.createElement("summary"),kids=[...sec.childNodes];
   h.innerHTML=h.innerHTML.replace(/^(\S+)\s+/,'<span class="ico">$1</span>');sm.appendChild(h);d.appendChild(sm);addHelp(sm,HELP[sec.id]);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
