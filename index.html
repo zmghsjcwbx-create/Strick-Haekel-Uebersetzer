@@ -140,6 +140,17 @@ td:first-child{padding-left:4px;padding-right:0}
 .nd small{color:var(--mut)}
 .nd-b{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .nd-b button{padding:7px 14px;font-size:.88rem}
+.chip{display:inline-flex;align-items:center;gap:2px;padding:4px 12px;border-radius:999px;font-size:.86rem;font-weight:700;margin:3px 5px 3px 0;border:none;box-shadow:none;line-height:1.3;background:#f1ecf6;color:#5a3550}
+button.chip{cursor:pointer;font-family:inherit}
+button.chip:hover{transform:none;box-shadow:none;filter:brightness(.96)}
+button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
+.chip button{background:none;border:none;box-shadow:none;padding:0 0 0 6px;color:inherit;font-size:1.05rem;line-height:1;border-radius:0}
+.chip button:hover{transform:none;box-shadow:none;filter:none;opacity:.7}
+.tags{margin-top:4px}
+.tagbar{margin:8px 0 2px}
+.tagbox{margin-top:14px}
+.tchips{min-height:34px}
+.tsug{margin-top:4px}
 </style>
 </head>
 <body>
@@ -207,7 +218,7 @@ td:first-child{padding-left:4px;padding-right:0}
   <h2>🔢 Reihenzähler</h2>
   <div class="row" style="justify-content:center;margin:0">
     <button class="ghost big" id="cm" aria-label="Eine Reihe zurück">−</button>
-    <div class="cnt"><span id="cv">0</span><small>Reihe / Runde</small></div>
+    <div class="cnt"><span id="cv">0</span><small>Reihe / Runde</small><small id="cv-cm" style="display:block;margin-top:2px"></small></div>
     <button class="big" id="cplus" aria-label="Eine Reihe weiter">+</button>
   </div>
   <div class="row" style="justify-content:center"><button class="ghost" id="cz">Auf 0 setzen</button></div>
@@ -256,18 +267,33 @@ td:first-child{padding-left:4px;padding-right:0}
 
 <section class="noprint" id="szS">
   <h2>📏 Maschenprobe umrechnen</h2>
+  <p class="hint lead" style="margin-top:0">Trage ein, was du weißt. Die Seite rechnet den Rest aus, in beide Richtungen.</p>
+  <h3 class="gh2">1. Maschenproben (Maschen und Reihen auf 10 cm)</h3>
   <div class="grid">
-    <div><label>Anleitung: M / 10 cm</label><input id="gm" type="number" min="1" step="any"></div>
-    <div><label>Anleitung: R / 10 cm</label><input id="gr" type="number" min="1" step="any"></div>
-    <div><label>Meine Probe: M / 10 cm</label><input id="mm" type="number" min="1" step="any"></div>
-    <div><label>Meine Probe: R / 10 cm</label><input id="mr" type="number" min="1" step="any"></div>
+    <div><label for="gm">Anleitung: Maschen</label><input id="gm" type="number" min="1" step="any" inputmode="decimal"></div>
+    <div><label for="gr">Anleitung: Reihen</label><input id="gr" type="number" min="1" step="any" inputmode="decimal"></div>
+    <div><label for="mm">Meine Probe: Maschen</label><input id="mm" type="number" min="1" step="any" inputmode="decimal"></div>
+    <div><label for="mr">Meine Probe: Reihen</label><input id="mr" type="number" min="1" step="any" inputmode="decimal"></div>
   </div>
+  <h3 class="gh2">2. Zentimeter und Maschen</h3>
+  <div class="row" style="margin-top:0"><label for="c-basis" style="margin:0">Rechnen mit</label><select id="c-basis"><option value="own">meiner Maschenprobe</option><option value="guide">der Maschenprobe der Anleitung</option></select></div>
   <div class="grid" style="margin-top:10px">
-    <div><label>Maschenzahl laut Anleitung</label><input id="nm" type="number" min="1"></div>
-    <div><label>Reihenzahl laut Anleitung</label><input id="nr" type="number" min="1"></div>
+    <div><label for="c-w">Breite in cm</label><input id="c-w" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="c-m">Maschen</label><input id="c-m" type="number" min="0" step="1" inputmode="numeric"></div>
+    <div><label for="c-h">Höhe in cm</label><input id="c-h" type="number" min="0" step="any" inputmode="decimal"></div>
+    <div><label for="c-r">Reihen</label><input id="c-r" type="number" min="0" step="1" inputmode="numeric"></div>
   </div>
-  <div class="res" id="sz"></div>
-  <p class="hint">Rechnet Anleitungswerte auf deine Maschenprobe um. Bei Mustersätzen bitte auf den Rapport runden.</p>
+  <p class="hint" id="c-msg"></p>
+  <h3 class="gh2">3. Zahlen der Anleitung und meine Zahlen</h3>
+  <div class="grid">
+    <div><label for="nm">Maschen laut Anleitung</label><input id="nm" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="nm2">Meine Maschen</label><input id="nm2" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="nr">Reihen laut Anleitung</label><input id="nr" type="number" min="0" inputmode="numeric"></div>
+    <div><label for="nr2">Meine Reihen</label><input id="nr2" type="number" min="0" inputmode="numeric"></div>
+  </div>
+  <div class="res" id="sz" style="font-size:1rem"></div>
+  <div class="row"><button type="button" class="ghost" id="sz-clear">Felder leeren</button></div>
+  <p class="hint">Fülle von jedem Paar nur das Feld aus, das du kennst. Das andere wird berechnet. Deine Maschenprobe bleibt gespeichert. Bei Mustersätzen bitte auf den Rapport runden.</p>
 </section>
 <section class="noprint" id="nadS">
   <h2>🪡 Meine Nadeln und Haken</h2>
@@ -280,13 +306,14 @@ td:first-child{padding-left:4px;padding-right:0}
       <div><label for="n-mat">Material</label><select id="n-mat"></select></div>
       <div><label for="n-brand">Marke oder Set</label><input id="n-brand" type="text" autocomplete="off"></div>
       <div><label for="n-cnt">Anzahl</label><input id="n-cnt" type="number" min="1" max="99" value="1"></div>
-      <div><label for="n-where">Aufbewahrung</label><input id="n-where" type="text" autocomplete="off"></div>
       <div><label for="n-note">Notiz</label><input id="n-note" type="text" autocomplete="off"></div>
     </div>
+    <div class="tagbox"><label>Orte (Etiketten), zum Beispiel „Wohnzimmer“</label><div class="tchips" id="n-tags-sel"></div><div class="row" style="margin-top:6px"><input id="n-tags-in" type="text" placeholder="Ort eintragen und bestätigen" maxlength="30" autocomplete="off" style="flex:1;min-width:180px;width:auto"><button type="button" class="ghost" id="n-tags-add">Ort hinzufügen</button></div><div class="tsug" id="n-tags-sug"></div></div>
     <div class="row"><button type="button" id="n-save">Hinzufügen</button><button type="button" class="ghost hide" id="n-cancel">Abbrechen</button><span id="n-st" class="hint"></span></div>
   </details>
   <div class="row"><select id="n-fart" aria-label="Art filtern"></select><input type="search" id="n-q" placeholder="Suchen …" aria-label="Nadeln durchsuchen"><button type="button" class="ghost" id="n-gaps">Welche Stärken fehlen mir?</button></div>
   <p class="hint" id="n-gapres"></p>
+  <div id="n-tagbar" class="tagbar"></div>
   <div id="n-list"></div>
   <p class="hint" id="n-count"></p>
 </section>
@@ -300,9 +327,11 @@ td:first-child{padding-left:4px;padding-right:0}
       <div><label for="s-qty">Menge</label><input id="s-qty" type="text" autocomplete="off" placeholder="z. B. 3 Knäuel"></div>
       <div><label for="s-note">Notiz</label><input id="s-note" type="text" autocomplete="off"></div>
     </div>
+    <div class="tagbox"><label>Orte (Etiketten), zum Beispiel „Wohnzimmer“</label><div class="tchips" id="s-tags-sel"></div><div class="row" style="margin-top:6px"><input id="s-tags-in" type="text" placeholder="Ort eintragen und bestätigen" maxlength="30" autocomplete="off" style="flex:1;min-width:180px;width:auto"><button type="button" class="ghost" id="s-tags-add">Ort hinzufügen</button></div><div class="tsug" id="s-tags-sug"></div></div>
     <div class="row"><button type="button" id="s-save">Hinzufügen</button><button type="button" class="ghost hide" id="s-cancel">Abbrechen</button><span id="s-st" class="hint"></span></div>
   </details>
-  <div id="s-list" style="margin-top:10px"></div>
+  <div id="s-tagbar" class="tagbar" style="margin-top:10px"></div>
+  <div id="s-list" style="margin-top:4px"></div>
 </section>
 <section class="noprint" id="ndS">
   <h2>🧵 Nadelstärken</h2>
@@ -310,6 +339,11 @@ td:first-child{padding-left:4px;padding-right:0}
   <div class="res" id="nres"></div>
   <div class="res" id="nstock" style="font-size:1rem"></div>
   <details><summary class="hint">Ganze Tabelle (Stricknadeln)</summary><table id="nt"></table></details>
+</section>
+<section class="noprint" id="ortS">
+  <h2>📍 Meine Orte</h2>
+  <p class="hint" style="margin-top:0">Orte sind Etiketten, mit denen du Nadeln und Material markierst, zum Beispiel „Wohnzimmer“, „Nähzimmer“ oder „Reisetasche“. Hier kannst du sie umbenennen oder löschen. Die Einträge selbst bleiben dabei erhalten.</p>
+  <div id="o-list"></div>
 </section>
 <section class="noprint" id="bkS">
   <h2>💾 Meine Daten sichern</h2>
@@ -373,7 +407,7 @@ td:first-child{padding-left:4px;padding-right:0}
     <details><summary>Wofür ist der Reihenzähler?</summary>
       <p>Mit + und − zählst du Reihen oder Runden mit, zum Beispiel bei langen Mustern. Der Stand bleibt gespeichert.</p></details>
     <details><summary>Wie funktioniert „Maschenprobe umrechnen“?</summary>
-      <p>Trage die Maschen und Reihen pro 10 cm aus der Anleitung ein, dann deine eigenen Werte aus deiner Maschenprobe. Gib danach die Maschen- oder Reihenzahl aus der Anleitung ein. Die Seite rechnet sie für dich um. Bei Mustersätzen runde bitte auf den nächsten Rapport.</p></details>
+      <p><b>1.</b> Trage die Maschen und Reihen auf 10 cm ein: die Maschenprobe der Anleitung und deine eigene. <b>2.</b> Unter „Zentimeter und Maschen“ rechnest du in beide Richtungen: Gib eine Breite in cm ein und du siehst die Maschen, oder gib Maschen ein und du siehst die Breite. Mit Höhe und Reihen geht es genauso. Du kannst wählen, ob mit deiner Maschenprobe oder mit der der Anleitung gerechnet wird. <b>3.</b> Unter „Zahlen der Anleitung und meine Zahlen“ gibst du eine Zahl der Anleitung ein und siehst deine, oder umgekehrt. Fülle jeweils nur das Feld aus, das du kennst. Deine Maschenprobe bleibt gespeichert, und der Zähler zeigt dir die Höhe in cm. Bei Mustersätzen runde bitte auf den nächsten Rapport.</p></details>
     <details><summary>Nadelstärken umrechnen</summary>
       <p>Wähle deine Nadelstärke in Millimeter, US oder UK. Die Seite zeigt dir die passenden Werte in den anderen Systemen. Die Tabelle gilt für Stricknadeln.</p></details>
     <details><summary>Leeren, Rückgängig, Haken zurücksetzen, Drucken</summary>
@@ -385,7 +419,9 @@ td:first-child{padding-left:4px;padding-right:0}
 
     <h3>Nadeln und Sicherung</h3>
     <details><summary>Wie lege ich meine Nadeln und Haken an?</summary>
-      <p>Wechsle oben auf „Nadeln &amp; Material“ und öffne „Nadel oder Haken hinzufügen“. Wähle Art und Stärke, trage Länge, Material, Marke, Anzahl und den Aufbewahrungsort ein und tippe auf „Hinzufügen“. Mit „Ändern“ korrigierst du einen Eintrag, „Löschen“ fragt zur Sicherheit noch einmal nach.</p></details>
+      <p>Wechsle oben auf „Nadeln &amp; Material“ und öffne „Nadel oder Haken hinzufügen“. Wähle Art und Stärke, trage Länge, Material, Marke, Anzahl und einen oder mehrere Orte ein und tippe auf „Hinzufügen“. Mit „Ändern“ korrigierst du einen Eintrag, „Löschen“ fragt zur Sicherheit noch einmal nach.</p></details>
+    <details><summary>Wie halte ich fest, wo etwas liegt? (Orte)</summary>
+      <p>Beim Anlegen oder Ändern trägst du unter „Orte (Etiketten)“ einen Ort ein, zum Beispiel „Wohnzimmer“ oder „Reisetasche“, und bestätigst ihn. Bereits benutzte Orte erscheinen darunter zum Antippen. Ein Eintrag kann mehrere Orte haben. Über der Liste filterst du mit einem Tipp auf einen Ort. Unter „Meine Orte“ benennst du Orte um oder löschst sie, die Einträge bleiben dabei erhalten. Bei den Nadelstärken siehst du außerdem, wo eine passende Nadel liegt.</p></details>
     <details><summary>Wofür ist „Welche Stärken fehlen mir?“</summary>
       <p>Wähle über der Liste eine Art, zum Beispiel „Häkelnadel“. Die Seite zeigt dir, welche gängigen Stärken von 2 bis 10 mm du noch nicht hast. Bei den Nadelstärken siehst du außerdem sofort, ob du die gesuchte Stärke schon besitzt.</p></details>
     <details><summary>Warum soll ich meine Daten sichern?</summary>
@@ -407,6 +443,9 @@ td:first-child{padding-left:4px;padding-right:0}
 
 <script>
 const CHANGES=[
+["5.7","25.12.2026","Wörterbuch um rund 600 weitere Begriffe aus einer Vokabelliste erweitert (Werkzeug, Garn und Fasern, Muster, Zöpfe, Häkeln, Maße, Szene-Wörter). Wo die Liste eine andere Übersetzung vorgibt, gilt jetzt ihre."],
+["5.6","25.12.2026","Umrechnung jetzt in beide Richtungen (cm ⇄ Maschen/Reihen, Anleitung ⇄ meine Zahlen), gespeicherte Maschenprobe, Höhe in cm am Reihenzähler. Über 50 weitere Strickbegriffe, darunter Schindelmuster (Shingle), Brombeer-, Ähren- und Hahnentrittmuster, Zopfarten, Garnfasern und Community-Begriffe."],
+["5.5","24.12.2026","Orte (Etiketten) für Nadeln, Haken, Garn und Zubehör: mehrere Orte pro Eintrag, Filter nach Ort, Bestandsanzeige mit Ort bei den Nadelstärken, Orte umbenennen und löschen. Frühere Einträge mit „Aufbewahrung“ werden automatisch übernommen."],
 ["5.4","22.12.2026","Neue Reiter (Übersetzen, Nadeln & Material, Wörterbuch, Hilfe). Nadelkatalog mit Art, Stärke, Länge, Material und Aufbewahrung, Anzeige des Bestands bei den Nadelstärken, einfache Garn- und Zubehörliste und Sicherung als Datei."],
 ["5.3","","Wörterbuch mit Filtern (Stricken, Häkeln, Tunesisch, Sprache, Thema, häufige Begriffe, Abkürzungen), Sortierung nach Thema, Buchstaben-Leiste und Merkliste mit Sternen. Fehlende Begriffe lassen sich melden, nicht erkannte Wörter werden auf Wunsch anonym gesammelt."],
 ["5.2","","Wörterbuch stark erweitert: Brioche, Entrelac, Mosaikmuster, Tunesisch häkeln (neu wählbar), Zopfkreuzungen mit ausformulierter Anweisung, viele Anschläge und Abkettungen (Judys magischer Anschlag, isländisch, russisch …), Krokodilmasche, Filethäkeln, Spitzenarten, Formungsanweisungen und mehr, auch auf Französisch und Niederländisch."],
@@ -456,9 +495,620 @@ GEN.push(
 ...W([["end|ends","Ende","end"],["bet","zwischen","bet"],["ea","jede(r)","ea"],["grps?|groups?","Gruppe(n)","group"],["lps?","Schlinge(n)","lp"],["opp","gegenüberliegend","opp"]],"Allgemeines Wort"),
 ...W([["triangle shawl|triangular shawl","Dreieckstuch","triangle shawl"],["crescent shawl|crescent","Halbmondtuch","crescent shawl"],["pi shawl","Pi-Tuch (Kreistuch)","pi shawl"],["lace repeat","Lochmuster-Rapport","lace repeat"],["blocking wires","Spanndrähte","blocking wires"],["ear ?flaps?","Ohrenklappen","earflap"],["head","Kopf","head"],["body","Körper","body"],["arms?","Arm(e)","arm"],["legs?","Bein(e)","leg"],["ears?","Ohr(en)","ear"],["snout|muzzle","Schnauze","snout"],["nose","Nase","nose"],["face","Gesicht","face"],["limbs","Gliedmaßen","limbs"],["embroider(?:ed|ing)?","sticken","embroider"],["sew on|attach","annähen","sew on"]],"Allgemeines Wort / Amigurumi-Teil")
 );
+GEN.push(
+...W([["wool","Wolle","wool"],["cotton","Baumwolle","cotton"],["linen","Leinen","linen"],["silk","Seide","silk"],["alpaca","Alpaka","alpaca"],["merino","Merino","merino"],["mohair","Mohair","mohair"],["cashmere","Kaschmir","cashmere"],["acrylic","Acryl","acrylic"],["nylon|polyamide","Nylon / Polyamid","nylon"],["bamboo","Bambus","bamboo"],["viscose|rayon","Viskose","viscose"],["hemp","Hanf","hemp"],["angora","Angora","angora"],["blend","Mischgarn","blend"],["bou?cl[ée]","Bouclé","boucle"],["chenille","Chenille","chenille"],["variegated","mehrfarbig (verlaufend)","variegated"],["self[- ]striping","selbstmusternd (Farbverlaufsgarn)","self-striping"],["gradient","Farbverlauf","gradient"],["hand[- ]?dyed","handgefärbt","hand-dyed"],["tonal","tonal (Farbnuancen)","tonal"],["speckled","gesprenkelt","speckled"],["semi[- ]?solid","meliert (fast einfarbig)","semi-solid"],["single ply","einfädig","single ply"]],"Garn / Material"),
+...W([["wip|work in progress","laufendes Projekt (WIP)","WIP"],["ufo","liegen gebliebenes Projekt (UFO)","UFO"],["finished object","fertiges Projekt (FO)","finished object"],["kal|knit[- ]along","gemeinsames Stricken (Knit-along)","KAL"],["cal|crochet[- ]along","gemeinsames Häkeln (Crochet-along)","CAL"],["stash","Garnvorrat (Stash)","stash"]],"Community-Begriff")
+);
+
 const NOUN={cluster:"Büschel",bobble:"Noppe",puff:"Puffmasche",popcorn:"Popcornmasche",shell:"Muschel",fan:"Fächer"};
 const frh=s=>({ms:"fM",mc:"Km",b:"Stb","mi-b":"hStb",db:"DStb",tb:"Dreifach-Stb"})[s.toLowerCase()]||"M";
-const V=[...GEN,
+const SECN=["Grundlagen Stricken","Zunahmen","Abnahmen","Anschläge","Abketten","Muster","Zöpfe","Farbwerk","Sonstige Techniken","Häkeln Basics","Garn und Fasern","Gemeinschaft und Jargon","Einheiten und Maße","Zusätzliche Anleitungswörter"];
+const SECCAT=[null,"Zu- und Abnahmen","Zu- und Abnahmen","Anschlag, Abketten und Auffassen","Anschlag, Abketten und Auffassen","Muster und Techniken","Zöpfe und Kreuzungen","Muster und Techniken",null,null,"Garn und Farbe","Zahlen und Wörter","Kleidungsteile und Maße","Anweisungen (Reihen, Wiederholen)"];
+const FV=[
+["double[- ]knit(?:s|es)?","Garnstärke DK (nicht Technik)","double knit (DK)",8,"uk","",0],
+["knitting[- ]needles","Stricknadeln","knitting needles",0,"en","",1],
+["straight[- ]needles","Stricknadeln gerade","straight needles",0,"en","",1],
+["interchangeable[- ]needles","Austauschbare Nadelspitzen","interchangeable needles",0,"en","",1],
+["needle[- ]tip(?:s|es)?","Nadelspitze","needle tip",0,"en","",1],
+["needle[- ]gauge(?:s|es)?","Nadelmaß","needle gauge",0,"en","",1],
+["locking[- ]stitch[- ]marker(?:s|es)?","Offener Maschenmarkierer","locking stitch marker",0,"en","",1],
+["progress[- ]keeper(?:s|es)?","Fortschrittsmarkierer","progress keeper",0,"en","",1],
+["stitch[- ]holder(?:s|es)?","Maschenhalter","stitch holder",0,"en","",1],
+["yarn[- ]bowl(?:s|es)?","Wollschale","yarn bowl",0,"en","",1],
+["yarn[- ]swift(?:s|es)?","Garnwickler/Haspel","yarn swift",0,"en","",1],
+["ball[- ]winder(?:s|es)?","Wollwickler","ball winder",0,"en","",1],
+["blocking[- ]mats","Spannmatten","blocking mats",0,"en","",1],
+["rustproof[- ]pins","rostfreie Nadeln","rustproof pins",0,"en","",1],
+["tape[- ]measure(?:s|es)?","Maßband","tape measure",0,"en","",1],
+["project[- ]bag(?:s|es)?","Projekttasche","project bag",0,"en","",1],
+["swatch(?:s|es)?","Maschenprobe-Muster","swatch",0,"en","k",1],
+["swatching(?:s|es)?","Maschenprobe stricken","swatching",0,"en","",1],
+["wraps[- ]per[- ]inch(?:s|es)?","Wicklungen pro Zoll","wraps per inch (WPI)",0,"en","",1],
+["ease(?:s|es)?","Mehrweite/Spielraum","ease",0,"en","k",1],
+["positive[- ]ease(?:s|es)?","Mehrweite","positive ease",0,"en","",1],
+["zero[- ]ease(?:s|es)?","Passform ohne Weite","zero ease",0,"en","",1],
+["finished[- ]measurements","Fertigmaße","finished measurements",0,"en","",1],
+["schematic(?:s|es)?","Schnittschema","schematic",0,"en","",1],
+["chart[- ]key(?:s|es)?|chart[- ]legend(?:s|es)?","Zeichenerklärung","chart key/legend",0,"en","",1],
+["written[- ]instructions","Schriftliche Anleitung","written instructions",0,"en","",1],
+["stitch[- ]multiple(?:s|es)?","Maschenvielfaches","stitch multiple",0,"en","",1],
+["multiple[- ]of","Vielfaches von","multiple of",0,"en","",1],
+["plus[- ]stitches","plus Randmaschen","plus (selvedge) stitches",0,"en","",1],
+["right[- ]side(?:s|es)?","rechte Seite","right side (RS)",0,"en","",1],
+["wrong[- ]side(?:s|es)?","linke Seite","wrong side (WS)",0,"en","",1],
+["public[- ]side(?:s|es)?","Schauseite","public side",0,"en","",1],
+["back(?:s|es)?","Rückenteil","back",0,"en","",1],
+["front(?:s|es)?","Vorderteil","front",0,"en","",1],
+["armhole(?:s|es)?","Armausschnitt","armhole",0,"en","k",1],
+["armscye(?:s|es)?","Armloch","armscye",0,"en","",1],
+["thumb[- ]gusset(?:s|es)?","Daumenzwickel","thumb gusset",0,"en","",1],
+["gusset[- ]decreases","Zwickelabnahmen","gusset decreases",0,"en","",1],
+["leg(?:s|es)?","Schaft","leg",0,"en","k",1],
+["foot(?:s|es)?","Fuß","foot",0,"en","",1],
+["work[- ]straight(?:s|es)?","gerade weiterstricken","work straight",0,"en","",1],
+["end[- ]with[- ]a[- ]WS[- ]row(?:s|es)?","mit einer Rückreihe enden","end with a WS row",0,"en","",1],
+["end[- ]of[- ]round(?:s|es)?","Rundenende","end of round (EOR)",0,"en","",1],
+["beginning[- ]of[- ]row(?:s|es)?","Reihenbeginn","beginning of row (BOR)",0,"en","",1],
+["work[- ]to[- ]last[- ]st","bis zur letzten Masche arbeiten","work to last st",0,"en","",1],
+["remaining(?:s|es)?","verbleibend","remaining (rem)",0,"en","k",1],
+["approximately(?:s|es)?","ungefähr","approximately (approx)",0,"en","k",1],
+["beginning(?:s|es)?","Anfang","beginning (beg)",0,"en","",1],
+["together(?:s|es)?","zusammen","together (tog)",0,"en","",1],
+["through[- ]back[- ]loop(?:s|es)?","durch das hintere Maschenglied","through back loop (tbl)",0,"en","",1],
+["through[- ]front[- ]loop(?:s|es)?","durch das vordere Maschenglied","through front loop (tfl)",0,"en","",1],
+["yarn[- ]forward(?:s|es)?","Umschlag","yarn forward (yfwd)",0,"uk","",1],
+["yarn[- ]round[- ]needle(?:s|es)?","Umschlag","yarn round needle (yrn)",0,"uk","",1],
+["yarn[- ]over[- ]needle(?:s|es)?","Umschlag","yarn over needle (yon)",0,"uk","",1],
+["yarn[- ]back(?:s|es)?","Faden nach hinten","yarn back (yb)",0,"en","",1],
+["slip[- ]stitch[- ]knitwise(?:s|es)?","Masche rechts abheben","slip stitch knitwise (sl1k)",0,"en","",1],
+["slip[- ]stitch[- ]purlwise(?:s|es)?","Masche links abheben","slip stitch purlwise (sl1p)",0,"en","",1],
+["pass[- ]slipped[- ]stitch[- ]over(?:s|es)?","abgehobene Masche überziehen","pass slipped stitch over (psso)",0,"en","",1],
+["pass[- ]stitch[- ]over(?:s|es)?|pso(?:s|es)?","Masche überziehen","pass stitch over (pso)",0,"en","",1],
+["miss","überspringen","miss",0,"uk","",1],
+["wrap[- ]and[- ]turn(?:s|es)?","wickeln und wenden","wrap and turn (w&t)",0,"en","",1],
+["shadow[- ]wraps","Schattenwickel","shadow wraps",0,"en","",1],
+["turn[- ]word(?:s|es)?","Wendebefehl","turn word",0,"en","",1],
+["pick[- ]up[- ]stitches","Maschen aufnehmen","pick up stitches",0,"en","",1],
+["pick[- ]up[- ]and[- ]purl(?:s|es)?","Maschen links aufnehmen","pick up and purl",0,"en","",1],
+["increase(?:s|es)?","zunehmen","increase (inc)",1,"en","",0],
+["knit[- ]front[- ]and[- ]back(?:s|es)?","aus vorderem und hinterem Glied stricken","knit front and back (kfb)",1,"en","",0],
+["purl[- ]front[- ]and[- ]back(?:s|es)?","links aus vorderem und hinterem Glied","purl front and back (pfb)",1,"en","",0],
+["knit[- ]into[- ]front,[- ]back[- ]and[- ]front(?:s|es)?","dreifache Zunahme","knit into front, back and front (kfbf)",1,"en","",0],
+["make[- ]one[- ]left(?:s|es)?","linksgeneigte Zunahme","make one left (M1L)",1,"en","",0],
+["make[- ]one[- ]right(?:s|es)?","rechtsgeneigte Zunahme","make one right (M1R)",1,"en","",0],
+["make[- ]one[- ]purl(?:s|es)?","linke Zunahme","make one purl (M1P)",1,"en","",0],
+["make[- ]one[- ]left[- ]purl(?:s|es)?","linke Zunahme links geneigt","make one left purl (M1LP)",1,"en","",0],
+["make[- ]one[- ]right[- ]purl(?:s|es)?","linke Zunahme rechts geneigt","make one right purl (M1RP)",1,"en","",0],
+["backward[- ]loop[- ]increase(?:s|es)?","Schlingenzunahme","backward loop increase",1,"en","",0],
+["lifted[- ]increase(?:s|es)?","angehobene Zunahme","lifted increase",1,"en","",0],
+["left[- ]lifted[- ]increase(?:s|es)?","links angehobene Zunahme","left lifted increase (LLI)",1,"en","",0],
+["right[- ]lifted[- ]increase(?:s|es)?","rechts angehobene Zunahme","right lifted increase (RLI)",1,"en","",0],
+["raised[- ]increase(?:s|es)?","erhöhte Zunahme","raised increase",1,"en","",0],
+["yarn[- ]over[- ]increase(?:s|es)?","Umschlagzunahme","yarn-over increase",1,"en","",0],
+["cast[- ]on[- ]increase(?:s|es)?","Anschlagszunahme","cast-on increase",1,"en","",0],
+["cable[- ]cast[- ]on[- ]increase(?:s|es)?","Zunahme im Strickanschlag","cable cast on increase",1,"en","",0],
+["double[- ]increase(?:s|es)?","doppelte Zunahme","double increase",1,"en","",0],
+["moss[- ]increase(?:s|es)?","Perlzunahme","moss increase",1,"en","",0],
+["knit[- ]1[- ]below(?:s|es)?","Masche tiefer stricken","knit 1 below (k1b)",1,"en","",0],
+["purl[- ]1[- ]below(?:s|es)?","Masche tiefer links","purl 1 below (p1b)",1,"en","",0],
+["increase[- ]evenly(?:s|es)?","gleichmäßig zunehmen","increase evenly",1,"en","",0],
+["decrease(?:s|es)?","abnehmen","decrease (dec)",2,"en","",0],
+["knit[- ]two[- ]together(?:s|es)?","2 Maschen rechts zusammen","knit two together (k2tog)",2,"en","",0],
+["knit[- ]three[- ]together(?:s|es)?","3 Maschen rechts zusammen","knit three together (k3tog)",2,"en","",0],
+["purl[- ]two[- ]together(?:s|es)?","2 Maschen links zusammen","purl two together (p2tog)",2,"en","",0],
+["purl[- ]three[- ]together(?:s|es)?","3 Maschen links zusammen","purl three together (p3tog)",2,"en","",0],
+["slip[- ]knit[- ]pass","abheben stricken überziehen","slip knit pass (skp)",2,"en","",0],
+["central[- ]double[- ]decrease(?:s|es)?","zentrierte Doppelabnahme","central double decrease (cdd)",2,"en","",0],
+["centered[- ]double[- ]decrease(?:s|es)?","zentrierte Doppelabnahme","centered double decrease",2,"en","",0],
+["double[- ]decrease(?:s|es)?","doppelte Abnahme","double decrease",2,"en","",0],
+["left[- ]leaning[- ]decrease(?:s|es)?","linksgeneigte Abnahme","left-leaning decrease",2,"en","",0],
+["right[- ]leaning[- ]decrease(?:s|es)?","rechtsgeneigte Abnahme","right-leaning decrease",2,"en","",0],
+["lifted[- ]decrease(?:s|es)?","angehobene Abnahme","lifted decrease",2,"en","",0],
+["decrease[- ]evenly(?:s|es)?","gleichmäßig abnehmen","decrease evenly",2,"en","",0],
+["decrease[- ]row(?:s|es)?|decrease[- ]round(?:s|es)?","Abnahmereihe/-runde","decrease row/round",2,"en","",0],
+["fully[- ]fashioned[- ]decreases","Formgebende Abnahmen","fully fashioned decreases",2,"en","",0],
+["raglan[- ]decreases","Raglanabnahmen","raglan decreases",2,"en","",0],
+["cut[- ]steek(?:s|es)?","Steek aufschneiden","cut steek",2,"en","",0],
+["reinforce[- ]steek(?:s|es)?","Steek verstärken","reinforce steek",2,"en","",0],
+["knitted[- ]cast[- ]on","Strickanschlag","knitted cast on",3,"en","",0],
+["cable[- ]cast[- ]on","Zopfanschlag (auch: Kabelanschlag)","cable cast on",3,"en","",0],
+["thumb[- ]cast[- ]on","Daumenanschlag","thumb cast on",3,"en","",0],
+["Italian[- ]tubular[- ]cast[- ]on","Italienischer Schlauchanschlag","Italian tubular cast on",3,"en","",0],
+["Old[- ]Norwegian[- ]cast[- ]on","Altnorwegischer Anschlag","Old Norwegian cast on",3,"en","",0],
+["Channel[- ]Islands[- ]cast[- ]on","Kanalinsel-Anschlag","Channel Islands cast on",3,"en","",0],
+["Jeny'?s[- ]surprisingly[- ]stretchy(?:s|es)?","Jenys dehnbarer Anschlag","Jeny's surprisingly stretchy",3,"en","",0],
+["alternating[- ]cable[- ]cast[- ]on","Wechselnder Kabelanschlag","alternating cable cast on",3,"en","",0],
+["Estonian[- ]cast[- ]on","Estnischer Anschlag","Estonian cast on",3,"en","",0],
+["Icelandic[- ]cast[- ]on","Isländischer Anschlag","Icelandic cast on",3,"en","",0],
+["slip[- ]knot(?:s|es)?","Schlingknoten","slip knot",3,"en","",0],
+["invisible[- ]cast[- ]on","unsichtbarer Anschlag","invisible cast on",3,"en","",0],
+["picot[- ]cast[- ]on","Picot-Anschlag","picot cast on",3,"en","",0],
+["lace[- ]cast[- ]on","Spitzenanschlag","lace cast on",3,"en","",0],
+["join[- ]new[- ]yarn(?:s|es)?","neues Garn anschließen","join new yarn",3,"en","",0],
+["standard[- ]bind[- ]off(?:s|es)?","normales Abketten","standard bind off",4,"en","",0],
+["tubular[- ]bind[- ]off(?:s|es)?","Schlauchabketten","tubular bind off",4,"en","",0],
+["sewn[- ]bind[- ]off(?:s|es)?","Abketten mit Nadel","sewn bind off",4,"en","",0],
+["three[- ]needle[- ]bind[- ]off(?:s|es)?","Dreinadel-Abketten","three-needle bind off",4,"en","",0],
+["lace[- ]bind[- ]off(?:s|es)?","Spitzenabketten","lace bind off",4,"en","",0],
+["I[- ]cord[- ]bind[- ]off(?:s|es)?","I-Cord-Abketten","I-cord bind off",4,"en","",0],
+["decrease[- ]bind[- ]off(?:s|es)?","Abnahme-Abketten","decrease bind off",4,"en","",0],
+["whip[- ]stitch(?:s|es)?","Überwendlingsstich","whip stitch",4,"en","",0],
+["backstitch[- ]seam(?:s|es)?","Steppstich-Naht","backstitch seam",4,"en","",0],
+["invisible[- ]seam(?:s|es)?","unsichtbare Naht","invisible seam",4,"en","",0],
+["Swiss[- ]darning(?:s|es)?","Stickmasche","Swiss darning",4,"en","",0],
+["shoulder[- ]seam(?:s|es)?","Schulternaht","shoulder seam",4,"en","",0],
+["side[- ]seam(?:s|es)?","Seitennaht","side seam",4,"en","",0],
+["set[- ]in[- ]sleeve(?:s|es)?","eingesetzter Ärmel","set in sleeve",4,"en","",0],
+["raglan(?:s|es)?","Raglan","raglan",4,"en","",0],
+["yoke[- ]sweater(?:s|es)?","Passenpullover","yoke sweater",4,"en","",0],
+["circular[- ]yoke(?:s|es)?","Rundpasse","circular yoke",4,"en","",0],
+["modified[- ]drop[- ]shoulder(?:s|es)?","modifizierte Schulter","modified drop shoulder",4,"en","",0],
+["twisted[- ]rib(?:s|es)?","verschränkte Rippe","twisted rib",5,"en","",0],
+["broken[- ]rib(?:s|es)?","unterbrochene Rippe","broken rib",5,"en","",0],
+["fisherman'?s[- ]rib(?:s|es)?","Fischerrippe","fisherman's rib",5,"en","",0],
+["brioche[- ]knit(?:s|es)?","Patent rechts","brioche knit (brk)",5,"en","",0],
+["half[- ]fisherman'?s[- ]rib(?:s|es)?","Halbes Patent","half fisherman's rib",5,"en","",0],
+["English[- ]rib(?:s|es)?","Englisches Rippenmuster","English rib",5,"en","",0],
+["mosaic[- ]knitting(?:s|es)?","Mosaikstricken","mosaic knitting",5,"en","",0],
+["trinity[- ]stitch(?:s|es)?","Dreifaltigkeitsmuster","trinity stitch",5,"en","",0],
+["popcorn(?:s|es)?","Popcornmasche","popcorn",5,"en","",0],
+["yarnover[- ]lace(?:s|es)?","Spitzenmuster mit Umschlägen","yarnover lace",5,"en","",0],
+["feather[- ]and[- ]fan(?:s|es)?","Fächermuster","feather and fan",5,"en","",0],
+["old[- ]shale(?:s|es)?","Old Shale (Wellenmuster)","old shale",5,"en","",0],
+["fern[- ]lace(?:s|es)?","Farnmuster","fern lace",5,"en","",0],
+["lace[- ]chart(?:s|es)?","Lochmusterschrift","lace chart",5,"en","",0],
+["lifeline(?:s|es)?","Rettungsfaden","lifeline",5,"en","k",0],
+["shawlette(?:s|es)?","kleines Tuch","shawlette",5,"en","",0],
+["stole(?:s|es)?","Stola","stole",5,"en","",0],
+["infinity[- ]scarf(?:s|es)?","Loop-Schal","infinity scarf",5,"en","",0],
+["snood(?:s|es)?","Schlauchschal","snood",5,"en","",0],
+["beret(?:s|es)?","Baskenmütze","beret",5,"en","",0],
+["balaclava(?:s|es)?","Sturmhaube","balaclava",5,"en","",0],
+["mittens","Fäustlinge","mittens",5,"en","k",0],
+["fingerless[- ]gloves","fingerlose Handschuhe","fingerless gloves",5,"en","",0],
+["gloves","Handschuhe","gloves",5,"en","k",0],
+["socks","Socken","socks",5,"en","k",0],
+["slippers","Hausschuhe","slippers",5,"en","",0],
+["leg[- ]warmers","Beinstulpen","leg warmers",5,"en","",0],
+["vest(?:s|es)?","Weste","vest",5,"en","",0],
+["waistcoat(?:s|es)?","Weste","waistcoat",5,"uk","",0],
+["tank[- ]top(?:s|es)?","Top","tank top",5,"en","",0],
+["shrug(?:s|es)?","Bolero","shrug",5,"en","",0],
+["poncho(?:s|es)?","Poncho","poncho",5,"en","",0],
+["afghan(?:s|es)?","Decke/Überwurf","afghan",5,"en","",0],
+["throw(?:s|es)?","Überwurf","throw",5,"en","",0],
+["baby[- ]blanket(?:s|es)?","Babydecke","baby blanket",5,"en","",0],
+["dishcloth(?:s|es)?","Spüllappen","dishcloth",5,"en","",0],
+["washcloth(?:s|es)?","Waschlappen","washcloth",5,"en","",0],
+["amigurumi(?:s|es)?","Häkel-/Strickfiguren","amigurumi",5,"en","",0],
+["toy(?:s|es)?","Spielzeug","toy",5,"en","",0],
+["cable[- ]cross","Zopfkreuzung","cable cross",6,"en","",0],
+["cable[- ]front(?:s|es)?|CF","Zopf vorn","cable front (CF)",6,"en","",0],
+["cable[- ]back(?:s|es)?|CB","Zopf hinten","cable back (CB)",6,"en","",0],
+["T2F(?:s|es)?","Twist 2 vorn","T2F",6,"en","",0],
+["T2B(?:s|es)?","Twist 2 hinten","T2B",6,"en","",0],
+["left[- ]cross|LC","Linkskreuzung","left cross (LC)",6,"en","",0],
+["right[- ]cross|RC","Rechtskreuzung","right cross (RC)",6,"en","",0],
+["left[- ]purl[- ]cross|LPC","Linkskreuzung mit linker Masche","left purl cross (LPC)",6,"en","",0],
+["right[- ]purl[- ]cross|RPC","Rechtskreuzung mit linker Masche","right purl cross (RPC)",6,"en","",0],
+["twist(?:s|es)?","Verkreuzung","twist",6,"en","",0],
+["cable[- ]without[- ]cable[- ]needle(?:s|es)?","Zopf ohne Zopfnadel","cable without cable needle",6,"en","",0],
+["aran(?:s|es)?","Aran-Muster","aran",6,"en","",0],
+["Aran[- ]sweater(?:s|es)?","Aran-Pullover","Aran sweater",6,"en","",0],
+["braid(?:s|es)?","Zopf (geflochten)","braid",6,"en","",0],
+["lattice[- ]cable(?:s|es)?","Gitterzopf","lattice cable",6,"en","",0],
+["Celtic[- ]knot(?:s|es)?","Keltischer Knoten","Celtic knot",6,"en","",0],
+["crossed[- ]stitch(?:s|es)?","gekreuzte Masche","crossed stitch",6,"en","",0],
+["Fair[- ]Isle(?:s|es)?","Fair-Isle","Fair Isle",7,"en","",0],
+["Norwegian[- ]knitting(?:s|es)?","Norwegermuster","Norwegian knitting",7,"en","",0],
+["Icelandic[- ]lopapeysa(?:s|es)?","Lopapeysa","Icelandic lopapeysa",7,"en","",0],
+["Jacquard(?:s|es)?","Jacquard","Jacquard",7,"en","",0],
+["intarsia(?:s|es)?","Intarsia","intarsia",7,"en","",0],
+["float(?:s|es)?","Spannfaden","float",7,"en","k",0],
+["trapping[- ]floats","Spannfäden einbinden","trapping floats",7,"en","",0],
+["steeking(?:s|es)?","Steeken","steeking",7,"en","",0],
+["contrast[- ]colour(?:s|es)?","Kontrastfarbe","contrast colour (CC)",7,"en","",0],
+["two[- ]handed[- ]stranding(?:s|es)?","Zweihandtechnik","two-handed stranding",7,"en","",0],
+["continental[- ]knitting(?:s|es)?","Kontinentales Stricken","continental knitting",7,"en","",0],
+["English[- ]knitting(?:s|es)?","Englisches Stricken","English knitting",7,"en","",0],
+["throwing(?:s|es)?","Werfen","throwing",7,"en","",0],
+["picking(?:s|es)?","Pickend","picking",7,"en","",0],
+["Portuguese[- ]knitting(?:s|es)?","Portugiesisches Stricken","Portuguese knitting",7,"en","",0],
+["combination[- ]knitting(?:s|es)?","Kombinationsstricken","combination knitting",7,"en","",0],
+["Eastern[- ]uncrossed[- ]knitting(?:s|es)?","Östlich unverkreuztes Stricken","Eastern uncrossed knitting",7,"en","",0],
+["Norwegian[- ]purl(?:s|es)?","Norwegisches Links","Norwegian purl",7,"en","",0],
+["lever[- ]knitting(?:s|es)?","Hebelstricken","lever knitting",7,"en","",0],
+["colour[- ]dominance(?:s|es)?","Farbdominanz","colour dominance",7,"en","",0],
+["slip[- ]stitch[- ]colourwork(?:s|es)?","Farbwerk mit Hebemaschen","slip-stitch colourwork",7,"en","",0],
+["fade(?:s|es)?","Farbübergang","fade",7,"en","",0],
+["jogless[- ]join(?:s|es)?","Absatzloser Übergang","jogless join",7,"en","",0],
+["jogless[- ]stripes","Ringel ohne Absatz","jogless stripes",7,"en","",0],
+["helix[- ]knitting(?:s|es)?","Spiralstricken","helix knitting",7,"en","",0],
+["colour[- ]pooling(?:s|es)?","Farbpooling","colour pooling",7,"en","",0],
+["carry[- ]yarn[- ]up","Garn hochführen","carry yarn up",7,"en","",0],
+["I[- ]cord(?:s|es)?","Strickkordel","I-cord",8,"en","",0],
+["applied[- ]I[- ]cord(?:s|es)?","aufgenähte Strickkordel","applied I-cord",8,"en","",0],
+["idiot[- ]cord(?:s|es)?","I-Cord","idiot cord",8,"en","",0],
+["Magic[- ]loop(?:s|es)?","Magic Loop","Magic loop",8,"en","",0],
+["two[- ]circulars[- ]method(?:s|es)?","Zwei-Rundnadel-Methode","two circulars method",8,"en","",0],
+["steam[- ]blocking(?:s|es)?","Dampfspannen","steam blocking",8,"en","",0],
+["spray[- ]blocking(?:s|es)?","Sprühspannen","spray blocking",8,"en","",0],
+["needle[- ]felting(?:s|es)?","Nadelfilzen","needle felting",8,"en","",0],
+["tinking(?:s|es)?","Rückwärtsstricken","tinking",8,"en","k",0],
+["ripping[- ]back(?:s|es)?","Zurückribbeln","ripping back",8,"en","",0],
+["unravel(?:s|es)?","auftrennen","unravel",8,"en","",0],
+["dropped[- ]stitch(?:s|es)?","Fallmasche","dropped stitch",8,"en","",0],
+["ladder(?:s|es)?","Laufmasche","ladder",8,"en","",0],
+["laddering(?:s|es)?","Leiterbildung","laddering",8,"en","",0],
+["rowing[- ]out(?:s|es)?","Reihenstreifen","rowing out",8,"en","",0],
+["pilling(?:s|es)?","Pilling","pilling",8,"en","",0],
+["bleeding(?:s|es)?","Ausbluten","bleeding",8,"en","",0],
+["crocking(?:s|es)?","Abfärben","crocking",8,"en","",0],
+["fix[- ]a[- ]mistake(?:s|es)?","Fehler korrigieren","fix a mistake",8,"en","",0],
+["afterthought[- ]thumb(?:s|es)?","nachträglicher Daumen","afterthought thumb",8,"en","",0],
+["hem[- ]facing(?:s|es)?","Saumblende","hem facing",8,"en","",0],
+["rolled[- ]hem(?:s|es)?","Rollsaum","rolled hem",8,"en","",0],
+["bias[- ]knitting(?:s|es)?","Schrägstricken","bias knitting",8,"en","",0],
+["modular[- ]knitting(?:s|es)?","Modulstricken","modular knitting",8,"en","",0],
+["domino[- ]knitting(?:s|es)?","Dominostricken","domino knitting",8,"en","",0],
+["mitred[- ]square(?:s|es)?","Mitred Square/Gehrungsquadrat","mitred square",8,"en","",0],
+["mitered[- ]corner(?:s|es)?","Gehrungsecke","mitered corner",8,"en","",0],
+["slip[- ]stitch[- ]edging(?:s|es)?","Hebemaschenkante","slip stitch edging",8,"en","",0],
+["lifted[- ]stitch(?:s|es)?","angehobene Masche","lifted stitch",8,"en","",0],
+["tuck[- ]stitch(?:s|es)?","Hochmasche","tuck stitch",8,"en","",0],
+["drop[- ]stitch[- ]pattern(?:s|es)?","Fallmaschenmuster","drop stitch pattern",8,"en","",0],
+["sideways[- ]knitting(?:s|es)?","quer gestrickt","sideways knitting",8,"en","",0],
+["beaded[- ]knitting(?:s|es)?","Perlenstricken","beaded knitting",8,"en","",0],
+["bead(?:s|es)?","Perle","bead",8,"en","",0],
+["sequin(?:s|es)?","Pailletten","sequin",8,"en","",0],
+["knit[- ]in[- ]beads","Perlen einstricken","knit in beads",8,"en","",0],
+["embroidery[- ]on[- ]knitting(?:s|es)?","Sticken auf Gestricktem","embroidery on knitting",8,"en","",0],
+["applique(?:s|es)?","Applikation","applique",8,"en","",0],
+["pom[- ]pom[- ]maker(?:s|es)?","Bommelmaker","pom-pom maker",8,"en","",0],
+["twisted[- ]cord(?:s|es)?","gedrehte Kordel","twisted cord",8,"en","",0],
+["frog[- ]stitch(?:s|es)?","Frogstitch","frog stitch",8,"en","",0],
+["stranded(?:s|es)?","mehrfädig","stranded",8,"en","",0],
+["double[- ]knitting(?:s|es)?","Doppelstricken (Double-Knit)","double knitting",8,"en","",0],
+["double[- ]faced[- ]knitting(?:s|es)?","beidseitiges Stricken","double-faced knitting",8,"en","",0],
+["reversible[- ]knitting(?:s|es)?","beidseitig tragbar","reversible knitting",8,"en","",0],
+["machine[- ]knitting(?:s|es)?","Maschinenstricken","machine knitting",8,"en","",0],
+["knitting[- ]machine(?:s|es)?","Strickmaschine","knitting machine",8,"en","",0],
+["circular[- ]sock[- ]machine(?:s|es)?","Sockenstrickmaschine","circular sock machine",8,"en","",0],
+["knitting[- ]loom(?:s|es)?","Strickring/Strickrahmen","knitting loom",8,"en","",0],
+["spool[- ]knitting[- ]knitting(?:s|es)?|spool[- ]French[- ]knitting(?:s|es)?","Strickliesel","spool knitting/French knitting",8,"en","",0],
+["finger[- ]knitting(?:s|es)?","Fingerstricken","finger knitting",8,"en","",0],
+["arm[- ]knitting(?:s|es)?","Armstricken","arm knitting",8,"en","",0],
+["hand[- ]dyeing(?:s|es)?","Handfärben","hand dyeing",8,"en","",0],
+["tie[- ]dye[- ]knitting(?:s|es)?","Batik-Stricken","tie-dye knitting",8,"en","",0],
+["steel[- ]hook(?:s|es)?","Stahlhäkelnadel","steel hook",9,"en","h",0],
+["ergonomic[- ]hook(?:s|es)?","ergonomische Nadel","ergonomic hook",9,"en","h",0],
+["inline[- ]hook(?:s|es)?","Inline-Häkelnadel","inline hook",9,"en","h",0],
+["tapered[- ]hook(?:s|es)?","konische Häkelnadel","tapered hook",9,"en","h",0],
+["chain[- ]space(?:s|es)?","Luftmaschenbogen","chain space (ch-sp)",9,"en","h",0],
+["foundation[- ]chain(?:s|es)?","Anfangskette","foundation chain",9,"en","h",0],
+["starting[- ]chain(?:s|es)?","Anfangsluftmaschen","starting chain",9,"en","h",0],
+["turning[- ]chain(?:s|es)?","Wendeluftmasche","turning chain",9,"en","h",0],
+["turning[- ]chain[- ]counts[- ]as[- ]stitch(?:s|es)?","Wendeluftmasche zählt als Masche","turning chain counts as stitch",9,"en","h",0],
+["slip[- ]stitch(?:s|es)?","Kettmasche","slip stitch (sl st)",9,"us","h",0],
+["slip[- ]stitch(?:s|es)?","Kettmasche","slip stitch (ss)",9,"uk","h",0],
+["single[- ]crochet(?:s|es)?","feste Masche","single crochet (sc)",9,"us","h",0],
+["double[- ]crochet(?:s|es)?","feste Masche","double crochet (dc)",9,"uk","h",0],
+["half[- ]double[- ]crochet(?:s|es)?","halbes Stäbchen","half double crochet (hdc)",9,"us","h",0],
+["half[- ]treble[- ]crochet(?:s|es)?","halbes Stäbchen","half treble crochet (htr)",9,"uk","h",0],
+["double[- ]crochet(?:s|es)?","Stäbchen","double crochet (dc)",9,"us","h",0],
+["treble[- ]crochet(?:s|es)?","Stäbchen","treble crochet (tr)",9,"uk","h",0],
+["double[- ]treble(?:s|es)?","Doppelstäbchen","double treble (dtr)",9,"uk","h",0],
+["double[- ]treble(?:s|es)?","Dreifachstäbchen","double treble (dtr)",9,"us","h",0],
+["triple[- ]treble(?:s|es)?","Dreifachstäbchen","triple treble (trtr)",9,"uk","h",0],
+["quadruple[- ]treble(?:s|es)?","Vierfachstäbchen","quadruple treble",9,"en","h",0],
+["loop[- ]stitch(?:s|es)?","Schlingenmasche","loop stitch",9,"en","h",0],
+["adjustable[- ]ring(?:s|es)?","verstellbarer Ring","adjustable ring",9,"en","h",0],
+["finish[- ]off(?:s|es)?","abketten/Faden sichern","finish off",9,"uk","h",0],
+["work[- ]in[- ]spiral(?:s|es)?","spiralförmig arbeiten","work in spiral",9,"en","h",0],
+["tension[- ]square(?:s|es)?","Maschenprobe","tension square",9,"uk","h",0],
+["work[- ]into[- ]back[- ]loop[- ]only(?:s|es)?","nur ins hintere Maschenglied","work into back loop only (BLO)",9,"en","h",0],
+["work[- ]into[- ]front[- ]loop[- ]only(?:s|es)?","nur ins vordere Maschenglied","work into front loop only (FLO)",9,"en","h",0],
+["third[- ]loop(?:s|es)?","drittes Maschenglied","third loop",9,"en","h",0],
+["back[- ]bump(?:s|es)?","hintere Bumpmasche","back bump",9,"en","h",0],
+["front[- ]post(?:s|es)?|FP","Reliefmasche vorn","front post (FP)",9,"en","h",0],
+["back[- ]post(?:s|es)?|BP","Reliefmasche hinten","back post (BP)",9,"en","h",0],
+["front[- ]post[- ]double[- ]crochet(?:s|es)?","Reliefstäbchen vorn","front post double crochet (FPdc)",9,"en","h",0],
+["back[- ]post[- ]double[- ]crochet(?:s|es)?","Reliefstäbchen hinten","back post double crochet (BPdc)",9,"en","h",0],
+["raised[- ]stitch(?:s|es)?","Reliefmasche","raised stitch",9,"en","h",0],
+["popcorn[- ]stitch(?:s|es)?","Popcornmasche","popcorn stitch",9,"en","h",0],
+["shell[- ]stitch(?:s|es)?","Muschelmuster","shell stitch",9,"en","h",0],
+["fan[- ]stitch(?:s|es)?","Fächermuster","fan stitch",9,"en","h",0],
+["picot[- ]stitch(?:s|es)?","Picotmasche","picot stitch",9,"en","h",0],
+["bullion[- ]stitch(?:s|es)?","Bullion-Masche","bullion stitch",9,"en","h",0],
+["spike[- ]stitch(?:s|es)?","Spike-Masche (tief gestochene feste Masche)","spike stitch",9,"en","h",0],
+["linked[- ]stitch(?:s|es)?","verbundene Masche","linked stitch",9,"en","h",0],
+["linked[- ]double[- ]crochet(?:s|es)?","verbundenes Stäbchen","linked double crochet",9,"en","h",0],
+["extended[- ]single[- ]crochet(?:s|es)?","verlängerte feste Masche","extended single crochet",9,"en","h",0],
+["extended[- ]double[- ]crochet(?:s|es)?","verlängertes Stäbchen","extended double crochet",9,"en","h",0],
+["foundation[- ]single[- ]crochet(?:s|es)?","feste Maschen als Anschlag","foundation single crochet (fsc)",9,"en","h",0],
+["foundation[- ]double[- ]crochet(?:s|es)?","Stäbchen als Anschlag","foundation double crochet (fdc)",9,"en","h",0],
+["waistcoat[- ]stitch(?:s|es)?","Weste-Masche","waistcoat stitch",9,"en","h",0],
+["knit[- ]stitch[- ]crochet(?:s|es)?","Strickmasche (häkeln)","knit stitch crochet",9,"en","h",0],
+["center[- ]single[- ]crochet(?:s|es)?","mittlere feste Masche","center single crochet",9,"en","h",0],
+["moss[- ]stitch(?:s|es)?","Perlmuster (gehäkelt)","moss stitch (crochet)",9,"en","h",0],
+["granite[- ]stitch(?:s|es)?","Granitmuster","granite stitch",9,"en","h",0],
+["alpine[- ]stitch(?:s|es)?","Alpenstich","alpine stitch",9,"en","h",0],
+["trinity[- ]stitch(?:s|es)?","Trinity-Masche","trinity stitch (crochet)",9,"en","h",0],
+["bean[- ]stitch(?:s|es)?","Bohnenmasche","bean stitch",9,"en","h",0],
+["corner[- ]to[- ]corner[- ]crochet(?:s|es)?","Ecke-zu-Ecke-Häkeln","corner to corner crochet",9,"en","h",0],
+["granny[- ]stripe(?:s|es)?","Granny-Streifen","granny stripe",9,"en","h",0],
+["hexagon(?:s|es)?","Sechseck","hexagon",9,"en","h",0],
+["motif(?:s|es)?","Motiv","motif",9,"en","h",0],
+["flat[- ]slip[- ]stitch[- ]join(?:s|es)?","flache Verbindung","flat slip stitch join",9,"en","h",0],
+["whipstitch[- ]join(?:s|es)?","Überwendlich verbinden","whipstitch join",9,"en","h",0],
+["zipper[- ]join(?:s|es)?","Reißverschlussnaht","zipper join",9,"en","h",0],
+["mosaic[- ]crochet(?:s|es)?","Mosaikhäkeln","mosaic crochet",9,"en","h",0],
+["overlay[- ]crochet(?:s|es)?","Überlagerungshäkeln","overlay crochet",9,"en","h",0],
+["intarsia[- ]crochet(?:s|es)?","Intarsienhäkeln","intarsia crochet",9,"en","h",0],
+["colour[- ]changes","Farbwechsel","colour changes",9,"en","h",0],
+["carrying[- ]yarn(?:s|es)?","Garn mitführen","carrying yarn",9,"en","h",0],
+["changing[- ]colour(?:s|es)?","Farbwechsel","changing colour",9,"en","h",0],
+["Tunisian[- ]crochet(?:s|es)?","Tunesisch Häkeln","Tunisian crochet",9,"en","h",0],
+["afghan[- ]stitch(?:s|es)?","Tunesischer Stich","afghan stitch",9,"en","h",0],
+["Tunisian[- ]simple[- ]stitch(?:s|es)?","Einfacher tunesischer Stich","Tunisian simple stitch (Tss)",9,"en","h",0],
+["Tunisian[- ]knit[- ]stitch(?:s|es)?","Tunesische Strickmasche","Tunisian knit stitch (Tks)",9,"en","h",0],
+["Tunisian[- ]purl[- ]stitch(?:s|es)?","Tunesische Linksmasche","Tunisian purl stitch (Tps)",9,"en","h",0],
+["forward[- ]pass","Hinreihe (tunesisch)","forward pass",9,"en","h",0],
+["return[- ]pass","Rückreihe (tunesisch)","return pass",9,"en","h",0],
+["Tunisian[- ]hook(?:s|es)?","Tunesische Häkelnadel","Tunisian hook",9,"en","h",0],
+["cable[- ]hook(?:s|es)?","Kabelhäkelnadel","cable hook",9,"en","h",0],
+["Irish[- ]crochet(?:s|es)?","Irisch Häkeln","Irish crochet",9,"en","h",0],
+["broomstick[- ]lace(?:s|es)?","Besenstiellspitze","broomstick lace",9,"en","h",0],
+["hairpin[- ]lace(?:s|es)?","Gabelhäkelei","hairpin lace",9,"en","h",0],
+["thread[- ]crochet(?:s|es)?","Fadenhäkeln","thread crochet",9,"en","h",0],
+["doily(?:s|es)?","Deckchen","doily",9,"en","h",0],
+["lace[- ]crochet(?:s|es)?","Häkelspitze","lace crochet",9,"en","h",0],
+["freeform[- ]crochet(?:s|es)?","freies Häkeln","freeform crochet",9,"en","h",0],
+["cro[- ]hooking(?:s|es)?","Cro-Hook","cro-hooking",9,"en","h",0],
+["cro[- ]knit(?:s|es)?","Cro-Knit","cro-knit",9,"en","h",0],
+["crochet[- ]edging(?:s|es)?","Häkelkante","crochet edging",9,"en","h",0],
+["single[- ]crochet[- ]decrease(?:s|es)?","2 feste Maschen zusammen","single crochet decrease (sc2tog)",9,"en","h",0],
+["single[- ]crochet[- ]increase(?:s|es)?","feste Masche Zunahme","single crochet increase",9,"en","h",0],
+["2[- ]sc[- ]in[- ]same[- ]st","2 feste Maschen in eine Masche","2 sc in same st",9,"en","h",0],
+["turning[- ]ch","Wendeluftmasche","turning ch",9,"en","h",0],
+["rounds[- ]vs\\.[- ]rows","Runden vs. Reihen","rounds vs. rows",9,"en","h",0],
+["border[- ]round(?:s|es)?","Randrunde","border round",9,"en","h",0],
+["ch[- ]sp","Luftmaschenbogen","ch-sp",9,"en","h",0],
+["prev(?:s|es)?","vorherige","prev",9,"en","h",0],
+["sl[- ]st","Kettmasche","sl st",9,"en","h",0],
+["blo(?:s|es)?","hintere Maschenglieder","blo",9,"en","h",0],
+["flo(?:s|es)?","vordere Maschenglieder","flo",9,"en","h",0],
+["tch(?:s|es)?","Wendeluftmasche","tch",9,"en","h",0],
+["merino(?:s|es)?","Merino","merino",10,"en","",1],
+["baby[- ]alpaca(?:s|es)?","Baby-Alpaka","baby alpaca",10,"en","",1],
+["llama(?:s|es)?","Lama","llama",10,"en","",1],
+["yak(?:s|es)?","Yak","yak",10,"en","",1],
+["qiviut(?:s|es)?","Qiviut","qiviut",10,"en","",1],
+["angora(?:s|es)?","Angora","angora",10,"en","",1],
+["mohair(?:s|es)?","Mohair","mohair",10,"en","",1],
+["kid[- ]mohair(?:s|es)?","Kid-Mohair","kid mohair",10,"en","",1],
+["mercerised[- ]cotton(?:s|es)?","mercerisierte Baumwolle","mercerised cotton",10,"en","",1],
+["Tencel(?:s|es)?|lyocell(?:s|es)?","Tencel/Lyocell","Tencel/lyocell",10,"en","",1],
+["modal(?:s|es)?","Modal","modal",10,"en","",1],
+["polyester(?:s|es)?","Polyester","polyester",10,"en","",1],
+["microfibre(?:s|es)?","Mikrofaser","microfibre",10,"en","",1],
+["wool[- ]blend(?:s|es)?","Wollmischung","wool blend",10,"en","",1],
+["fibre[- ]content(?:s|es)?","Faserzusammensetzung","fibre content",10,"en","",1],
+["ply(?:s|es)?","Fädigkeit","ply",10,"en","",1],
+["single[- ]ply(?:s|es)?","einfädig","single-ply",10,"en","",1],
+["2[- ]ply(?:s|es)?","zweifädig","2-ply",10,"en","",1],
+["3[- ]ply(?:s|es)?","dreifädig","3-ply",10,"en","",1],
+["4[- ]ply(?:s|es)?","vierfädig","4-ply",10,"en","",1],
+["plied[- ]yarn(?:s|es)?","gezwirntes Garn","plied yarn",10,"en","",1],
+["singles","Einfachgarn","singles",10,"en","",1],
+["worsted[- ]spun(?:s|es)?","Kammgarn","worsted spun",10,"en","",1],
+["woollen[- ]spun(?:s|es)?","Streichgarn","woollen spun",10,"en","",1],
+["semi[- ]worsted(?:s|es)?","Halbkammgarn","semi-worsted",10,"en","",1],
+["chain[- ]plied(?:s|es)?","kettengezwirnt","chain-plied",10,"en","",1],
+["cabled[- ]yarn(?:s|es)?","Kabelgarn","cabled yarn",10,"en","",1],
+["chenille(?:s|es)?","Chenille","chenille",10,"en","",1],
+["eyelash[- ]yarn(?:s|es)?","Fransengarn","eyelash yarn",10,"en","",1],
+["ribbon[- ]yarn(?:s|es)?","Bändchengarn","ribbon yarn",10,"en","",1],
+["tape[- ]yarn(?:s|es)?","Bändchengarn","tape yarn",10,"en","",1],
+["t[- ]shirt[- ]yarn(?:s|es)?","Textilgarn","t-shirt yarn",10,"en","",1],
+["roving(?:s|es)?","Vorgarn","roving",10,"en","",1],
+["top(?:s|es)?","Kammzug","top",10,"en","",1],
+["sliver(?:s|es)?","Lunte","sliver",10,"en","",1],
+["pencil[- ]roving(?:s|es)?","Pencil Roving","pencil roving",10,"en","",1],
+["thick[- ]and[- ]thin(?:s|es)?","dick-dünn","thick and thin",10,"en","",1],
+["slub(?:s|es)?","Flammé","slub",10,"en","",1],
+["marl(?:s|es)?","Melange","marl",10,"en","",1],
+["heather(?:s|es)?","Meliert","heather",10,"en","",1],
+["semi[- ]solid(?:s|es)?","halbuni","semi-solid",10,"en","",1],
+["hand[- ]painted(?:s|es)?","handgefärbt","hand-painted",10,"en","",1],
+["kettle[- ]dyed(?:s|es)?","Kesselfärbung","kettle dyed",10,"en","",1],
+["dye[- ]lot(?:s|es)?","Färbepartie","dye lot",10,"en","",1],
+["colourway(?:s|es)?","Farbstellung","colourway",10,"en","",1],
+["cake(?:s|es)?","Cake","cake",10,"en","",1],
+["centre[- ]pull[- ]ball(?:s|es)?","Zugknäuel","centre-pull ball",10,"en","",1],
+["pull[- ]skein(?:s|es)?","Zugknäuel","pull skein",10,"en","",1],
+["yardage(?:s|es)?","Lauflänge","yardage",10,"en","",1],
+["metrage(?:s|es)?","Lauflänge","metrage",10,"en","",1],
+["meterage(?:s|es)?","Lauflänge","meterage",10,"en","",1],
+["grams","Gramm","grams (g)",10,"en","",1],
+["ounces","Unze","ounces (oz)",10,"en","",1],
+["yards","Yard","yards (yd)",10,"en","",1],
+["metres","Meter","metres (m)",10,"en","",1],
+["ball[- ]band(?:s|es)?","Banderole","ball band",10,"en","",1],
+["yarn[- ]label(?:s|es)?","Banderole","yarn label",10,"en","",1],
+["care[- ]symbols","Pflegesymbole","care symbols",10,"en","",1],
+["hand[- ]wash(?:s|es)?","Handwäsche","hand wash",10,"en","",1],
+["machine[- ]washable(?:s|es)?","maschinenwaschbar","machine washable",10,"en","",1],
+["lace[- ]weight(?:s|es)?","Spitzengarn","lace weight",10,"en","",1],
+["cobweb(?:s|es)?","Spinnwebe","cobweb",10,"en","",1],
+["sport[- ]weight(?:s|es)?","Sportgarn","sport weight",10,"en","",1],
+["light[- ]worsted(?:s|es)?","Light Worsted","light worsted",10,"en","",1],
+["worsted[- ]weight(?:s|es)?","Worsted","worsted weight",10,"en","",1],
+["aran[- ]weight(?:s|es)?","Aran","aran weight",10,"en","",1],
+["heavy[- ]worsted(?:s|es)?","Heavy Worsted","heavy worsted",10,"en","",1],
+["super[- ]chunky(?:s|es)?","Super Chunky","super chunky",10,"en","",1],
+["jumbo(?:s|es)?","Jumbo","jumbo",10,"en","",1],
+["roving[- ]weight(?:s|es)?","Vorgarn-Stärke","roving weight",10,"en","",1],
+["4[- ]ply(?:s|es)?","4-fach","4 ply",10,"uk","",1],
+["8[- ]ply(?:s|es)?","8-fach (DK)","8 ply",10,"uk","",1],
+["10[- ]ply(?:s|es)?","10-fach (Aran)","10 ply",10,"uk","",1],
+["12[- ]ply(?:s|es)?","12-fach (Chunky)","12 ply",10,"uk","",1],
+["14[- ]ply(?:s|es)?","14-fach","14 ply",10,"uk","",1],
+["CYC[- ]standard[- ]yarn[- ]weights","CYC-Garnstärken","CYC standard yarn weights",10,"en","",1],
+["yarn[- ]weight[- ]symbol(?:s|es)?","Garnstärkensymbol","yarn weight symbol",10,"en","",1],
+["substitute[- ]yarn(?:s|es)?","Garn ersetzen","substitute yarn",10,"en","",1],
+["stash[- ]busting(?:s|es)?","Vorrat verbrauchen","stash busting",10,"en","",1],
+["leftovers","Reste","leftovers",10,"en","",1],
+["mini[- ]skein(?:s|es)?","Mini-Strang","mini skein",10,"en","",1],
+["sock[- ]blank(?:s|es)?","Sockenrohling","sock blank",10,"en","",1],
+["dyeing(?:s|es)?","Färben","dyeing",10,"en","",1],
+["Kool[- ]Aid[- ]dyeing(?:s|es)?","Kool-Aid-Färben","Kool-Aid dyeing",10,"en","",1],
+["acid[- ]dye(?:s|es)?","Säurefarbstoff","acid dye",10,"en","",1],
+["natural[- ]dye(?:s|es)?","Naturfarbstoff","natural dye",10,"en","",1],
+["mordant(?:s|es)?","Beize","mordant",10,"en","",1],
+["spinning(?:s|es)?","Spinnen","spinning",10,"en","",1],
+["spindle(?:s|es)?","Spindel","spindle",10,"en","",1],
+["drop[- ]spindle(?:s|es)?","Handspindel","drop spindle",10,"en","",1],
+["spinning[- ]wheel(?:s|es)?","Spinnrad","spinning wheel",10,"en","",1],
+["carding(?:s|es)?","Kardieren","carding",10,"en","",1],
+["fleece(?:s|es)?","Vlies","fleece",10,"en","",1],
+["staple[- ]length(?:s|es)?","Stapellänge","staple length",10,"en","",1],
+["micron(?:s|es)?","Mikron","micron",10,"en","",1],
+["crimp(?:s|es)?","Kräuselung","crimp",10,"en","",1],
+["S[- ]twist(?:s|es)?","S-Drehung","S twist",10,"en","",1],
+["Z[- ]twist(?:s|es)?","Z-Drehung","Z twist",10,"en","",1],
+["work[- ]in[- ]progress","Projekt in Arbeit","work in progress (WIP)",11,"en","",1],
+["unfinished[- ]object(?:s|es)?","unfertiges Projekt","unfinished object (UFO)",11,"en","",1],
+["mystery[- ]KAL","Überraschungs-KAL","mystery KAL",11,"en","",1],
+["test[- ]knit(?:s|es)?","Teststricken","test knit",11,"en","",1],
+["test[- ]knitter(?:s|es)?","Teststricker","test knitter",11,"en","",1],
+["tech[- ]editor(?:s|es)?","technischer Redakteur","tech editor",11,"en","",1],
+["designer(?:s|es)?","Designer","designer",11,"en","",1],
+["pattern[- ]support(?:s|es)?","Anleitungssupport","pattern support",11,"en","",1],
+["errata(?:s|es)?","Korrekturen","errata",11,"en","",1],
+["Ravelry(?:s|es)?","Ravelry","Ravelry",11,"en","",1],
+["stitch[- ]pattern(?:s|es)?","Mustersatz","stitch pattern",11,"en","",1],
+["FOGO","Fo-Go (finished object)","FOGO",11,"en","",1],
+["second[- ]sock[- ]syndrome(?:s|es)?","Zweiter-Socken-Syndrom","second sock syndrome",11,"en","",1],
+["sweater[- ]curse(?:s|es)?","Pulloverfluch","sweater curse",11,"en","",1],
+["startitis","Neuanfangs-Syndrom","startitis",11,"en","",1],
+["second[- ]sock(?:s|es)?","Zweitsocken","second-sock",11,"en","",1],
+["knit[- ]night(?:s|es)?","Strickabend","knit night",11,"en","",1],
+["LYS|local[- ]yarn[- ]store(?:s|es)?","lokales Wollgeschäft","LYS (local yarn store)",11,"en","",1],
+["SABLE|stash[- ]accumulation[- ]beyond[- ]life[- ]expectancy(?:s|es)?","Garnvorrat","SABLE (stash accumulation beyond life expectancy)",11,"en","",1],
+["SEX|stash[- ]enhancement[- ]expedition(?:s|es)?","Wolleinkauf","SEX (stash enhancement expedition)",11,"en","",1],
+["frogged(?:s|es)?","aufgeribbelt","frogged",11,"en","",1],
+["yarn[- ]barf(?:s|es)?","Wollsalat","yarn barf",11,"en","",1],
+["yarn[- ]vomit(?:s|es)?","Wollsalat","yarn vomit",11,"en","",1],
+["yarn[- ]harlot(?:s|es)?","Wollnärrin","yarn harlot",11,"en","",1],
+["sheepy(?:s|es)?","Schaf-Fan","sheepy",11,"en","",1],
+["yarn[- ]diet(?:s|es)?","Garnverzicht","yarn diet",11,"en","",1],
+["knit[- ]in[- ]public(?:s|es)?|KIP","Stricken in der Öffentlichkeit","knit-in-public (KIP)",11,"en","",1],
+["cast[- ]on[- ]party(?:s|es)?","Anschlagparty","cast-on party",11,"en","",1],
+["bind[- ]off[- ]party(?:s|es)?","Abkettparty","bind-off party",11,"en","",1],
+["gift[- ]knitting(?:s|es)?","Geschenkstricken","gift knitting",11,"en","",1],
+["charity[- ]knitting(?:s|es)?","Spendenstricken","charity knitting",11,"en","",1],
+["knitting[- ]bag(?:s|es)?","Strickbeutel","knitting bag",11,"en","",1],
+["tool[- ]kit(?:s|es)?","Werkzeugset","tool kit",11,"en","",1],
+["knitting[- ]needle[- ]gauge(?:s|es)?","Nadelmaß","knitting needle gauge",11,"en","",1],
+["knitting[- ]belt(?:s|es)?","Strickgürtel","knitting belt",11,"en","",1],
+["knitting[- ]sheath(?:s|es)?","Strickscheide","knitting sheath",11,"en","",1],
+["knitting[- ]nancy(?:s|es)?","Strickliesel","knitting nancy",11,"en","",1],
+["tatting(?:s|es)?","Occhi","tatting",11,"en","",1],
+["macramé","Makramee","macramé",11,"en","",1],
+["punch[- ]needle(?:s|es)?","Stanznadel","punch needle",11,"en","",1],
+["cross[- ]stitch(?:s|es)?","Kreuzstich","cross stitch",11,"en","",1],
+["embroidery(?:s|es)?","Sticken","embroidery",11,"en","",1],
+["Sashiko(?:s|es)?","Sashiko","Sashiko",11,"en","",1],
+["weaving(?:s|es)?","Weben","weaving",11,"en","",1],
+["tapestry(?:s|es)?","Gobelin","tapestry",11,"en","",1],
+["nålebinding(?:s|es)?","Nadelbindung","nålebinding",11,"en","",1],
+["sprang(?:s|es)?","Sprang","sprang",11,"en","",1],
+["lucet(?:s|es)?","Lucet","lucet",11,"en","",1],
+["bobbin[- ]lace(?:s|es)?","Klöppeln","bobbin lace",11,"en","",1],
+["macrame(?:s|es)?","Makramee","macrame",11,"en","",1],
+["temperature[- ]blanket(?:s|es)?","Temperaturdecke","temperature blanket",11,"en","",1],
+["mindful[- ]knitting(?:s|es)?","Achtsames Stricken","mindful knitting",11,"en","",1],
+["gauge:[- ]sts[- ]per[- ]4[- ]inches","Maschen pro 10 cm","gauge: sts per 4 inches",12,"en","",1],
+["gauge:[- ]sts[- ]per[- ]10[- ]cm","Maschen pro 10 cm","gauge: sts per 10 cm",12,"en","",1],
+["rows[- ]per[- ]inch(?:s|es)?","Reihen pro Zoll","rows per inch",12,"en","",1],
+["inch(?:s|es)?|in,[- ]\"","Zoll","inch (in, \")",12,"en","",1],
+["centimetre(?:s|es)?","Zentimeter","centimetre (cm)",12,"en","",1],
+["millimetre(?:s|es)?","Millimeter","millimetre (mm)",12,"en","",1],
+["US[- ]needle[- ]size(?:s|es)?","US-Nadelgröße","US needle size",12,"en","",1],
+["UK[- ]needle[- ]size(?:s|es)?","UK-Nadelgröße","UK needle size",12,"en","",1],
+["metric[- ]needle[- ]size(?:s|es)?","metrische Nadelgröße","metric needle size",12,"en","",1],
+["hook[- ]size[- ]letter(?:s|es)?|US","Häkelnadel Buchstabe (US)","hook size letter (US)",12,"en","",1],
+["hook[- ]size[- ]number(?:s|es)?","alte UK-Häkelnadelnummer","hook size number (UK old)",12,"en","",1],
+["circumference(?:s|es)?","Umfang","circumference",12,"en","",1],
+["length(?:s|es)?","Länge","length",12,"en","",1],
+["width(?:s|es)?","Breite","width",12,"en","",1],
+["height(?:s|es)?","Höhe","height",12,"en","",1],
+["head[- ]circumference(?:s|es)?","Kopfumfang","head circumference",12,"en","",1],
+["sleeve[- ]length(?:s|es)?","Ärmellänge","sleeve length",12,"en","",1],
+["upper[- ]arm(?:s|es)?","Oberarm","upper arm",12,"en","",1],
+["wrist(?:s|es)?","Handgelenk","wrist",12,"en","",1],
+["bicep(?:s|es)?","Bizeps","bicep",12,"en","",1],
+["cross[- ]back(?:s|es)?","Schulterbreite","cross back",12,"en","",1],
+["depth[- ]of[- ]armhole(?:s|es)?","Armlochtiefe","depth of armhole",12,"en","",1],
+["body[- ]length(?:s|es)?","Körperlänge","body length",12,"en","",1],
+["neck[- ]depth(?:s|es)?","Halstiefe","neck depth",12,"en","",1],
+["cast[- ]on[- ]edge(?:s|es)?","Anschlagskante","cast-on edge",12,"en","",1],
+["finished[- ]size(?:s|es)?","Fertige Größe","finished size",12,"en","",1],
+["XS","XS","XS",12,"en","",1],
+["S","S","S",12,"en","",1],
+["M","M","M",12,"en","",1],
+["L","L","L",12,"en","",1],
+["XL","XL","XL",12,"en","",1],
+["sizes[- ]in[- ]brackets","Größen in Klammern","sizes in brackets",12,"en","",1],
+["numbers[- ]in[- ]parentheses","Zahlen in Klammern","numbers in parentheses",12,"en","",1],
+["skill[- ]level(?:s|es)?","Schwierigkeitsgrad","skill level",12,"en","",1],
+["beginner(?:s|es)?","Anfänger","beginner",12,"en","",1],
+["easy(?:s|es)?","Einfach","easy",12,"en","",1],
+["intermediate(?:s|es)?","Fortgeschritten","intermediate",12,"en","",1],
+["experienced(?:s|es)?","Erfahren","experienced",12,"en","",1],
+["advanced(?:s|es)?","Fortgeschritten","advanced",12,"en","",1],
+["abbreviations","Abkürzungen","abbreviations",13,"en","",1],
+["special[- ]abbreviations","Spezielle Abkürzungen","special abbreviations",13,"en","",1],
+["notes","Hinweise","notes",13,"en","",1],
+["materials","Material","materials",13,"en","",1],
+["yardage[- ]required(?:s|es)?","Garnbedarf","yardage required",13,"en","",1],
+["supplies","Zubehör","supplies",13,"en","",1],
+["construction(?:s|es)?","Aufbau","construction",13,"en","",1],
+["instructions","Anleitung","instructions",13,"en","",1],
+["finishing(?:s|es)?","Fertigstellung","finishing",13,"en","",1],
+["assembly(?:s|es)?","Zusammenbau","assembly",13,"en","",1],
+["sizing(?:s|es)?","Größen","sizing",13,"en","",1],
+["techniques","Techniken","techniques",13,"en","",1],
+["stitch[- ]guide(?:s|es)?","Maschenführer","stitch guide",13,"en","",1],
+["difficulty(?:s|es)?","Schwierigkeit","difficulty",13,"en","",1],
+["sample(?:s|es)?","Muster","sample",13,"en","",1],
+["model(?:s|es)?","Modell","model",13,"en","",1],
+["photo[- ]tutorial(?:s|es)?","Foto-Tutorial","photo tutorial",13,"en","",1],
+["video[- ]tutorial(?:s|es)?","Video-Tutorial","video tutorial",13,"en","",1],
+["step[- ]by[- ]step(?:s|es)?","Schritt für Schritt","step-by-step",13,"en","",1],
+["tip(?:s|es)?","Tipp","tip",13,"en","",1],
+["caution(?:s|es)?","Vorsicht","caution",13,"en","",1],
+["optional(?:s|es)?","optional","optional",13,"en","",1],
+["around(?:s|es)?","rundherum","around",13,"en","",1],
+["into(?:s|es)?","in","into",13,"en","",1],
+["from(?:s|es)?","von","from",13,"en","",1],
+["bottom(?:s|es)?","unten","bottom",13,"en","",1],
+["inside(?:s|es)?","innen","inside",13,"en","",1],
+["outside(?:s|es)?","außen","outside",13,"en","",1],
+["beginning[- ]of[- ]row(?:s|es)?","Reihenbeginn","beginning of row",13,"en","",1],
+["odd[- ]rows","ungerade Reihen","odd rows",13,"en","",1],
+["even[- ]rows","gerade Reihen","even rows",13,"en","",1],
+["every[- ]other[- ]row(?:s|es)?","jede zweite Reihe","every other row",13,"en","",1],
+["twice(?:s|es)?","zweimal","twice",13,"en","",1],
+["times","mal","times",13,"en","",1],
+["each(?:s|es)?","jeweils","each",13,"en","",1],
+["rest(?:s|es)?","Rest","rest",13,"en","",1],
+["equal(?:s|es)?","gleich","equal",13,"en","",1],
+["spaced(?:s|es)?","verteilt","spaced",13,"en","",1],
+["cm","cm","cm",13,"en","",1]
+];
+const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Abschnitt: "+SECN[x]+")",t,c,w,SECCAT[x],1]),
 
 // ---- Stricken EN ----
 ["k(\\d*)tog tbl",m=>`${m[1]||2} M re verschränkt zusammenstr.`,"k2tog tbl","Rechts verschränkt zusammenstricken","en"],
@@ -1192,6 +1842,53 @@ const V=[...GEN,
 ["thumb ?holes?|thumb opening","Daumenloch","thumbhole","Öffnung für den Daumen","en"],
 ["(\\d+) (?:sts?|stitches) and (\\d+) (?:rows?|rnds?|rounds?) (?:=|to|over|in) (\\d+) ?(cm|in(?:ches)?)",m=>`${m[1]} M und ${m[2]} R auf ${m[3]} ${m[4]==="cm"?"cm":"Zoll"}`,"n sts and n rows = 10 cm","Maschenprobe-Angabe: Maschen und Reihen auf 10 cm bzw. 4 Zoll","en"],
 ["pin(?:ned)? out","feststecken (Spannen)","pin out","Beim Spannen mit Nadeln feststecken","en"],
+// ===== v5.6: weitere Strickbegriffe =====
+["shingle(?: stitch| pattern)?","Schindelmuster (Shingle Stitch)","shingle stitch","Beidseitig gleich aussehendes Strukturmuster mit Karo-Optik (Rapport 10 + 5 Maschen)","en","k"],
+["staggered slip stitch","versetztes Hebemaschenmuster","staggered slip stitch","Hebemaschen, in jeder Reihe versetzt","en","k"],
+["trellis(?: double)?(?: slip)?(?: stitch)?","Gittermuster (Trellis)","trellis stitch","Gitterartiges Muster, häufig mit Hebemaschen","en","k"],
+["zig ?zag(?: slip)?(?: stitch)?","Zickzack-Hebemaschenmuster","zigzag slip stitch","Zickzack aus Hebemaschen","en","k"],
+["woven stitch","Webmuster (Hebemaschen)","woven stitch","Hebemaschenmuster mit Webstoff-Optik","en","k"],
+["heel stitch","Fersenmuster (Hebemaschenmuster)","heel stitch","Dichtes Hebemaschenmuster, oft für Fersen","en","k"],
+["mistake (?:stitch|rib)","Mistake Rib (unregelmäßige Rippe)","mistake rib","Rippenmuster mit versetzter Struktur","en","k"],
+["lattice(?: stitch)?","Gittermuster (Lattice)","lattice stitch","Gittermuster aus gekreuzten Maschen","en","k"],
+["hurdle(?: stitch)?","Hürdenmuster","hurdle stitch","Blockmuster aus rechten und linken Maschen","en","k"],
+["garter rib","Kraus-Rippenmuster","garter rib","Rippenmuster aus kraus rechts und glatt","en","k"],
+["bramble(?: stitch)?|blackberry(?: stitch)?","Brombeermuster","bramble stitch","Noppenartiges Strukturmuster (Brombeere)","en","k"],
+["berry(?: stitch)?|bobble stitch","Beerenmuster (Noppenmuster)","berry stitch","Noppenmuster mit kleinen Beeren","en","k"],
+["cat'?s paw","Katzenpfoten-Lochmuster","cat's paw","Lochmuster in Pfotenform","en","k"],
+["fern(?: lace| stitch)?","Farn-Lochmuster","fern stitch","Farnblatt-Lochmuster","en","k"],
+["leaf(?: lace| stitch)?|leaves","Blattmuster","leaf stitch","Blattförmiges Muster","en","k"],
+["daisy(?: stitch)?","Gänseblümchenmuster","daisy stitch (stricken)","Blümchenmuster","en","k"],
+["wheat ?ear(?: stitch)?","Ährenmuster","wheat ear stitch","Ährenförmiges Muster","en","k"],
+["herringbone(?: stitch| pattern)?","Fischgrätmuster","herringbone (stricken)","Fischgrätmuster","en","k"],
+["houndstooth","Hahnentrittmuster","houndstooth","Klassisches Zweifarben-Muster","en","k"],
+["argyle","Argyle-Muster (Rautenmuster)","argyle","Rautenmuster in mehreren Farben","en","k"],
+["honeycomb cable","Wabenzopf","honeycomb cable","Zopf in Wabenoptik","en","k"],
+["braided cable|braid cable","Flechtzopf","braided cable","Geflochtener Zopf","en","k"],
+["rope cable","Seilzopf","rope cable","Dicker, gedrehter Zopf","en","k"],
+["diamond cable","Rautenzopf","diamond cable","Zopf in Rautenform","en","k"],
+["mock cable","falscher Zopf (Mock Cable)","mock cable","Zopfoptik ohne Hilfsnadel","en","k"],
+["travell?ing stitch(?:es)?","wandernde Maschen","traveling stitches","Maschen, die sich diagonal verschieben","en","k"],
+["twisted stitch(?:es)?","verschränkte Maschen","twisted stitches","Im hinteren Maschenglied gestrickt, ergibt Reliefwirkung","en","k"],
+["lace panel","Lochmusterstreifen","lace panel","Streifen mit Lochmuster","en","k"],
+["eyelet row","Lochreihe","eyelet row","Reihe mit Umschlägen und Abnahmen","en","k"],
+["fagg?oting","Fagott-Muster (Lochreihe)","faggoting","Lochreihe aus Umschlag und Abnahme","en","k"],
+["openwork|ajour","durchbrochene Arbeit (Ajourmuster)","openwork","Durchbrochenes Lochmuster","en","k"],
+["wales?","Maschenstäbchen (senkrechte Maschenreihe)","wale","Senkrechte Reihe von Maschen","en","k"],
+["courses?","Maschenreihe (waagerecht)","course","Waagerechte Maschenreihe","en","k"],
+["fulling|fulled|felting|felted","walken bzw. filzen","fulling","Gestricktes absichtlich einlaufen lassen","en"],
+["superwash","Superwash (maschinenwaschbar)","superwash","Waschmaschinenfeste Wolle","en"],
+["positive ease","positive Zugabe (weit)","positive ease","Fertigmaß größer als Körpermaß","en"],
+["negative ease","negative Zugabe (eng anliegend)","negative ease","Fertigmaß kleiner als Körpermaß","en"],
+["ease","Zugabe (Bequemlichkeitsweite)","ease","Unterschied zwischen Körper- und Fertigmaß","en"],
+["seam allowance","Nahtzugabe","seam allowance","Zusätzliche Breite für die Naht","en"],
+["circular knitting|knitting in the round","Rundstricken","circular knitting","Stricken ohne Naht im Kreis","en","k"],
+["mult\\.?","Vielfaches","mult","Maschenzahl teilbar durch n","en"],
+["stitch count","Maschenzahl","stitch count","Anzahl der Maschen","en"],
+["row count","Reihenzahl","row count","Anzahl der Reihen","en"],
+["point de m[ûu]re|point m[ûu]re","Brombeermuster","point de mûre","Noppenartiges Strukturmuster (Brombeere)","fr","k"],
+["point de feuilles?|motif de feuilles?","Blattmuster","point de feuilles","Blattförmiges Muster","fr","k"],
+["point de foug[èe]re","Farn-Lochmuster","point de fougère","Farnblatt-Lochmuster","fr","k"],
 // ---- Häkeln EN ----
 ["(?:yo|yoh|yrh)(?: and|,)? (?:pull|draw)(?: it)? through (?:all |both |the )?(?:(\\d+) )?loops?(?: on (?:the )?hook)?",m=>`Umschlag, durch ${m[1]?m[1]+" ":"alle "}Schlingen auf der Nadel ziehen`,"yo, pull through n loops","Abmaschen: Umschlag, dann durch die Schlingen ziehen","en","h"],
 ["(?:pull|draw) through (?:all |both |the )?(?:(\\d+) )?loops?(?: on (?:the )?hook)?",m=>`durch ${m[1]?m[1]+" ":"alle "}Schlingen auf der Nadel ziehen`,"pull through n loops","Abmaschen: durch die Schlingen ziehen","en","h"],
@@ -1391,7 +2088,7 @@ const V=[...GEN,
 ["tb|triple bride","Dreifach-Stb","tb","Dreifaches Stäbchen","fr"],
 ["b|bride","Stb","b","Bride = Stäbchen","fr"],
 ["cercle magique|anneau magique","Fadenring","anneau magique","Magic Ring","fr"],
-].map(([p,d,g,e,t,c0,wk])=>{try{return{re:new RegExp("(?:"+fold(p).replace(/ (?!\?)/g,"\\s+")+")(?![\\p{L}\\d])","iuy"),d,g,e,t,c0,wk,len:p.length}}catch(err){console.warn("Glossar-Muster fehlerhaft:",p);return null}}).filter(Boolean)
+].map(([p,d,g,e,t,c0,wk,cat,prio])=>{try{return{cat,prio,re:new RegExp("(?:"+fold(p).replace(/ (?!\?)/g,"\\s+")+")(?![\\p{L}\\d])","iuy"),d,g,e,t,c0,wk,len:p.length}}catch(err){console.warn("Glossar-Muster fehlerhaft:",p);return null}}).filter(Boolean)
  .sort((a,b)=>b.len-a.len);
 const KS=new Set(["k2tog tbl","p2tog tbl","k2tog","p2tog","k1tbl","p1tbl","tbl","ssk","sk2p","s2kp / cdd","sl","sl st (stricken)","psso","sl1, k1, psso","sl1, k2tog, psso","p2sso","kfb","m1l","m1r","m1","c4f","c4b","st st","garter","wyif","wyib","cn","k2","p2","k","p","knitwise","purlwise","n m ens (env.)","n m ens","sjs","sjd","m.e / end.","m.env / env.","point mousse","jersey","glisser"]);
 const HS=new Set(["sc2tog","ch 4","ch","sl st","sl st to first sc","sc","hdc / htr","dtr","dc","tr","mr","blo","flo","ch-sp","t-ch","in ring","ml 4","ml","mc","ms","mi-b","db","tb","b","anneau magique","magic loop","miss","into 2nd ch from hook","in back loop only of every st"]);
@@ -1432,7 +2129,7 @@ function tr(text,lang,used,cr,stt){
       if(!ok(e,lang,cr))continue;
       e.re.lastIndex=i;
       const m=e.re.exec(ft);
-      if(m&&(!hit||m[0].length>hit.m[0].length||(m[0].length===hit.m[0].length&&(e.c===cr?1:0)>(hit.e.c===cr?1:0))))hit={e,m};
+      if(m&&(!hit||m[0].length>hit.m[0].length||(m[0].length===hit.m[0].length&&((e.prio||0)>(hit.e.prio||0)||((e.prio||0)===(hit.e.prio||0)&&(e.c===cr?1:0)>(hit.e.c===cr?1:0))))))hit={e,m};
     }
     if(hit){
       const de=typeof hit.e.d==="function"?hit.e.d(hit.m,lang):hit.e.d;
@@ -1614,7 +2311,7 @@ $("ri").onclick=async()=>{
 const KEY="maschen4";let zc=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify({t:$("in").value,c:zc,d:[...$("out").children].map(li=>+li.classList.contains("done"))}))}catch{}}
 function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur")}
-function setC(n){zc=Math.max(0,n);$("cv").textContent=zc;save()}
+function setC(n){zc=Math.max(0,n);$("cv").textContent=zc;updCm();save()}
 $("cplus").onclick=()=>setC(zc+1);$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>setC(0);
 $("rk").onclick=()=>{[...$("out").children].forEach(li=>{li.classList.remove("done");li.firstChild.checked=false});updCur();save()};
 $("in").oninput=()=>{save();if($("in").value.trim())$("un").classList.add("hide")};
@@ -1766,7 +2463,7 @@ $("nt").innerHTML="<tr><th>mm</th><th>US</th><th>UK</th></tr>"+NT.map(r=>`<tr><t
 
 // Glossar
 const CATS=["Maschen und Stiche","Zu- und Abnahmen","Anschlag, Abketten und Auffassen","Zöpfe und Kreuzungen","Muster und Techniken","Anweisungen (Reihen, Wiederholen)","Garn und Farbe","Material und Zubehör","Kleidungsteile und Maße","Fertigstellen und Nähen","Zahlen und Wörter"];
-const GROUPCAT={"Allgemeines Wort":"Zahlen und Wörter","Allgemeines Wort / Amigurumi-Teil":"Kleidungsteile und Maße","Teil des Kleidungsstücks / Maß":"Kleidungsteile und Maße","Teil des Kleidungsstücks":"Kleidungsteile und Maße","Teil des Kleidungsstücks / Zubehör":"Kleidungsteile und Maße","Material / Zubehör":"Material und Zubehör","Zusammennähen / Fertigstellen":"Fertigstellen und Nähen"};
+const GROUPCAT={"Allgemeines Wort":"Zahlen und Wörter","Allgemeines Wort / Amigurumi-Teil":"Kleidungsteile und Maße","Teil des Kleidungsstücks / Maß":"Kleidungsteile und Maße","Teil des Kleidungsstücks":"Kleidungsteile und Maße","Teil des Kleidungsstücks / Zubehör":"Kleidungsteile und Maße","Material / Zubehör":"Material und Zubehör","Zusammennähen / Fertigstellen":"Fertigstellen und Nähen","Garn / Material":"Garn und Farbe","Community-Begriff":"Zahlen und Wörter"};
 const CATRULES=[
  [CATS[4],/tunesisch|vorwärtspass|rückwärtspass/i],
  [CATS[2],/anschlag|abkett|kitchener|i-cord|provisor|auffass|maschenstich \(/i],
@@ -1794,11 +2491,12 @@ const isAbbr=e=>{if(e.wk)return false;const g=e.g,w=g.split(/\s*\/\s*|\s+/)[0].t
   if(/\([a-z]{1,5}\)$/i.test(g)||ABBR_SET.has(w))return true;
   if(/^[a-z]+-?\d+[a-z]*$/i.test(w)||/&/.test(w)||/[a-z]\./i.test(w))return true;
   return w.length<=3&&/^[a-zà-ÿ]+$/i.test(w)};
-const ALL=(()=>{const seen=new Set(),o=[];
-  for(const e of V){const k=e.g+"|"+(e.t||"");if(seen.has(k))continue;seen.add(k);
+const ALL=(()=>{const best=new Map(),o=[];
+  for(const e of V){const k=e.g+"|"+(e.t||"");const old=best.get(k);if(!old||(e.prio||0)>(old.prio||0))best.set(k,e)}
+  for(const [k,e] of best){
     let de=e.d;
     if(typeof de==="function"){e.re.lastIndex=0;const m=e.re.exec(fold(e.g))||[e.g,"n","n","n"];de=e.d(m,e.t==="uk"?"uk":"us")}
-    o.push({k,c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="nl"?"NL":e.t==="uk"?"UK":e.t==="us"?"US":"EN",cat:catOf(e,de),basic:BASIC.has(e.g),abbr:isAbbr(e)})}
+    o.push({k,c:e.c,orig:e.g,de,e:e.e,l:e.t==="fr"?"FR":e.t==="nl"?"NL":e.t==="uk"?"UK":e.t==="us"?"US":"EN",cat:e.cat||catOf(e,de),basic:BASIC.has(e.g),abbr:isAbbr(e)})}
   return o})();
 const ALLMAP=new Map(ALL.map(r=>[r.k,r]));
 const nz=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -1927,8 +2625,8 @@ const sizeInfo=mm=>{const r=NT.find(x=>x[0]===mm);return r?[r[1]!=="–"?"US "+r
 
 // Allgemeiner Katalog: speichern, ändern, zweistufig löschen
 function Catalog(o){
-  let items=loadList(o.key),editId=null;
-  const api={all:()=>items,draw};
+  let items=loadList(o.key).map(x=>({...x,tags:x.tags||(x.where?[x.where]:[])})),editId=null;
+  const api={all:()=>items,draw,update(fn){items=items.map(fn);saveList(o.key,items);draw()}};
   function draw(){o.list.innerHTML=o.html(items);o.after&&o.after(items)}
   function reset(){editId=null;o.clear();o.save.textContent="Hinzufügen";o.cancel.classList.add("hide");o.status.textContent=""}
   o.save.onclick=()=>{
@@ -1951,35 +2649,82 @@ function Catalog(o){
 }
 const btns=id=>`<span class="nd-b"><button type="button" class="ghost" data-a="edit" data-id="${id}">Ändern</button><button type="button" class="ghost" data-a="del" data-id="${id}">Löschen</button></span>`;
 
+// Orte (Etiketten)
+const TAGCOL=[["#fbe9ef","#8a2f52"],["#e9e0f7","#5f4392"],["#dcefe4","#2f6b4d"],["#fde8dc","#9a4a1f"],["#e0eefb","#25588a"],["#fff3cc","#7a5b00"]];
+const tagStyle=t=>{let h=0;for(const c of nz(t))h=(h*31+c.charCodeAt(0))>>>0;const c=TAGCOL[h%TAGCOL.length];return `background:${c[0]};color:${c[1]}`};
+const tagChips=a=>(a&&a.length)?`<div class="tags">${a.map(t=>`<span class="chip" style="${tagStyle(t)}">${esc(t)}</span>`).join("")}</div>`:"";
+const TF={n:"",s:""};
+const dedupe=a=>{const seen=new Set();return a.filter(t=>{const k=nz(t);if(seen.has(k))return false;seen.add(k);return true})};
+const byDe=(a,b)=>a.localeCompare(b,"de");
+let needles,supplies,needTags,supTags,ren="";
+const allTags=()=>dedupe([...(needles?needles.all():[]),...(supplies?supplies.all():[])].flatMap(x=>x.tags||[])).sort(byDe);
+function renderTagBar(p,items){
+  const el=$(p+"-tagbar"),tags=dedupe(items.flatMap(x=>x.tags||[])).sort(byDe);
+  if(TF[p]&&!tags.includes(TF[p]))TF[p]="";
+  el.innerHTML=tags.length?`<span class="hint" style="margin:0 6px 0 0">Ort:</span><button type="button" class="chip all${TF[p]?"":" on"}" data-t="">Alle</button>`+tags.map(t=>`<button type="button" class="chip${TF[p]===t?" on":""}" data-t="${esc(t)}" style="${tagStyle(t)}">${esc(t)} (${items.filter(x=>(x.tags||[]).includes(t)).length})</button>`).join(""):"";
+}
+function TagBox(p){
+  let sel=[];const selEl=$(p+"-sel"),inp=$(p+"-in"),sug=$(p+"-sug");
+  function draw(){
+    selEl.innerHTML=sel.map(t=>`<span class="chip" style="${tagStyle(t)}">${esc(t)}<button type="button" data-t="${esc(t)}" aria-label="${esc(t)} entfernen">×</button></span>`).join("")||'<span class="hint" style="margin:0">Noch kein Ort gewählt</span>';
+    const rest=allTags().filter(t=>!sel.includes(t));
+    sug.innerHTML=rest.length?`<span class="hint" style="margin:0 6px 0 0">Schon benutzt:</span>`+rest.map(t=>`<button type="button" class="chip" data-t="${esc(t)}" style="${tagStyle(t)}">+ ${esc(t)}</button>`).join(""):"";
+  }
+  function add(t){
+    t=t.trim().replace(/\s+/g," ").slice(0,30);if(!t)return;
+    if(!sel.some(x=>nz(x)===nz(t)))sel.push(allTags().find(x=>nz(x)===nz(t))||t);
+    inp.value="";draw();
+  }
+  $(p+"-add").onclick=()=>add(inp.value);
+  inp.onkeydown=e=>{if(e.key==="Enter"||e.key===","){e.preventDefault();add(inp.value)}};
+  selEl.onclick=e=>{const b=e.target.closest("button[data-t]");if(b){sel=sel.filter(x=>x!==b.dataset.t);draw()}};
+  sug.onclick=e=>{const b=e.target.closest("button[data-t]");if(b)add(b.dataset.t)};
+  draw();
+  return{get:()=>{if(inp.value.trim())add(inp.value);return[...sel]},set:a=>{sel=[...(a||[])];inp.value="";draw()},redraw:draw};
+}
+function renderOrte(){
+  if(!needles||!supplies||!$("o-list"))return;
+  const N=needles.all(),S=supplies.all(),tags=allTags();
+  $("o-list").innerHTML=tags.length?tags.map(t=>{
+    const n=N.filter(x=>(x.tags||[]).includes(t)).length,k=S.filter(x=>(x.tags||[]).includes(t)).length;
+    return ren===t?`<div class="nd"><div><input type="text" id="o-ren" value="${esc(t)}" maxlength="30" style="max-width:240px"></div><span class="nd-b"><button type="button" data-a="ok" data-t="${esc(t)}">Speichern</button><button type="button" class="ghost" data-a="no">Abbrechen</button></span></div>`
+    :`<div class="nd"><div><span class="chip" style="${tagStyle(t)}">${esc(t)}</span> <small>${n} Nadel-/Hakeneinträge, ${k} Garn-/Zubehöreinträge</small></div><span class="nd-b"><button type="button" class="ghost" data-a="ren" data-t="${esc(t)}">Umbenennen</button><button type="button" class="ghost" data-a="del" data-t="${esc(t)}">Löschen</button></span></div>`;
+  }).join(""):'<p class="hint">Noch keine Orte. Du legst sie an, wenn du eine Nadel oder einen Eintrag speicherst, zum Beispiel „Wohnzimmer“ oder „Reisetasche“.</p>';
+}
+function mapTags(fn){
+  const f=x=>({...x,tags:dedupe(fn(x.tags||[]))});
+  needles.update(f);supplies.update(f);needTags&&needTags.redraw();supTags&&supTags.redraw();stamp();
+}
+
 // -- Nadeln und Haken
-let needles;
 needles=Catalog({
   key:"maschen5needles",list:$("n-list"),save:$("n-save"),cancel:$("n-cancel"),status:$("n-st"),form:$("n-formbox"),open:()=>{$("n-formbox").open=true},
   read(){
     const sel=$("n-mm").value,mm=sel==="other"?parseFloat($("n-mm2").value.replace(",",".")):parseFloat(sel);
     if(!(mm>0)){$("n-st").textContent="Bitte die Stärke angeben.";return null}
-    return{art:$("n-art").value,mm,len:$("n-len").value?+$("n-len").value:"",mat:$("n-mat").value,brand:$("n-brand").value.trim(),n:Math.max(1,parseInt($("n-cnt").value)||1),where:$("n-where").value.trim(),note:$("n-note").value.trim()};
+    return{art:$("n-art").value,mm,len:$("n-len").value?+$("n-len").value:"",mat:$("n-mat").value,brand:$("n-brand").value.trim(),n:Math.max(1,parseInt($("n-cnt").value)||1),tags:needTags.get(),note:$("n-note").value.trim()};
   },
   write(it){
     $("n-art").value=it.art;$("n-mat").value=it.mat;
     if(MMLIST.includes(it.mm)){$("n-mm").value=it.mm}else{$("n-mm").value="other";$("n-mm2").value=it.mm}
-    $("n-mm").onchange();$("n-len").value=it.len;$("n-brand").value=it.brand;$("n-cnt").value=it.n;$("n-where").value=it.where;$("n-note").value=it.note;
+    $("n-mm").onchange();$("n-len").value=it.len;$("n-brand").value=it.brand;$("n-cnt").value=it.n;needTags.set(it.tags);$("n-note").value=it.note;
   },
-  clear(){$("n-mm").value="4";$("n-mm2").value="";$("n-mm").onchange();["n-len","n-brand","n-where","n-note"].forEach(id=>$(id).value="");$("n-cnt").value=1},
+  clear(){$("n-mm").value="4";$("n-mm2").value="";$("n-mm").onchange();["n-len","n-brand","n-note"].forEach(id=>$(id).value="");$("n-cnt").value=1;needTags&&needTags.set([])},
   html(items){
     const q=nz($("n-q").value.trim()),fa=$("n-fart").value;
-    const rows=items.filter(x=>(!fa||x.art===fa)&&(!q||nz([x.art,x.mm,x.mat,x.brand,x.where,x.note].join(" ")).includes(q)));
+    const rows=items.filter(x=>(!fa||x.art===fa)&&(!TF.n||(x.tags||[]).includes(TF.n))&&(!q||nz([x.art,x.mm,x.mat,x.brand,(x.tags||[]).join(" "),x.note].join(" ")).includes(q)));
     const total=items.reduce((s,x)=>s+(x.n||1),0);
     $("n-count").textContent=items.length?`${total} Nadeln und Haken in ${items.length} Einträgen${rows.length!==items.length?` · ${rows.length} passen zum Filter`:""}`:"Noch nichts eingetragen. Öffne oben „Nadel oder Haken hinzufügen“.";
     let out="";
     for(const art of ARTEN){
       const g=rows.filter(x=>x.art===art).sort((a,b)=>a.mm-b.mm);if(!g.length)continue;
-      out+=`<h3 class="gh2">${esc(art)}</h3>`+g.map(x=>`<div class="nd"><div><b>${fmm(x.mm)} mm</b>${x.len?` · ${x.len} cm`:""} · ${esc(x.mat)}${x.brand?` · ${esc(x.brand)}`:""} · ×${x.n||1}<br><small>${[sizeInfo(x.mm),x.where&&"Ort: "+esc(x.where),x.note&&esc(x.note)].filter(Boolean).join(" · ")}</small></div>${btns(x.id)}</div>`).join("");
+      out+=`<h3 class="gh2">${esc(art)}</h3>`+g.map(x=>`<div class="nd"><div><b>${fmm(x.mm)} mm</b>${x.len?` · ${x.len} cm`:""} · ${esc(x.mat)}${x.brand?` · ${esc(x.brand)}`:""} · ×${x.n||1}<br><small>${[sizeInfo(x.mm),x.note&&esc(x.note)].filter(Boolean).join(" · ")}</small>${tagChips(x.tags)}</div>${btns(x.id)}</div>`).join("");
     }
     return out;
   },
-  after(){stockInfo()}
+  after(items){renderTagBar("n",items);renderOrte();stockInfo()}
 });
+$("n-tagbar").onclick=e=>{const b=e.target.closest("button[data-t]");if(b){TF.n=b.dataset.t;needles.draw()}};
 $("n-fart").onchange=()=>needles.draw();$("n-q").oninput=()=>needles.draw();
 $("n-gaps").onclick=()=>{
   const art=$("n-fart").value,el=$("n-gapres");
@@ -1991,23 +2736,35 @@ $("n-gaps").onclick=()=>{
 function stockInfo(){
   const el=$("nstock");if(!el||!needles)return;const i=$("ns").value;if(i===""||!NT[i]){el.textContent="";return}
   if(!needles)return;const mm=NT[i][0],hit=needles.all().filter(x=>x.mm===mm);
-  el.innerHTML=hit.length?`✓ In deinem Bestand: ${hit.map(x=>`${esc(x.art)}${x.len?" "+x.len+" cm":""} (×${x.n||1})`).join(", ")}`:`Diese Stärke (${fmm(mm)} mm) hast du noch nicht in deinem Katalog.`;
+  el.innerHTML=hit.length?`✓ In deinem Bestand: ${hit.map(x=>`${esc(x.art)}${x.len?" "+x.len+" cm":""} (×${x.n||1}${(x.tags&&x.tags.length)?", "+x.tags.map(esc).join("/"):""})`).join(", ")}`:`Diese Stärke (${fmm(mm)} mm) hast du noch nicht in deinem Katalog.`;
 }
 {const old=$("ns").onchange;$("ns").onchange=()=>{old();stockInfo()};stockInfo()}
 
 // -- Garn und Zubehör (einfach)
 const SUP=["Garn","Zubehör"];
 $("s-kind").innerHTML=optHtml(SUP);
-Catalog({
+supplies=Catalog({
   key:"maschen5supplies",list:$("s-list"),save:$("s-save"),cancel:$("s-cancel"),status:$("s-st"),form:$("s-form"),
-  read(){const name=$("s-name").value.trim();if(!name){$("s-st").textContent="Bitte einen Namen eintragen.";return null}return{kind:$("s-kind").value,name,qty:$("s-qty").value.trim(),note:$("s-note").value.trim()}},
-  write(it){$("s-kind").value=it.kind;$("s-name").value=it.name;$("s-qty").value=it.qty;$("s-note").value=it.note},
-  clear(){["s-name","s-qty","s-note"].forEach(id=>$(id).value="")},
+  read(){const name=$("s-name").value.trim();if(!name){$("s-st").textContent="Bitte einen Namen eintragen.";return null}return{kind:$("s-kind").value,name,qty:$("s-qty").value.trim(),note:$("s-note").value.trim(),tags:supTags.get()}},
+  write(it){$("s-kind").value=it.kind;$("s-name").value=it.name;$("s-qty").value=it.qty;$("s-note").value=it.note;supTags.set(it.tags)},
+  clear(){["s-name","s-qty","s-note"].forEach(id=>$(id).value="");supTags&&supTags.set([])},
   html(items){
     if(!items.length)return'<p class="hint">Noch nichts eingetragen.</p>';
-    return SUP.map(k=>{const g=items.filter(x=>x.kind===k).sort((a,b)=>a.name.localeCompare(b.name,"de"));return g.length?`<h3 class="gh2">${k}</h3>`+g.map(x=>`<div class="nd"><div><b>${esc(x.name)}</b>${x.qty?` · ${esc(x.qty)}`:""}${x.note?`<br><small>${esc(x.note)}</small>`:""}</div>${btns(x.id)}</div>`).join(""):""}).join("");
-  }
+    return SUP.map(k=>{const g=items.filter(x=>x.kind===k&&(!TF.s||(x.tags||[]).includes(TF.s))).sort((a,b)=>a.name.localeCompare(b.name,"de"));return g.length?`<h3 class="gh2">${k}</h3>`+g.map(x=>`<div class="nd"><div><b>${esc(x.name)}</b>${x.qty?` · ${esc(x.qty)}`:""}${x.note?`<br><small>${esc(x.note)}</small>`:""}${tagChips(x.tags)}</div>${btns(x.id)}</div>`).join(""):""}).join("");
+  },
+  after(items){renderTagBar("s",items);renderOrte()}
 });
+
+needTags=TagBox("n-tags");supTags=TagBox("s-tags");
+$("s-tagbar").onclick=e=>{const b=e.target.closest("button[data-t]");if(b){TF.s=b.dataset.t;supplies.draw()}};
+$("o-list").onclick=e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;const t=b.dataset.t,a=b.dataset.a;
+  if(a==="ren"){ren=t;renderOrte();$("o-ren").focus()}
+  else if(a==="no"){ren="";renderOrte()}
+  else if(a==="ok"){const nn=$("o-ren").value.trim().slice(0,30);ren="";if(nn&&nn!==t){const known=allTags().find(x=>nz(x)===nz(nn)&&x!==t);mapTags(arr=>arr.map(x=>x===t?(known||nn):x))}else renderOrte()}
+  else if(a==="del"){if(b.dataset.sure)mapTags(arr=>arr.filter(x=>x!==t));else{b.dataset.sure="1";b.textContent="Wirklich löschen?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Löschen"}},4000)}}
+};
+needles.draw();supplies.draw();
 
 // -- Sicherung
 function renderBk(){
@@ -2046,7 +2803,7 @@ renderBk();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 // -- Reiter
-const TABOF={inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
+const TABOF={inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ortS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
 function showTab(t){
   document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("tab-off",TABOF[s.id]!==t));
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
@@ -2109,13 +2866,14 @@ const Q=[
 const HELP={
  inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
  outS:"Hier steht deine Anleitung auf Deutsch. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Texte, die keine Anweisungen sind (zum Beispiel die Materialliste), bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
- cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert.",
+ cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
  glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Stern merkst du dir Begriffe und findest sie unter „Meine Begriffe“. Unter „Filter und Sortierung“ wählst du Stricken oder Häkeln, die Sprache und das Thema. Fehlt ein Wort, kannst du es melden.",
- szS:"Deine Maschenprobe weicht von der Anleitung ab? Trage ein, wie viele Maschen und Reihen auf 10 cm in der Anleitung und bei dir stehen. Dann rechnet die Seite die Maschen- und Reihenzahlen für dich um.",
+ szS:"Hier rechnest du in beide Richtungen: Zentimeter in Maschen und Reihen und zurück, und die Zahlen der Anleitung auf deine Maschenprobe. Trage zuerst oben die Maschenproben ein (Maschen und Reihen auf 10 cm) und dann nur das, was du weißt. Der Rest wird berechnet.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
  wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
- nadS:"Hier führst du Buch über deine Stricknadeln und Häkelnadeln: Art, Stärke, Länge, Material und wo sie liegen. So siehst du auf einen Blick, was du hast. Mit „Welche Stärken fehlen mir?“ erfährst du, was dir noch fehlt.",
- garnS:"Eine einfache Merkliste für Garn und Zubehör, zum Beispiel Knöpfe, Reißverschlüsse oder Markierer. Mehr als Name und Menge brauchst du nicht einzutragen.",
+ nadS:"Hier führst du Buch über deine Stricknadeln und Häkelnadeln: Art, Stärke, Länge, Material und mit Orts-Etiketten, wo sie liegen. So siehst du auf einen Blick, was du hast. Mit „Welche Stärken fehlen mir?“ erfährst du, was dir noch fehlt.",
+ garnS:"Eine einfache Merkliste für Garn und Zubehör, zum Beispiel Knöpfe, Reißverschlüsse oder Markierer, ebenfalls mit Orts-Etiketten. Mehr als Name und Menge brauchst du nicht einzutragen.",
+ ortS:"Hier siehst du alle Orte, die du vergeben hast, mit der Zahl der Einträge. Du kannst einen Ort umbenennen (er ändert sich dann überall) oder löschen. Gelöscht wird nur das Etikett, nicht die Nadel.",
  bkS:"Speichert alle deine Eintragungen als Datei auf deinem Gerät, auf dem iPad zum Beispiel in „Dateien“. Mit „Sicherung einspielen“ holst du alles zurück, auch auf einem neuen Gerät. Bitte sichere regelmäßig.",
  faqS:"Antworten auf häufige Fragen und eine kurze Erklärung, wie die Seite funktioniert.",
  lang:"Die Seite erkennt meistens selbst, in welcher Sprache die Anleitung geschrieben ist und ob sie zum Stricken, Häkeln oder Tunesisch Häkeln gehört. Liegt sie falsch, wähle es hier selbst aus."
@@ -2145,21 +2903,58 @@ showTab((()=>{try{return localStorage.getItem("maschen5tab")||"u"}catch{return"u
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{
   const S=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(S){zc=S.c||0;$("cv").textContent=zc}
   if(S&&S.t){
-    $("in").value=S.t;zc=S.c||0;$("cv").textContent=zc;run();
+    $("in").value=S.t;run();
     (S.d||[]).forEach((v,i)=>{const li=$("out").children[i];if(v&&li){li.classList.add("done");li.firstChild.checked=true}});
     updCur();save();
   }
 }catch{}
 
-function size(){
-  const v=id=>parseFloat($(id).value),f=(a,b,n)=>a>0&&b>0&&n>0?Math.round(n*b/a):null;
-  const m=f(v("gm"),v("mm"),v("nm")),r=f(v("gr"),v("mr"),v("nr")),p=[];
-  if(m)p.push(`<b>${m}</b> Maschen (statt ${v("nm")})`);
-  if(r)p.push(`<b>${r}</b> Reihen (statt ${v("nr")})`);
-  $("sz").innerHTML=p.join(" · ");
+// ---- Maschenprobe: Umrechnung in beide Richtungen ----
+const GKEY="maschen5gauge";
+function num(id){const v=parseFloat(String($(id).value).replace(",","."));return v>0?v:null}
+function r1(x){return Math.round(x*10)/10}
+function fcm(x){return String(r1(x)).replace(".",",")}
+function setv(id,v){$(id).value=v==null||v===""?"":String(v)}
+const lastDim={w:"w",h:"h"},lastConv={m:"nm",r:"nr"};
+function gSave(){try{localStorage.setItem(GKEY,JSON.stringify({gm:$("gm").value,gr:$("gr").value,mm:$("mm").value,mr:$("mr").value,basis:$("c-basis").value}))}catch{}}
+function gLoad(){try{const g=JSON.parse(localStorage.getItem(GKEY)||"null");if(g){["gm","gr","mm","mr"].forEach(i=>$(i).value=g[i]||"");if(g.basis)$("c-basis").value=g.basis}}catch{}}
+function updCm(){
+  const r=num("mr"),el=$("cv-cm");if(!el)return;
+  el.textContent=r?(zc>0?`≈ ${fcm(zc/r*10)} cm hoch`:""):"Tipp: Trage unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm ein, dann siehst du hier die Höhe in cm.";
 }
-["gm","gr","mm","mr","nm","nr"].forEach(id=>$(id).oninput=size);
+function dim(src){
+  const g=$("c-basis").value==="guide",gm=g?num("gm"):num("mm"),gr=g?num("gr"):num("mr"),msg=$("c-msg"),who=g?"die Maschenprobe der Anleitung":"deine Maschenprobe";
+  msg.textContent="";
+  const horiz=src==="w"||src==="m",A=horiz?"c-w":"c-h",B=horiz?"c-m":"c-r",gauge=horiz?gm:gr,fromA=src==="w"||src==="h";
+  lastDim[horiz?"w":"h"]=src;
+  const from=fromA?A:B,to=fromA?B:A;
+  if(num(from)==null){setv(to,"");return}
+  if(!gauge){msg.textContent=`Trage oben ${who} ein (${horiz?"Maschen":"Reihen"} auf 10 cm).`;return}
+  setv(to,fromA?Math.round(num(from)*gauge/10):r1(num(from)/gauge*10));
+}
+function sumUp(){
+  const gm=num("gm"),gr=num("gr"),mm=num("mm"),mr=num("mr"),nm=num("nm"),nm2=num("nm2"),nr=num("nr"),nr2=num("nr2"),p=[],el=$("sz");
+  if(((nm||nm2)&&!(gm&&mm))||((nr||nr2)&&!(gr&&mr))){el.textContent="Trage oben die Maschenprobe der Anleitung und deine eigene ein, dann kann ich umrechnen.";return}
+  if(nm&&nm2)p.push(`Breite: ${nm} M der Anleitung sind etwa ${fcm(nm/gm*10)} cm. Mit deiner Maschenprobe sind das ${nm2} M (etwa ${fcm(nm2/mm*10)} cm).`);
+  if(nr&&nr2)p.push(`Höhe: ${nr} R der Anleitung sind etwa ${fcm(nr/gr*10)} cm. Mit deiner Maschenprobe sind das ${nr2} R (etwa ${fcm(nr2/mr*10)} cm).`);
+  el.innerHTML=p.join("<br>");
+}
+function conv(src){
+  const gm=num("gm"),gr=num("gr"),mm=num("mm"),mr=num("mr"),horiz=src==="nm"||src==="nm2",g=horiz?gm:gr,m=horiz?mm:mr,toOwn=src==="nm"||src==="nr";
+  lastConv[horiz?"m":"r"]=src;
+  const tgt=horiz?(toOwn?"nm2":"nm"):(toOwn?"nr2":"nr");
+  if(num(src)==null||!(g&&m))setv(tgt,"");else setv(tgt,Math.round(toOwn?num(src)*m/g:num(src)*g/m));
+  sumUp();
+}
+function onGauge(){gSave();updCm();dim(lastDim.w);dim(lastDim.h);conv(lastConv.m);conv(lastConv.r)}
+["gm","gr","mm","mr"].forEach(id=>$(id).oninput=onGauge);
+$("c-basis").onchange=()=>{gSave();dim(lastDim.w);dim(lastDim.h)};
+[["c-w","w"],["c-m","m"],["c-h","h"],["c-r","r"]].forEach(([id,k])=>$(id).oninput=()=>dim(k));
+["nm","nm2","nr","nr2"].forEach(id=>$(id).oninput=()=>conv(id));
+$("sz-clear").onclick=()=>{["c-w","c-m","c-h","c-r","nm","nm2","nr","nr2"].forEach(id=>$(id).value="");$("c-msg").textContent="";$("sz").textContent=""};
+gLoad();updCm();
 </script>
 </body>
 </html>
