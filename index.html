@@ -7,209 +7,295 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#f7c6d4">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--fg:#3a3140;--mut:#85798a;--line:#f0dfe5;--acc:#b4476d;--acc2:#c9648a;--soft:#fbe9ef;--lav:#e9e0f7;--lavd:#5f4392;--sage:#dcefe4;--sagd:#2f6b4d;--peach:#fde8dc;--plum:#7a2f4d;--shadow:0 1px 2px rgba(122,47,77,.05),0 10px 28px rgba(122,47,77,.07)}
+:root{color-scheme:light;--fg:#2f2433;--mut:#66566a;--line:#e2d8e6;--acc:#a63a63;--acc2:#8b2c50;--soft:#f3eef5;--wolle:#eeb9cb;--lav:#e9e0f7;--lavd:#5f4392;--sage:#dcefe4;--sagd:#2f6b4d;--plum:#4a1f38;--kopf:60px}
 *{box-sizing:border-box}
 ::selection{background:#f6c9d8}
-body{margin:0;color:var(--fg);font:16px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' opacity='.5'%3E%0A%3Cg transform='translate(22 30)' stroke='%23cdbbea'%3E%3Cellipse cx='9' cy='7' rx='9' ry='5.5'/%3E%3Cellipse cx='21' cy='7' rx='9' ry='5.5'/%3E%3Cellipse cx='33' cy='7' rx='9' ry='5.5'/%3E%3C/g%3E%0A%3Cg transform='translate(152 24)' stroke='%23eab3c5'%3E%3Ccircle cx='12' cy='12' r='11'/%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Ccircle cx='9.5' cy='10' r='1' fill='%23eab3c5'/%3E%3Ccircle cx='14.5' cy='10' r='1' fill='%23eab3c5'/%3E%3Ccircle cx='9.5' cy='14.5' r='1' fill='%23eab3c5'/%3E%3Ccircle cx='14.5' cy='14.5' r='1' fill='%23eab3c5'/%3E%3C/g%3E%0A%3Cg transform='translate(98 92)' stroke='%23b9dcc8'%3E%3Cpath d='M0 0l5 9 5-9M12 0l5 9 5-9M24 0l5 9 5-9M6 11l5 9 5-9M18 11l5 9 5-9'/%3E%3C/g%3E%0A%3Cg transform='translate(204 112)' stroke='%23f2c3b4'%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Cg%3E%3Cellipse cx='0' cy='-9' rx='3.6' ry='5.2'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Cellipse cx='0' cy='-9' rx='3.6' ry='5.2'/%3E%3C/g%3E%3Cg transform='rotate(120)'%3E%3Cellipse cx='0' cy='-9' rx='3.6' ry='5.2'/%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cellipse cx='0' cy='-9' rx='3.6' ry='5.2'/%3E%3C/g%3E%3Cg transform='rotate(240)'%3E%3Cellipse cx='0' cy='-9' rx='3.6' ry='5.2'/%3E%3C/g%3E%3Cg transform='rotate(300)'%3E%3Cellipse cx='0' cy='-9' rx='3.6' ry='5.2'/%3E%3C/g%3E%3C/g%3E%0A%3Cg transform='translate(28 128)' stroke='%23cdbbea'%3E%3Crect x='0' y='0' width='26' height='26' rx='4'/%3E%3Crect x='6' y='6' width='14' height='14' rx='2.5'/%3E%3Ccircle cx='13' cy='13' r='2.4'/%3E%3C/g%3E%0A%3Cpath transform='translate(118 176)' stroke='%23eab3c5' d='M10 18C-4 8 3-2 10 5 17-2 24 8 10 18z'/%3E%0A%3Cg transform='translate(196 206)' stroke='%23b9dcc8'%3E%3Cpath d='M0 0q6-8 12 0t12 0 12 0'/%3E%3C/g%3E%0A%3Cg transform='translate(34 214)' stroke='%23f2c3b4'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3Ccircle cx='10' cy='10' r='5.5'/%3E%3C/g%3E%0A%3Cg fill='%23eab3c5' stroke='none'%3E%3Ccircle cx='98' cy='50' r='1.8'/%3E%3Ccircle cx='232' cy='60' r='1.8'/%3E%3Ccircle cx='84' cy='150' r='1.8'/%3E%3Ccircle cx='168' cy='140' r='1.8'/%3E%3Ccircle cx='120' cy='236' r='1.8'/%3E%3Ccircle cx='10' cy='70' r='1.8'/%3E%3C/g%3E%0A%3C/g%3E%3C/svg%3E") 0 0/260px 260px repeat,radial-gradient(circle at 8% 6%,rgba(247,198,212,.38),transparent 42%),radial-gradient(circle at 94% 18%,rgba(214,200,242,.34),transparent 40%),radial-gradient(circle at 78% 96%,rgba(198,230,214,.34),transparent 42%),linear-gradient(160deg,#fff6f2 0%,#f7f0fb 55%,#edf7f1 100%);
-background-attachment:scroll,fixed,fixed,fixed,fixed}
-main{max-width:800px;margin:0 auto;padding:18px 16px 44px;display:flex;flex-direction:column}
-header{order:-9;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:2px 2px 0}
-.hdr-art{display:flex;align-items:center;flex-shrink:0}
-h1{font:600 1.75rem/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0;color:var(--plum)}
-.quote{order:-8;margin:0;padding:8px 16px 8px 42px;background:linear-gradient(120deg,rgba(255,255,255,.85),rgba(247,241,252,.85));border-radius:16px;border:1px solid var(--line);position:relative;box-shadow:0 1px 2px rgba(122,47,77,.04)}
-.quote::before{content:"„";position:absolute;left:13px;top:3px;font:600 2.5rem/1 Fraunces,Georgia,serif;color:#e9a9bf}
-.quote blockquote{margin:0;font:italic .93rem/1.45 Fraunces,Georgia,serif;color:#5a3550}
-.quote figcaption{margin-top:3px;font-size:.76rem;color:var(--mut)}
-#outS{order:-6}#inS{order:-5}#cntS{order:-4}#glS{order:-3}
-.stitches{height:16px;margin:10px 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16'%3E%3Cpath d='M1 2l6 11 6-11' fill='none' stroke='%23eab4c6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center}
-h2{font:600 1.2rem Fraunces,Georgia,serif;margin:0 0 12px;color:var(--plum);display:flex;align-items:center}
-.ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--soft);margin-right:10px;font-size:1.05rem;flex-shrink:0}
-section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
-textarea,input[type=number],input[type=search],input[type=text],select{width:100%;font:inherit;padding:11px 14px;border:1.5px solid #ebd5dd;border-radius:14px;background:#fffdfc;color:var(--fg);transition:border-color .15s,box-shadow .15s}
-textarea{min-height:160px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.98rem;line-height:1.55}
-textarea:hover,input:hover,select:hover{border-color:#e2bccb}
-textarea:focus,input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(180,71,109,.14)}
-:focus-visible{outline:3px solid rgba(180,71,109,.35);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-button{font:inherit;font-size:.97rem;font-weight:700;padding:10px 20px;border:1.5px solid var(--acc);background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;border-radius:999px;cursor:pointer;box-shadow:0 2px 6px rgba(180,71,109,.22);transition:transform .12s,box-shadow .12s,background .12s}
-button:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(180,71,109,.26)}
-button:active{transform:translateY(0);box-shadow:0 1px 3px rgba(180,71,109,.2)}
-button:disabled{opacity:.55;transform:none;box-shadow:none;cursor:default}
-button.ghost{background:#fff;color:var(--acc);border-color:#ecc6d3;box-shadow:none}
-button.ghost:hover{background:var(--soft);border-color:#e2a9bd;box-shadow:none}
-button.sent{background:var(--sage);border-color:#8fc4a6;color:var(--sagd);box-shadow:none}
-.tg.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.tg.on:hover{background:var(--acc)}
-select{width:auto;border-radius:999px;padding:9px 16px}
-input[type=search]{flex:1;min-width:140px;width:auto;border-radius:999px}
-ol{margin:0;padding:0;list-style:none}
-ol li{display:grid;grid-template-columns:1.7em fit-content(11em) 1fr;gap:10px;padding:13px 8px;border-bottom:1px dashed #ecd7de;align-items:baseline;font-size:1.1rem;line-height:1.5;border-radius:12px;transition:background .15s}
-ol li.nolb{grid-template-columns:1.7em 1fr}
-ol li:last-child{border-bottom:0}
-ol li:not(.plain):hover{background:#fff9fb}
-ol li.cur{background:linear-gradient(90deg,var(--soft),#fff 70%);box-shadow:inset 4px 0 0 var(--acc)}
-input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;border:2px solid #dcaabd;border-radius:7px;background:#fff;cursor:pointer;align-self:center;transition:background .12s,border-color .12s}
-input[type=checkbox]:checked{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--acc)}
-.lb{white-space:nowrap;justify-self:start;font-weight:800;background:var(--lav);color:var(--lavd);border-radius:999px;padding:2px 12px;font-size:.88rem;text-align:center}
-li.done .lb,li.done .st{opacity:.38;text-decoration:line-through}
-.unk{border-bottom:2px dotted #e08a3c}
-ol li.plain{display:block;font-size:.96rem;color:#6a5a66;padding:7px 8px;border-bottom:0}
-ol li.plain.hd{font:600 .95rem Fraunces,Georgia,serif;color:var(--plum);letter-spacing:.03em;padding-top:16px}
-ol li.plain.hd::before{content:"";display:inline-block;width:18px;height:3px;border-radius:3px;background:linear-gradient(90deg,#e9a9bf,#cdb8ea);margin-right:9px;vertical-align:middle}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-td,th{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:hover td{background:#fffafc}
-th{background:var(--peach);color:var(--plum);font-weight:800}
-.gwrap{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:14px}
-.gwrap th{position:sticky;top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-label{font-size:.88rem;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
-.hint{color:var(--mut);font-size:.88rem;margin:10px 0 0}
-.hint:empty{display:none}
-.res{margin-top:14px;font-size:1.1rem;color:var(--plum)}
-.hide{display:none}
-.opts label{margin:0;white-space:nowrap}
-.ck{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--fg);font-size:1rem;font-weight:400}
-.ck.hide{display:none}
-.big{width:58px;height:58px;font-size:1.8rem;padding:0;line-height:1}
-.cnt{text-align:center;min-width:130px}
-#cv{display:block;font:600 3rem/1 Fraunces,Georgia,serif;color:var(--plum)}
-.cnt small{color:var(--mut)}
-summary{cursor:pointer}
-section>details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+html{scroll-padding-top:calc(var(--kopf) + 16px)}
+body{margin:0;background:var(--soft);color:var(--fg);font:400 1.0625rem/1.5 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;min-height:100vh}
+.hide{display:none!important}
+.tab-off{display:none!important}
+
+/* Kopfzeile mit Reitern */
+.kopf{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.kopf>div{max-width:1112px;height:var(--kopf);margin:0 auto;padding:0 24px;display:flex;align-items:stretch;justify-content:space-between;gap:20px}
+h1{align-self:center;margin:0;font:600 1.25rem/1 Fraunces,Georgia,serif;color:var(--plum);white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs button{min-height:0;padding:0 13px;background:none;border:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-radius:0;color:var(--mut);font-weight:700;font-size:1.0625rem;white-space:nowrap}
+.tabs button:hover{background:none;color:var(--acc)}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* Seite: beim Übersetzen zwei Spalten, sonst eine */
+main{max-width:1112px;margin:0 auto;padding:16px 24px 8px}
+body[data-tab=u] main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto auto 1fr;gap:0 24px;align-items:start}
+body[data-tab=u] main>section{grid-column:1}
+#pbS{grid-row:1}#outS{grid-row:2}#inS{grid-row:3}#szS{grid-row:4}   /* feste Plätze, auch wenn etwas ausgeblendet ist */
+#szS .grid{grid-template-columns:1fr 1fr}
+section{background:#fff;border-radius:18px;padding:6px 22px;margin:0 0 14px;min-width:0}
+h2{font:800 1.125rem/1.3 Nunito,system-ui,sans-serif;margin:0;color:var(--plum);display:flex;align-items:center;position:relative}
+section>details>summary{position:relative;list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:50px}
 section>details>summary::-webkit-details-marker{display:none}
-section>details>summary::after{content:"▾";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--acc);font-size:1rem;transition:transform .2s;flex-shrink:0}
-section>details:not([open])>summary::after{transform:rotate(-90deg)}
-section>details[open]>summary{margin-bottom:14px}
-section>details>summary h2{margin:0}
-.sentS>details>summary h2::after{content:"✓ gesendet, danke!";margin-left:10px;font:800 .85rem Nunito,sans-serif;color:var(--sagd)}
-.pk{background:#fff8fa;border:2px dashed #e9a9bf;border-radius:16px;padding:14px;margin-bottom:14px}
+section>details>summary::after{content:"Zeigen";font-weight:700;color:var(--acc)}
+section>details[open]>summary::after{content:"Zuklappen"}
+section>details[open]{padding-bottom:16px}
+.sentS>details>summary h2::after{content:"✓ gesendet, danke!";margin-left:10px;font-weight:800;font-size:.95rem;color:var(--sagd)}
+
+/* Knöpfe und Felder */
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;border-radius:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:hover{background:var(--acc2)}
+button:active{background:var(--acc2)}
+button:disabled{opacity:.55;cursor:default}
+button.ghost{background:#fff;color:var(--acc);border-color:var(--line)}
+button.ghost:hover,button.ghost:active{background:var(--soft)}
+button.still{background:none;border-color:transparent;color:var(--acc);padding:8px 12px}
+button.still:hover,button.still:active{background:var(--soft)}
+button.sent{color:var(--sagd)!important}
+.tg.on,.tg.on:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea,input[type=number],input[type=search],input[type=text],input[type=date],select{width:100%;min-height:46px;font:inherit;padding:9px 14px;border:1.5px solid #bcaac1;border-radius:12px;background:#fff;color:var(--fg)}
+textarea{min-height:190px;resize:vertical;line-height:1.5;display:block}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(166,58,99,.2)}
+select{width:auto}
+input[type=search]{flex:1;min-width:140px;width:auto;-webkit-appearance:none;appearance:none}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:28px;height:28px;flex-shrink:0;margin:0;border:2px solid #a893ae;border-radius:8px;background:#fff;cursor:pointer}
+input[type=checkbox]:checked{background:var(--sagd) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--sagd)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.grid.fg select,.grid.fg input{width:100%}
+label{font-size:.95rem;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
+.opts label{margin:0;white-space:nowrap}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--fg);font-size:1rem;font-weight:400}
+.hint{color:var(--mut);font-size:.95rem;margin:10px 0 0;max-width:80ch}
+.hint:empty{display:none}
+.row>.hint{margin:0}
+.lead{margin:0 0 10px;color:var(--fg);font-size:1rem}
+.res{margin-top:14px;font-size:1.1rem;color:var(--plum)}
+.pk{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px}
 .pk p{margin:0 0 8px;font-weight:700;color:var(--plum)}
-.pkl{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px}
-.pkc{text-align:left;font-weight:400;border-radius:12px;background:#fff;color:var(--fg);border:1px solid var(--line);box-shadow:none;padding:8px 12px;font-size:.92rem}
-.pkc:hover{background:var(--soft);transform:none;box-shadow:none}
-.faq h3{font:600 1rem Fraunces,Georgia,serif;color:var(--plum);margin:18px 0 4px}
-.faq h3:first-child{margin-top:0}
-.faq details{border-bottom:1px dashed #ecd7de;padding:10px 2px}
-.faq summary{font-weight:800;color:#5a3550;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--acc);font-weight:800}
-.faq details[open]>summary::after{content:"–"}
-.faq p,.faq ul{margin:6px 0;font-size:.97rem}
-.faq ul{padding-left:1.2em}
-footer{text-align:center;color:var(--mut);font-size:.84rem;line-height:1.5}
-footer b{color:var(--acc);font-weight:700}
-@media(max-width:560px){h1{font-size:1.35rem}section{padding:16px 14px;border-radius:18px}.ico{width:30px;height:30px;margin-right:8px}ol li{font-size:1.05rem;padding:12px 4px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.tabs{display:none!important}.q,.tip{display:none!important}body{background:#fff}.noprint,.row,button,.deco,footer{display:none!important}section{border:0;box-shadow:none}}
-.lead{margin:0 0 10px;color:var(--fg);font-size:.96rem}
-section>details>summary{position:relative}
-.q{margin:0 auto 0 8px;width:28px;height:28px;padding:0;border:none;border-radius:50%;background:var(--lav);color:var(--lavd);font:800 1rem/1 Nunito,sans-serif;box-shadow:none;cursor:help;display:inline-grid;place-items:center;flex-shrink:0}
-.q:hover,.q.open{background:#d6c8f1;transform:none;box-shadow:none}
+.pk p.hint{font-weight:400;color:var(--mut)}
+.pkl{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.pkc,.pkc:hover{text-align:left;font-weight:400;background:#fff;color:var(--fg);border:1px solid var(--line)}
+
+/* Titelzeile: was gerade offen ist */
+#pbS{grid-column:1/-1!important;background:none;border-radius:0;padding:0;margin-bottom:12px;position:relative}
+.pbr{display:flex;gap:12px;align-items:center;min-height:46px}
+#pb{display:flex;gap:14px;align-items:center;min-width:0;flex:1}
+#pb b{font-weight:800;font-size:1.5rem;line-height:1.2;color:var(--plum);overflow-wrap:anywhere}
+#pbL{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#pbL:empty{display:none}
+#pbL b{color:var(--plum)}
+#pbS>.pk{background:#fff;margin:12px 0 0}
+.mw{position:relative;flex-shrink:0}
+.menue{position:absolute;right:0;top:52px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(74,31,56,.18);min-width:270px}
+.menue button,.menue button:hover{display:block;width:100%;min-height:48px;padding:0 14px;text-align:left;font-weight:600;border:0;border-radius:9px;background:none;color:var(--fg)}
+.menue button:hover,.menue button:active{background:var(--soft)}
+.sb{border-radius:8px;padding:3px 10px;font-size:.95rem;font-weight:700;white-space:nowrap}
+#pb .sb-idee{background:#fff!important}.sb-idee{background:#f1ecf6;color:#5a3550}.sb-geplant{background:#e0eefb;color:#25588a}.sb-bereit{background:#e3f1ee;color:#1f5f58}.sb-arbeit{background:#fff0bf;color:#6b4f00}.sb-pause{background:#fde8dc;color:#8a4019}.sb-fertig{background:#dcefe4;color:#2a6146}.sb-geschenkt{background:#fbe3eb;color:#8a2f52}
+
+/* Anleitung */
+#outS{padding:8px}
+#outS>h2{padding:10px 14px 6px}
+#outS>.pk{margin:6px}
+#outS>.hint{margin:10px 14px 0}
+#outS>.hint:last-child{margin-bottom:10px}
+#out{margin:0;padding:0;list-style:none}
+#out li{display:grid;grid-template-columns:32px 118px minmax(0,1fr);gap:0 14px;align-items:center;min-height:52px;padding:9px 14px;border-radius:12px;font-size:1.125rem;line-height:1.4;scroll-margin:90px 0 120px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#out li.nolb{grid-template-columns:32px minmax(0,1fr)}
+#out input{width:30px;height:30px;border-radius:9px}
+.lb{font-weight:800;color:var(--plum);line-height:1.2;overflow-wrap:anywhere}
+.lb small{display:block;font-weight:600;font-size:.82rem;color:var(--mut)}
+#out li.done .lb,#out li.done .st{color:var(--mut)}
+#out li.cur{background:var(--plum);color:#fff;font-size:1.5rem;padding:20px 14px;margin:8px 0;border-radius:14px}
+#out li.cur .lb{color:#fff;font-size:1.125rem}
+#out li.cur .lb small{color:var(--wolle)}
+#out li.cur input{border-color:var(--wolle);background-color:transparent}
+.unk{border-bottom:2px dotted #d0742a}
+#out li.plain{display:block;min-height:0;font-size:1rem;color:var(--mut);padding:6px 14px;cursor:auto}
+#out li.plain.hd{font-weight:800;font-size:1.0625rem;color:var(--plum);padding-top:18px}
+#out li.info{color:var(--fg)}
+#out li.inf.hd{padding-top:8px}
+#out li.info+li:not(.inf){margin-top:6px}
+#out.zu li.inf{display:none}
+.matz,.matz:hover{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border:0;background:var(--soft);color:var(--plum);text-align:left}
+.matz::after{content:"Zuklappen";color:var(--acc)}
+.matz.zu::after{content:"Zeigen"}
+.alles{margin:0;padding:16px 14px;font-weight:800;font-size:1.25rem;color:var(--sagd)}
+
+/* Zähler */
+#cntS{grid-column:2!important;grid-row:2/-1;position:sticky;top:calc(var(--kopf) + 16px);padding:18px;text-align:center}
+#cntS h2{justify-content:center}
+#cv{display:block;font-size:6.5rem;font-weight:800;line-height:1.1;color:var(--plum);font-variant-numeric:lining-nums tabular-nums}
+#cv.lang{font-size:5rem;line-height:1.43}
+#cv-cm{margin:0 0 14px;color:var(--mut);line-height:1.35;font-size:.95rem}
+#cv-cm:empty::before{content:"\00a0"}
+.tasten{display:grid;grid-template-columns:76px 1fr;gap:10px}
+.tasten button{height:92px;padding:0;border-radius:16px;font-size:2.6rem;line-height:1;user-select:none;-webkit-user-select:none}
+#cz{margin-top:6px}
+.gestrick{border-top:1px solid var(--line);margin:8px -18px 0;padding:14px 18px 0}
+.gestrick svg{display:block;width:100%;height:auto}
+.gestrick p{margin:10px 0 0;font-weight:700}
+
+/* Fragezeichen */
+.q,.q:hover{position:relative;margin:0 auto 0 4px;width:30px;height:30px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--lav);color:var(--lavd);font:800 1rem/1 Nunito,sans-serif;display:inline-grid;place-items:center;flex-shrink:0}
+.q::after{content:"";position:absolute;inset:-8px}
+.q.open{background:#d6c8f1}
+h2 .q{margin:0 0 0 10px}
 .qw{position:relative;display:inline-flex;align-items:center}
-.qw .q{margin:0 0 0 2px}
-.tip{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(360px,100%);padding:13px 15px;background:#4a3a56;color:#fff;border-radius:14px;font:400 .95rem/1.5 Nunito,sans-serif;text-align:left;font-weight:400;box-shadow:0 12px 30px rgba(50,25,60,.3);cursor:default}
-.qw .tip{width:min(320px,78vw)}
+.qw .q{margin:0 4px}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(420px,100%);padding:14px 16px;background:var(--plum);color:#fff;border-radius:14px;font:400 1rem/1.5 Nunito,sans-serif;text-align:left;box-shadow:0 12px 30px rgba(50,25,60,.3);cursor:default}
+.qw .tip{width:320px}
 .q.open~.tip,.q:focus-visible~.tip{display:block}
 @media(hover:hover){.q:hover~.tip{display:block}}
-.star{width:32px;height:32px;padding:0;border:none;border-radius:50%;background:transparent;color:#c9b6e6;font-size:1.25rem;line-height:1;box-shadow:none}
-.star:hover{background:var(--soft);transform:none;box-shadow:none}
-.star.on{color:#e0a010}
-.az{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
-.az button{padding:2px 10px;font-size:.85rem;border-width:1px;box-shadow:none}
-tr.gh td{background:var(--lav);color:var(--lavd);font-weight:800;font-size:.9rem;position:sticky;top:34px}
-.flt{margin-top:10px;border:1px dashed #ecc6d3;border-radius:14px;padding:8px 14px}
-.flt>summary{font-weight:800;color:var(--plum);list-style:none;display:flex;justify-content:space-between;gap:10px}
+
+/* Listen, Karten, Tabellen */
+.flt{margin:10px 0 0;background:var(--soft);border-radius:14px;padding:0 16px}
+.flt[open]{padding-bottom:16px}
+.flt>summary{min-height:50px;font-weight:800;color:var(--acc);list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .flt>summary::-webkit-details-marker{display:none}
-.flt>summary::after{content:"▾";color:var(--acc)}
-.flt[open]>summary::after{content:"▴"}
-td:first-child{padding-left:4px;padding-right:0}
-.tabs{order:-7;position:sticky;top:0;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin:0 0 12px;background:linear-gradient(180deg,rgba(255,246,242,.97),rgba(255,246,242,.88));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.tabs button{flex:1 0 auto;background:#fff;color:var(--acc);border:1.5px solid #ecc6d3;box-shadow:none;padding:12px 18px;font-size:1rem;white-space:nowrap}
-.tabs button:hover{background:var(--soft);transform:none;box-shadow:none}
-.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;border-color:var(--acc)}
-.tab-off{display:none!important}
-.grid.fg select,.grid.fg input{width:100%}
-.gh2{font:600 1rem Fraunces,Georgia,serif;color:var(--plum);margin:16px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--lav)}
-.nd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed #ecd7de;font-size:1rem;line-height:1.45}
-.nd small{color:var(--mut)}
-.nd-b{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
-.nd-b button{padding:7px 14px;font-size:.88rem}
-.chip{display:inline-flex;align-items:center;gap:2px;padding:4px 12px;border-radius:999px;font-size:.86rem;font-weight:700;margin:3px 5px 3px 0;border:none;box-shadow:none;line-height:1.3;background:#f1ecf6;color:#5a3550}
-button.chip{cursor:pointer;font-family:inherit}
-button.chip:hover{transform:none;box-shadow:none;filter:brightness(.96)}
-button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
-.chip button{background:none;border:none;box-shadow:none;padding:0 0 0 6px;color:inherit;font-size:1.05rem;line-height:1;border-radius:0}
-.chip button:hover{transform:none;box-shadow:none;filter:none;opacity:.7}
-.tags{margin-top:4px}
-.tagbar{margin:8px 0 2px}
-.tagbox{margin-top:14px}
-.tchips{min-height:34px}
-.tsug{margin-top:4px}
-.pc{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:#fff;overflow:hidden}
-.pc>summary{display:flex;gap:10px;align-items:center;padding:12px 14px;list-style:none;cursor:pointer;flex-wrap:wrap}
+.flt>summary::after{content:"Zeigen"}
+.flt[open]>summary::after{content:"Zuklappen"}
+.neu>summary::before{content:"+";font-size:1.6rem;line-height:1}
+.neu>summary{justify-content:flex-start}
+.neu>summary::after{margin-left:auto}
+.neu:not([open])>summary::after{content:""}
+.gh2{font:800 1.0625rem/1.3 Nunito,sans-serif;color:var(--plum);margin:22px 0 8px}
+.gh3{font:800 1rem/1.3 Nunito,sans-serif;color:var(--plum);margin:18px 0 6px}
+.pc{border:1.5px solid var(--line);border-radius:14px;margin:8px 0;background:#fff;overflow:hidden}
+.pc>summary{display:flex;gap:2px 12px;align-items:center;padding:12px 16px;list-style:none;cursor:pointer;flex-wrap:wrap}
 .pc>summary::-webkit-details-marker{display:none}
-.pc[open]>summary{background:#fff9fb;border-bottom:1px dashed #ecd7de}
-.pc-t{font-weight:800;font-size:1.05rem;color:var(--plum);flex:1 1 170px}
-.pc-m{font-size:.86rem;color:var(--mut);flex:1 1 100%}
-.pc-b{padding:12px 14px 14px}
-.sb{border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:800;white-space:nowrap}
-.fo{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin:6px 0 12px}.fo button.th{padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:none;overflow:hidden;width:96px;height:96px}.fo .th img{width:100%;height:100%;object-fit:cover;display:block}
-#fv{border:none;border-radius:18px;padding:14px;max-width:min(96vw,1000px);max-height:94vh;background:#fff}#fv::backdrop{background:rgba(60,25,40,.6)}#fv img{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:12px}
-.sb-bereit{background:#e3f1ee;color:#1f5f58}
-#pbS{order:-6;padding:14px 18px;background:#fff8fa}.pbr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pbr b{font-size:1.08rem;color:var(--plum);overflow-wrap:anywhere}.pbr .sp{flex:1 1 auto}
-.sb-idee{background:#f1ecf6;color:#5a3550}.sb-geplant{background:#e0eefb;color:#25588a}.sb-arbeit{background:#fff3cc;color:#7a5b00}.sb-pause{background:#fde8dc;color:#9a4a1f}.sb-fertig{background:#dcefe4;color:#2f6b4d}.sb-geschenkt{background:#fbe9ef;color:#8a2f52}
-.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:0 0 12px}
-.ov div{background:var(--soft);border-radius:12px;padding:8px 10px;text-align:center;line-height:1.25}
-.ov b{display:block;font-size:1.12rem;color:var(--plum)}.ov small{color:var(--mut);font-size:.78rem}
-.gh3{font:600 .95rem Fraunces,Georgia,serif;color:var(--plum);margin:14px 0 6px}
-.ndc{padding:6px 10px;border-radius:10px;margin:4px 0;font-size:.95rem;line-height:1.4}
-.ndc.ok{background:var(--sage);color:var(--sagd)}.ndc.warn{background:#fff3cc;color:#7a5b00}
-.pinfo{margin:10px 0 0;font-size:.95rem}
-.plog{margin:0;padding-left:1.1em;font-size:.88rem;color:var(--mut)}.plog b{color:var(--fg)}
+.pc[open]{border-color:#bcaac1}
+.pc-t{font-weight:800;font-size:1.125rem;color:var(--plum);flex:1 1 170px}
+.pc-m{font-size:.95rem;color:var(--mut);flex:1 1 100%}
+.pc-b{padding:4px 16px 16px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.ov div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;line-height:1.3}
+.ov b{display:block;font-size:1.2rem;color:var(--plum)}
+.ov small{color:var(--mut);font-size:.9rem}
+.ndc{padding:8px 12px;border-radius:10px;margin:6px 0;font-size:1rem;line-height:1.4}
+.ndc.ok{background:var(--sage);color:#245a40}.ndc.warn{background:#fff0bf;color:#6b4f00}
+.pinfo{margin:10px 0 0;font-size:1rem}
+.plog{margin:0;padding-left:1.1em;font-size:.95rem;color:var(--mut)}.plog b{color:var(--fg)}
+.nd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:1.0625rem;line-height:1.45}
+.nd:last-child{border-bottom:0}
+.nd small{color:var(--mut);font-size:.95rem}
+.nd-b{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.nd-b button{padding:6px 14px}
+button.ghost[data-a=del]{border-color:transparent;background:none;color:var(--mut)}
+button.ghost[data-sure]{background:#a1282c;color:#fff}
 .ndrow{display:flex;gap:8px;margin:6px 0;align-items:center;flex-wrap:wrap}
-.ndrow select{flex:2 1 170px;width:auto;border-radius:14px}.ndrow input{flex:1 1 90px;width:auto;min-width:80px}.ndrow button{padding:6px 14px}
-ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:8px;margin:2px 0;padding:6px 10px;color:var(--fg);font-size:1rem}
-.rvb{margin:10px 0;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.ndrow select{flex:2 1 170px;width:auto}.ndrow input{flex:1 1 90px;width:auto;min-width:80px}
+.chip{display:inline-flex;align-items:center;gap:2px;padding:4px 12px;border-radius:8px;font-size:.95rem;font-weight:700;margin:3px 5px 3px 0;border:0;line-height:1.3;background:#f1ecf6;color:#5a3550}
+button.chip{min-height:40px}
+button.chip.on{outline:2px solid var(--acc);outline-offset:1px}
+.chip button,.chip button:hover{background:none;border:0;min-height:36px;min-width:32px;padding:0 0 0 6px;color:inherit;font-size:1.2rem;line-height:1;border-radius:0}
+.tags{margin-top:4px}.tagbar{margin:8px 0 2px}.tagbox{margin-top:14px}.tchips{min-height:34px}.tsug{margin-top:4px}
+.fo{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin:6px 0 12px}
+.fo button.th{padding:0;border:1px solid var(--line);background:#fff;overflow:hidden;width:110px;height:110px}
+.fo .th img{width:100%;height:100%;object-fit:cover;display:block}
+#fv{border:0;border-radius:18px;padding:14px;max-width:min(96vw,1000px);max-height:94vh;background:#fff}#fv::backdrop{background:rgba(47,24,40,.65)}#fv img{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:1.0625rem}
+td,th{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--soft);color:var(--plum);font-weight:800}
+td small{color:var(--mut)}
+td:first-child{padding-left:4px;padding-right:0}
+#nt td:first-child,#nt th:first-child{padding-left:12px}
+.gwrap{max-height:calc(100vh - 330px);min-height:320px;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.gwrap th{position:sticky;top:0;z-index:1}
+tr.gh td{background:var(--lav);color:var(--lavd);font-weight:800;position:sticky;top:34px}
+.star,.star:hover{width:44px;height:44px;padding:0;border:0;background:none;color:#8d78a8;font-size:1.4rem;line-height:1}
+.star.on{color:#b57a00}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.az button{padding:0;min-width:38px;min-height:40px}
+.rvb{margin:10px 0;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
 .rvh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.rvb textarea{min-height:70px;font-family:inherit;font-size:.95rem}
-.rvb .nd-b button{padding:5px 12px;font-size:.82rem}
+.rvb textarea{min-height:80px}
 #rv-img{display:block;max-width:100%;max-height:280px;margin:6px auto 10px;border-radius:12px;border:1px solid var(--line)}
 #rv-img.big{max-height:none}
+summary{cursor:pointer}
+.faq{max-width:80ch}
+.faq h3{font:800 1.0625rem/1.3 Nunito,sans-serif;color:var(--plum);margin:24px 0 4px}
+.faq h3:first-child{margin-top:4px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{min-height:48px;padding:8px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-weight:800;font-size:1.3rem}
+.faq details[open]>summary::after{content:"–"}
+.faq p,.faq ul{margin:0 0 12px}
+.faq ul{padding-left:1.2em}
+.faq h3:first-child+ul{list-style:none;padding:0}
+
+/* Fuß und kurze Meldung */
+.fuss{max-width:1112px;margin:0 auto;padding:20px 24px 32px;text-align:center;color:var(--mut);font-size:.95rem;line-height:1.5}
+.quote{margin:0 auto 14px;max-width:70ch}
+.quote blockquote{margin:0;font:600 1.05rem/1.5 Fraunces,Georgia,serif;color:var(--plum)}
+.quote cite{font-style:normal}
+footer b{color:var(--acc)}
+.meldung{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--fg);color:#fff;border-radius:14px;padding:6px 8px 6px 20px;display:flex;align-items:center;gap:14px;min-height:56px;max-width:calc(100vw - 32px)}
+.meldung button,.meldung button:hover{background:none;border:0;padding:0 12px;font-weight:800;color:var(--wolle)}
+
+@media(max-width:860px){.kopf{--kopf:auto}.kopf>div{flex-direction:column;gap:0;padding:10px 14px 0}.tabs button{min-height:46px}main{padding:12px}body[data-tab=u] main{display:block}#cntS{position:static}}
+@media print{body,section{background:#fff}.noprint,.kopf,.fuss,.meldung,button,.row{display:none!important}body[data-tab=u] main{display:block}#out.zu li.inf{display:block}#out li,#out li.cur{font-size:1rem;padding:5px 0;margin:0;min-height:0;background:none;color:#000;break-inside:avoid}#out li.cur .lb,#out li.cur .lb small{color:#000}#out li.cur input{border-color:#a893ae}}
 </style>
 </head>
 <body>
-<main>
-<header>
+<header class="kopf"><div>
   <h1>Kerstins Strick-Übersetzer</h1>
-  <div class="hdr-art deco" aria-hidden="true">
-    <svg viewBox="0 0 70 70" width="38" height="38"><g stroke-linecap="round" stroke-width="5"><line x1="10" y1="62" x2="56" y2="10" stroke="#a9cfba"/><line x1="58" y1="62" x2="14" y2="10" stroke="#c5b0e6"/></g><circle cx="56" cy="10" r="6" fill="#a9cfba"/><circle cx="14" cy="10" r="6" fill="#c5b0e6"/></svg>
-    <svg viewBox="0 0 84 80" width="50" height="48"><circle cx="38" cy="40" r="28" fill="#f7c6d4"/><g fill="none" stroke="#e08fa8" stroke-width="2.4" stroke-linecap="round"><path d="M14 32c14 8 36 8 50-4"/><path d="M12 44c16 8 38 8 52-6"/><path d="M18 58c14 6 30 4 42-8"/><path d="M26 16c-4 16 0 36 14 50"/><path d="M42 12c-6 14-4 38 10 52"/><path d="M62 62c8 6 14 2 18-6" stroke-width="3"/></g></svg>
-  </div>
-</header>
-<figure class="quote" id="qt"></figure>
-<div class="stitches deco" style="order:-7"></div>
-<nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche der Seite">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche der Seite">
   <button type="button" role="tab" data-t="u" aria-selected="true">Übersetzen</button>
   <button type="button" role="tab" data-t="p" aria-selected="false">Projekte</button>
   <button type="button" role="tab" data-t="m" aria-selected="false">Nadeln &amp; Material</button>
   <button type="button" role="tab" data-t="w" aria-selected="false">Wörterbuch</button>
   <button type="button" role="tab" data-t="h" aria-selected="false">Hilfe</button>
 </nav>
-
+</div></header>
+<main>
 <section class="noprint hide" id="pbS">
-  <div class="pbr" id="pb"></div>
+  <div class="pbr">
+    <div id="pb"></div>
+    <span id="spB"><button type="button" id="sp">Als Projekt speichern</button></span>
+    <div class="mw" id="mw"><button type="button" class="ghost" id="mehr" aria-expanded="false" aria-controls="menue">Mehr</button>
+      <div class="menue hide" id="menue">
+        <button type="button" data-b="show">Zum Projekt</button>
+        <button type="button" id="pr">Drucken</button>
+        <button type="button" id="pkb">Anleitung festlegen</button>
+        <button type="button" id="rb">Fehler melden</button>
+        <button type="button" id="rk">Haken zurücksetzen</button>
+        <button type="button" id="cl2">Text und Übersetzung leeren</button>
+        <button type="button" data-b="close">Projekt schließen</button>
+      </div></div>
+  </div>
+  <div id="pbL"></div>
   <p class="hint" id="pb-h" style="margin:6px 0 0"></p>
-  <p class="hint hide" id="pb-full" role="alert" style="color:#b4476d;font-weight:700;margin:6px 0 0">Der Speicher auf diesem Gerät ist voll. Die letzten Änderungen sind nicht gespeichert. Bitte lege eine Sicherung an und lösche alte Projekte.</p>
+  <p class="hint hide" id="pb-full" role="alert" style="color:#a1282c;font-weight:700;margin:6px 0 0">Der Speicher auf diesem Gerät ist voll. Die letzten Änderungen sind nicht gespeichert. Bitte lege eine Sicherung an und lösche alte Projekte.</p>
+  <div id="spS" class="pk hide noprint">
+    <label for="sp-t">Wie soll das Projekt heißen?</label>
+    <input id="sp-t" type="text" autocomplete="off" maxlength="80">
+    <div class="row"><button type="button" id="sp-ok">Speichern</button><button type="button" class="ghost" id="sp-no">Abbrechen</button><span id="sp-st" class="hint" role="status"></span></div>
+  </div>
+  <div id="repS" class="pk hide">
+    <label>Was ist falsch oder was hättest du erwartet?</label>
+    <textarea id="rc" style="min-height:70px;font-family:inherit"></textarea>
+    <label class="ck hide" id="rpl"><input type="checkbox" id="rph" checked><img id="rpi" alt="Foto" style="height:44px;border-radius:8px"> Foto mitsenden</label>
+    <div class="row"><button id="rs">Senden</button><button type="button" class="ghost" id="rx">Abbrechen</button><button class="ghost" id="ri">Als GitHub-Issue</button><span id="rst" class="hint"></span></div>
+    <p class="hint">Gesendet werden dein Originaltext, die Übersetzung, dein Kommentar und, wenn angehakt, das Foto. Sonst nichts.</p>
+  </div>
+</section>
+
+<section id="outS" class="hide">
+  <h2 class="noprint">Deine Anleitung auf Deutsch</h2>
+  <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
+  <button type="button" class="matz zu hide noprint" id="matz" aria-expanded="false" aria-controls="out"></button>
+  <ol id="out" class="zu"></ol>
+  <p class="alles hide noprint" id="alles">Alle Reihen sind fertig.</p>
+  <p class="hint noprint">Tippe auf eine Reihe, wenn sie fertig ist. Gepunktet unterstrichene Wörter hat die Seite nicht erkannt.</p>
+  <p class="hint noprint" id="unkn"></p>
 </section>
 
 <section class="noprint" id="inS">
-  <h2>🧶 Original-Anleitung einfügen</h2>
+  <h2><span id="in-h">Original-Anleitung einfügen</span></h2>
   <p class="hint lead">Füge hier den Text deiner Anleitung ein oder tippe ihn ab. Englisch, Französisch und Niederländisch sind möglich. Für jede neue Reihe beginnst du eine neue Zeile.</p>
   <div id="dfA" class="pk hide" role="alertdialog" aria-label="Entwurf speichern?">
     <p>Dein Entwurf ist noch kein Projekt. Was soll damit passieren?</p>
@@ -218,10 +304,11 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <textarea id="in" aria-label="Original-Anleitung"></textarea>
   <div class="row">
     <button id="go">Übersetzen</button>
-    <button class="ghost" id="ex">Beispiel</button>
-    <button class="ghost" id="ph">📷 Foto</button>
-    <button class="ghost" id="cl">Leeren</button>
-    <button class="ghost hide" id="un">↩ Rückgängig</button>
+    <button class="ghost" id="ph">Foto einlesen</button>
+    <span id="pdfP"><button type="button" class="ghost" id="pdfb">PDF einlesen</button><input type="file" id="pdff" accept="application/pdf,.pdf" class="hide"></span>
+    <button class="ghost hide" id="un">Rückgängig</button>
+    <button class="still" id="ex">Beispiel</button>
+    <button class="still" id="cl">Leeren</button>
     <input type="file" id="pf" accept="image/*" class="hide">
   </div>
   <div class="row opts">
@@ -243,44 +330,20 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <div id="rv-list"></div>
     <div class="row"><button type="button" class="ghost" id="rv-big">Bild größer</button><button type="button" class="ghost" id="rv-close">Schließen</button></div>
   </div>
-  <p style="margin:8px 0 0" id="pdfP"><button type="button" class="ghost" id="pdfb" style="padding:2px 12px;font-size:.78rem;font-weight:400">PDF-Datei einlesen</button><input type="file" id="pdff" accept="application/pdf,.pdf" class="hide"></p>
   <p class="hint" id="det">Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein.</p>
 </section>
 
-<section id="outS" class="hide">
-  <h2>🪡 Deine Anleitung auf Deutsch</h2>
-  <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
-  <ol id="out"></ol>
-  <div class="row noprint" id="spB"><button type="button" id="sp">Als Projekt speichern</button></div>
-  <div id="spS" class="pk hide noprint" style="margin-top:12px">
-    <label for="sp-t">Wie soll das Projekt heißen?</label>
-    <input id="sp-t" type="text" autocomplete="off" maxlength="80">
-    <div class="row"><button type="button" id="sp-ok">Speichern</button><button type="button" class="ghost" id="sp-no">Abbrechen</button><span id="sp-st" class="hint" role="status"></span></div>
-  </div>
-  <p class="hint noprint">Haken setzen = Reihe erledigt. Gestrichelt unterstrichen = nicht erkannt.</p>
-  <p class="hint noprint" id="unkn"></p>
-  <div class="row"><button class="ghost" id="pr">Drucken</button><button class="ghost" id="pkb">Anleitung festlegen</button><button class="ghost" id="rk">Haken zurücksetzen</button><button class="ghost" id="cl2">Leeren</button><button class="ghost" id="rb">Fehler melden</button></div>
-  <div id="repS" class="hide noprint" style="margin-top:12px">
-    <label>Was ist falsch oder was hättest du erwartet?</label>
-    <textarea id="rc" style="min-height:70px;font-family:inherit"></textarea>
-    <label class="ck hide" id="rpl"><input type="checkbox" id="rph" checked><img id="rpi" alt="Foto" style="height:44px;border-radius:8px"> Foto mitsenden</label>
-    <div class="row"><button id="rs">Senden</button><button class="ghost" id="ri">Als GitHub-Issue</button><span id="rst" class="hint"></span></div>
-    <p class="hint">Gesendet werden dein Originaltext, die Übersetzung, dein Kommentar und, wenn angehakt, das Foto. Sonst nichts.</p>
-  </div>
-</section>
-
 <section class="noprint" id="cntS">
-  <h2>🔢 Reihenzähler</h2>
-  <div class="row" style="justify-content:center;margin:0">
-    <button class="ghost big" id="cm" aria-label="Eine Reihe zurück">−</button>
-    <div class="cnt"><span id="cv">0</span><small>Reihe / Runde</small><small id="cv-cm" style="display:block;margin-top:2px"></small></div>
-    <button class="big" id="cplus" aria-label="Eine Reihe weiter">+</button>
-  </div>
-  <div class="row" style="justify-content:center"><button class="ghost" id="cz">Auf 0 setzen</button></div>
+  <h2>Reihenzähler</h2>
+  <span id="cv" role="status">0</span>
+  <p id="cv-cm"></p>
+  <div class="tasten"><button class="ghost" id="cm" aria-label="Eine Reihe zurück">−</button><button id="cplus" aria-label="Eine Reihe weiter">+</button></div>
+  <button class="still" id="cz">Auf 0 setzen</button>
+  <div class="gestrick hide" id="gst"><div id="gst-b"></div><p id="gst-t"></p></div>
 </section>
 
 <section id="glS">
-  <h2>📖 Wörterbuch (Glossar)</h2>
+  <h2>Wörterbuch</h2>
   <div class="row" style="margin-top:0">
     <button class="ghost tg on" id="gc">Diese Übersetzung</button><button class="ghost tg" id="ga">Gesamtglossar</button><button class="ghost tg" id="gf">★ Meine Begriffe</button>
   </div>
@@ -341,7 +404,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
 </section>
 
 <section class="noprint" id="szS">
-  <h2>📏 Maschenprobe umrechnen</h2>
+  <h2>Maschenprobe umrechnen</h2>
   <p class="hint lead" style="margin-top:0">Trage ein, was du weißt. Die Seite rechnet den Rest aus, in beide Richtungen.</p>
   <h3 class="gh2">1. Maschenproben (Maschen und Reihen auf 10 cm)</h3>
   <div class="grid">
@@ -371,8 +434,8 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <p class="hint">Fülle von jedem Paar nur das Feld aus, das du kennst. Das andere wird berechnet. Deine Maschenprobe bleibt gespeichert. Bei Mustersätzen bitte auf den Rapport runden.</p>
 </section>
 <section class="noprint" id="pjS">
-  <h2>🗂 Meine Projekte</h2>
-  <details class="flt" id="p-formbox">
+  <h2>Meine Projekte</h2>
+  <details class="flt neu" id="p-formbox">
     <summary>Projekt anlegen</summary>
     <div class="grid fg" style="margin-top:12px">
       <div style="grid-column:1/-1"><label for="p-title">Titel</label><input id="p-title" type="text" autocomplete="off" maxlength="80"></div>
@@ -405,8 +468,8 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <div class="row"><button type="button" class="ghost" id="p-mock-add" style="padding:4px 14px;font-size:.82rem;font-weight:400">Beispieldaten laden</button><button type="button" class="ghost" id="p-mock-del" style="padding:4px 14px;font-size:.82rem;font-weight:400">Beispieldaten entfernen</button><span class="hint" id="p-mock-st" style="margin:0"></span></div>
 </section>
 <section class="noprint" id="perS">
-  <h2>👤 Personen und Maße</h2>
-  <details class="flt" id="pe-formbox">
+  <h2>Personen und Maße</h2>
+  <details class="flt neu" id="pe-formbox">
     <summary>Person hinzufügen</summary>
     <div class="grid fg" style="margin-top:12px"><div style="grid-column:1/-1"><label for="pe-name">Name</label><input id="pe-name" type="text" autocomplete="off" maxlength="40"></div></div>
     <div class="grid fg" id="pe-grid" style="margin-top:10px"></div>
@@ -416,8 +479,8 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <div id="pe-list" style="margin-top:6px"></div>
 </section>
 <section class="noprint" id="nadS">
-  <h2>🪡 Meine Nadeln und Haken</h2>
-  <details class="flt" id="n-formbox">
+  <h2>Meine Nadeln und Haken</h2>
+  <details class="flt neu" id="n-formbox">
     <summary>Nadel oder Haken hinzufügen</summary>
     <div class="grid fg" style="margin-top:12px">
       <div><label for="n-art">Art</label><select id="n-art"></select></div>
@@ -438,8 +501,8 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <p class="hint" id="n-count"></p>
 </section>
 <section class="noprint" id="garnS">
-  <h2>🧶 Garn und Zubehör (einfach)</h2>
-  <details class="flt" id="s-form">
+  <h2>Garn und Zubehör</h2>
+  <details class="flt neu" id="s-form">
     <summary>Eintrag hinzufügen</summary>
     <div class="grid fg" style="margin-top:12px">
       <div><label for="s-kind">Art</label><select id="s-kind"></select></div>
@@ -454,58 +517,58 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
   <div id="s-list" style="margin-top:4px"></div>
 </section>
 <section class="noprint" id="ndS">
-  <h2>🧵 Nadelstärken</h2>
+  <h2>Nadelstärken</h2>
   <div class="row" style="margin-top:0"><label style="margin:0">Ich habe:</label><select id="ns"></select></div>
   <div class="res" id="nres"></div>
   <div class="res" id="nstock" style="font-size:1rem"></div>
   <details><summary class="hint">Ganze Tabelle (Stricknadeln)</summary><table id="nt"></table></details>
 </section>
 <section class="noprint" id="ortS">
-  <h2>📍 Meine Orte</h2>
+  <h2>Meine Orte</h2>
   <p class="hint" style="margin-top:0">Orte sind Etiketten, mit denen du Nadeln und Material markierst, zum Beispiel „Wohnzimmer“, „Nähzimmer“ oder „Reisetasche“. Hier kannst du sie umbenennen oder löschen. Die Einträge selbst bleiben dabei erhalten.</p>
   <div id="o-list"></div>
 </section>
 <section class="noprint" id="bkS">
-  <h2>💾 Meine Daten sichern</h2>
+  <h2>Meine Daten sichern</h2>
   <p class="hint" style="margin-top:0">Deine Projekte mit Anleitungen und Fotos, deine Nadeln, Merklisten und Einstellungen liegen nur auf diesem Gerät. Eine Sicherung schützt sie, falls das Gerät gelöscht oder gewechselt wird.</p>
   <div class="row"><button type="button" id="bk-save">Sicherung speichern</button><button type="button" class="ghost" id="bk-load">Sicherung einspielen</button><input type="file" id="bk-file" accept="application/json,.json" class="hide"></div>
   <p class="hint" id="bk-last"></p>
-  <p class="hint" id="bk-warn" style="color:#b4476d;font-weight:700"></p>
+  <p class="hint" id="bk-warn" style="color:#a1282c;font-weight:700"></p>
   <p class="hint" id="bk-msg"></p>
 </section>
 <section class="noprint" id="wsS">
-  <h2>💡 Wunsch oder Idee</h2>
+  <h2>Wunsch oder Idee</h2>
   <textarea id="wc" style="min-height:90px;font-family:inherit" placeholder="Was soll die Seite noch können?"></textarea>
   <div class="row"><button id="ws">Wunsch senden</button><button class="ghost" id="wi">Als GitHub-Issue</button><span id="wst" class="hint"></span></div>
 </section>
 <section class="noprint" id="faqS" style="order:90">
-  <h2>❓ Hilfe und häufige Fragen</h2>
+  <h2>Hilfe und häufige Fragen</h2>
   <div class="faq">
     <h3>So geht’s in drei Schritten</h3>
     <ul>
-      <li><b>1. Anleitung einfügen:</b> Kopiere den englischen oder französischen Text in das Feld oder tippe ihn ab. Du kannst auch ein Foto (📷) machen oder auswählen.</li>
+      <li><b>1. Anleitung einfügen:</b> Kopiere den englischen oder französischen Text in das Feld oder tippe ihn ab. Du kannst auch ein Foto oder eine PDF-Datei einlesen.</li>
       <li><b>2. „Übersetzen“ antippen:</b> Die Seite erkennt selbst, ob die Anleitung englisch (US oder UK), französisch oder niederländisch ist und ob sie zum Stricken oder Häkeln gehört. Das Ergebnis steht dann ganz oben.</li>
-      <li><b>3. Abarbeiten:</b> Setze bei jeder fertigen Reihe einen Haken. Die nächste offene Reihe ist hervorgehoben, und dein Stand bleibt gespeichert.</li>
+      <li><b>3. Abarbeiten:</b> Tippe auf jede fertige Reihe, dann bekommt sie einen Haken. Die nächste offene Reihe ist groß hervorgehoben, und dein Stand bleibt gespeichert.</li>
     </ul>
 
     <h3>Anleitung einfügen</h3>
     <details><summary>Wie schreibe ich meine Anleitung ins Feld?</summary>
       <p>Eine Reihe pro Zeile: Drücke Enter, wenn eine neue Reihe beginnt. Reihennummern musst du nicht davor schreiben, die Seite nummeriert selbst („1. Reihe“, „2. Reihe“ …). Bei Anleitungen, die in Runden gearbeitet werden (z. B. mit Fadenring), steht „Runde“. Steht schon „Row 1:“, „Rnd 2:“ oder „Rang 3:“ davor, wird das übernommen. Der Knopf „Beispiel“ füllt das Feld mit einem Probetext.</p></details>
     <details><summary>Wie funktioniert die Foto-Erkennung?</summary>
-      <p>Tippe auf „📷 Foto“ und wähle ein Bild. Die Seite liest den Text, trägt ihn in das Textfeld ein und übersetzt ihn. Beim ersten Mal wird die Texterkennung nachgeladen, dafür brauchst du Internet. Das kann einen Moment dauern.</p>
+      <p>Tippe auf „Foto einlesen“ und wähle ein Bild. Die Seite liest den Text, trägt ihn in das Textfeld ein und übersetzt ihn. Beim ersten Mal wird die Texterkennung nachgeladen, dafür brauchst du Internet. Das kann einen Moment dauern.</p>
       <p><b>Für gute Ergebnisse:</b> gutes Licht, gerade von oben fotografieren, nah herangehen und nur die Anleitung aufnehmen. Gedruckter Text klappt gut, mehrspaltige Zeitschriftenseiten meist auch. Handschrift und Strickschriften mit Symbolen werden nicht erkannt.</p>
       <p><b>Wichtig:</b> Lies den erkannten Text im Feld kurz durch und korrigiere Lesefehler. Tippe danach noch einmal auf „Übersetzen“. Das Foto bleibt auf deinem Gerät.</p>
       <p><b>Prüfansicht:</b> Nach dem Foto erscheint „Erkannte Textblöcke prüfen“. Dort siehst du dein Foto und den erkannten Text in Blöcken (zum Beispiel Spalten). Du kannst Blöcke mit den Pfeilen verschieben, löschen, zusammenfügen oder den Text verbessern. Die Übersetzung passt sich sofort an.</p>
       <p><b>Tipp für das iPad:</b> Das iPad kann Text in Bildern selbst sehr gut erkennen. Tippe in der Prüfansicht auf den Text im Bild und halte gedrückt, wähle „Alles auswählen“ und „Kopieren“ und füge den Text oben im Textfeld ein.</p></details>
     <details><summary>Kann ich auch eine PDF-Datei einlesen?</summary>
-      <p>Ja. Unter dem Foto-Bereich gibt es den kleinen Knopf „PDF-Datei einlesen“. Die Seite liest den Text direkt aus der Datei, auch bei mehreren Spalten, und ist dabei meist genauer als bei einem Foto. Eingescannte PDF-Dateien enthalten nur Bilder, sie liest die Seite nicht. Dafür nimmst du ein Foto oder einen Screenshot. Beim ersten Mal wird der PDF-Leser nachgeladen, dafür brauchst du Internet. Die Datei bleibt auf deinem Gerät.</p></details>
+      <p>Ja. Neben „Foto einlesen“ gibt es den Knopf „PDF einlesen“. Die Seite liest den Text direkt aus der Datei, auch bei mehreren Spalten, und ist dabei meist genauer als bei einem Foto. Eingescannte PDF-Dateien enthalten nur Bilder, sie liest die Seite nicht. Dafür nimmst du ein Foto oder einen Screenshot. Beim ersten Mal wird der PDF-Leser nachgeladen, dafür brauchst du Internet. Die Datei bleibt auf deinem Gerät.</p></details>
     <details><summary>Wo stehen Material, Größen und Maschenprobe?</summary>
-      <p>Wenn deine Anleitung Abschnitte wie „Materials“, „Sizes“ oder „Gauge“ hat (oder „Materiaal“, „Maten“, „Stekenproef“, „Fournitures“, „Tailles“, „Échantillon“), übersetzt die Seite sie und zeigt sie ganz oben, ohne Haken. Haken gibt es nur bei den Reihen und Runden der Anleitung.</p></details>
+      <p>Wenn deine Anleitung Abschnitte wie „Materials“, „Sizes“ oder „Gauge“ hat (oder „Materiaal“, „Maten“, „Stekenproef“, „Fournitures“, „Tailles“, „Échantillon“), übersetzt die Seite sie und zeigt sie ganz oben, ohne Haken. Tippe dort auf „Zeigen“. Haken gibt es nur bei den Reihen und Runden der Anleitung.</p></details>
     <details><summary>Was passiert mit Text, der keine Anleitung ist?</summary>
       <p>Materiallisten, Hinweise und andere Texte bleiben unverändert stehen. Übersetzt werden nur die Anweisungen, die Reihen mit Haken erscheinen an der passenden Stelle. Den Beginn erkennt die Seite an Überschriften wie „Pattern“ oder „Anleitung“.</p>
-      <p>Ist sie unsicher, fragt sie nach: Tippe auf den Absatz, mit dem die Anleitung beginnt, und danach auf den, mit dem sie endet. Das geht auch jederzeit über „Anleitung festlegen“.</p></details>
+      <p>Ist sie unsicher, fragt sie nach: Tippe auf den Absatz, mit dem die Anleitung beginnt, und danach auf den, mit dem sie endet. Das geht auch jederzeit über „Mehr“ und „Anleitung festlegen“.</p></details>
     <details><summary>Sprache oder „Stricken/Häkeln“ wurde falsch erkannt. Was tun?</summary>
-      <p>Unter den Knöpfen siehst du, was erkannt wurde, zum Beispiel „Englisch (UK), Häkeln“. Liegt die Seite falsch, wähle in den beiden Auswahlfeldern selbst aus. Wichtig bei Häkeln: Amerikanische und britische Begriffe unterscheiden sich. „dc“ ist im US-Englisch ein Stäbchen, im UK-Englisch eine feste Masche.</p></details>
+      <p>Öffne „Originaltext ansehen und ändern“. Unter den Knöpfen siehst du, was erkannt wurde, zum Beispiel „Englisch (UK), Häkeln“. Liegt die Seite falsch, wähle in den beiden Auswahlfeldern selbst aus. Wichtig bei Häkeln: Amerikanische und britische Begriffe unterscheiden sich. „dc“ ist im US-Englisch ein Stäbchen, im UK-Englisch eine feste Masche.</p></details>
 
     <h3>Ergebnis</h3>
     <details><summary>Was bedeuten die deutschen Kürzel?</summary>
@@ -516,7 +579,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
         <li><b>Hinr. / Rückr.</b> = Hinreihe (rechte Seite) / Rückreihe (linke Seite)</li>
       </ul>
       <p>Alle Begriffe findest du außerdem im Glossar.</p></details>
-    <details><summary>Warum sind manche Wörter gestrichelt unterstrichen?</summary>
+    <details><summary>Warum sind manche Wörter gepunktet unterstrichen?</summary>
       <p>Diese Wörter hat die Seite nicht erkannt und deshalb nicht übersetzt. Oft ist es normaler Fließtext oder ein Lesefehler bei einem Foto. Prüfe die Stelle und suche sie im Glossar.</p></details>
     <details><summary>Wie zuverlässig ist die Übersetzung?</summary>
       <p>Die Seite arbeitet mit einem Wörterbuch aus bekannten Abkürzungen und häufigen Wendungen, ohne künstliche Intelligenz. Das funktioniert bei Standardanleitungen gut. Bei ungewöhnlichen Formulierungen wirf bitte einen kurzen Blick darauf.</p></details>
@@ -529,7 +592,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <details><summary>Wie merke ich mir wichtige Begriffe?</summary>
       <p>Tippe in der Liste auf den Stern (☆). Alle gemerkten Begriffe findest du unter „★ Meine Begriffe“. Sie bleiben auf diesem Gerät gespeichert.</p></details>
     <details><summary>Ein Begriff fehlt im Wörterbuch. Was tun?</summary>
-      <p>Tippe unter der Liste auf „Fehlt ein Begriff? Melden“ und trage Begriff, Sprache und, wenn du es weißt, die Bedeutung ein. Findet die Suche nichts, erscheint direkt ein Knopf, um den gesuchten Begriff zu melden. Nicht erkannte Wörter in deiner Anleitung (gestrichelt unterstrichen) kannst du mit einem Klick melden.</p></details>
+      <p>Tippe unter der Liste auf „Fehlt ein Begriff? Melden“ und trage Begriff, Sprache und, wenn du es weißt, die Bedeutung ein. Findet die Suche nichts, erscheint direkt ein Knopf, um den gesuchten Begriff zu melden. Nicht erkannte Wörter in deiner Anleitung (gepunktet unterstrichen) kannst du mit einem Klick melden.</p></details>
     <details><summary>Was passiert mit Wörtern, die die Seite nicht kennt?</summary>
       <p>Die Seite sammelt solche Wörter anonym, damit das Wörterbuch wächst. Gesendet werden nur das Wort und ein kurzes Stück Text drumherum, ohne Namen, Fotos oder die ganze Anleitung. Jedes Wort wird nur einmal gemeldet. Wenn du das nicht möchtest, nimm unter dem Wörterbuch den Haken bei „Wörter … anonym melden“ heraus.</p></details>
     <details><summary>Wofür ist der Reihenzähler?</summary>
@@ -539,7 +602,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <details><summary>Nadelstärken umrechnen</summary>
       <p>Wähle deine Nadelstärke in Millimeter, US oder UK. Die Seite zeigt dir die passenden Werte in den anderen Systemen. Die Tabelle gilt für Stricknadeln.</p></details>
     <details><summary>Leeren, Rückgängig, Haken zurücksetzen, Drucken</summary>
-      <p><b>Leeren</b> löscht den Text und die Übersetzung. Hast du das aus Versehen gedrückt, bringt „↩ Rückgängig“ alles zurück, solange du nichts Neues eingibst. <b>Haken zurücksetzen</b> entfernt nur die Häkchen. <b>Drucken</b> druckt die Anleitung ohne Knöpfe und Hintergrund.</p></details>
+      <p>Diese Punkte findest du oben rechts unter „Mehr“. <b>Leeren</b> löscht den Text und die Übersetzung. Hast du das aus Versehen gedrückt, bringt „Rückgängig“ alles zurück, solange du nichts Neues eingibst. <b>Haken zurücksetzen</b> entfernt nur die Häkchen. <b>Drucken</b> druckt die Anleitung ohne Knöpfe und Hintergrund.</p></details>
     <details><summary>Bleibt mein Fortschritt gespeichert?</summary>
       <p>Ja, aber nur auf diesem Gerät, und zwar in dem Programm, mit dem du ins Internet gehst (dem „Browser“). Auf anderen Geräten siehst du ihn nicht. Löschst du die Daten dieses Programms, ist er weg.</p></details>
     <details><summary>Kann ich die Seite wie eine App nutzen?</summary>
@@ -549,7 +612,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <details><summary>Wie lege ich ein Projekt an?</summary>
       <p>Wechsle oben auf „Projekte“ und öffne „Projekt anlegen“. Nur der Titel ist Pflicht, alles andere trägst du ein, wenn du magst: Status, Projektart, Technik, Maschenart, Garndicke, für wen, Frist, Größe, Komplexität (1 bis 3 Knäuel), geschätzte Dauer, Lauflänge, Garnmenge, die Anleitung und die benötigten Nadeln. Tippe in der Liste auf ein Projekt, dann siehst du oben die Übersicht und unten das Änderungsprotokoll. Den Status kannst du dort direkt ändern.</p></details>
     <details><summary>Wie speichere ich eine Übersetzung als Projekt?</summary>
-      <p>Tippe unter der Übersetzung auf „Als Projekt speichern“ und gib einen Titel ein. Das Projekt bekommt den Status „Startbereit“ und behält Text, Haken und Zähler für sich. Unter „Projekte“ machst du mit „Weiterstricken“ genau dort weiter. Sobald du einen Haken setzt oder zählst, wechselt der Status auf „In Arbeit“. Den Text kannst du jederzeit verbessern: ändern und auf „Übersetzen“ tippen, die Haken bleiben stehen.</p></details>
+      <p>Tippe oben auf „Als Projekt speichern“ und gib einen Titel ein. Das Projekt bekommt den Status „Startbereit“ und behält Text, Haken und Zähler für sich. Für eine neue Übersetzung tippst du auf „Mehr“ und „Projekt schließen“. Unter „Projekte“ machst du mit „Weiterstricken“ genau dort weiter. Sobald du einen Haken setzt oder zählst, wechselt der Status auf „In Arbeit“. Den Text kannst du jederzeit verbessern: ändern und auf „Übersetzen“ tippen, die Haken bleiben stehen.</p></details>
     <details><summary>Wie füge ich Fotos zu einem Projekt hinzu?</summary>
       <p>Öffne das Projekt unter „Projekte“. Bei „Fotos“ kannst du ein Foto vom fertigen Stück und bis zu fünf Fotos der Anleitung hinzufügen. Tippe auf ein Foto, um es groß zu sehen oder zu löschen. Die Fotos werden verkleinert und bleiben auf deinem Gerät. In der Sicherung sind sie enthalten.</p></details>
     <details><summary>Was ist ein Entwurf?</summary>
@@ -578,17 +641,18 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
     <details><summary>Was kostet die Seite, und was passiert mit meinen Daten?</summary>
       <p>Sie ist kostenlos und braucht keine Anmeldung. Deine Anleitungen, Fotos und Haken bleiben auf deinem Gerät. Nur wenn du „Fehler melden“ oder „Wunsch oder Idee“ nutzt, werden die Angaben gesendet. Zusätzlich meldet die Seite Wörter, die das Wörterbuch nicht kennt, anonym (mit einigen Nachbarwörtern, ohne Namen und Fotos). Das lässt sich unter dem Wörterbuch ausschalten. Ein Foto geht nur mit, wenn du es angehakt lässt. Schriften und die Texterkennung werden aus dem Internet geladen.</p></details>
     <details><summary>Etwas stimmt nicht oder ich wünsche mir etwas</summary>
-      <p>Unter deiner deutschen Anleitung findest du „Fehler melden“. Beschreibe kurz, was falsch ist oder was du erwartet hättest. Dein Originaltext und die Übersetzung werden automatisch mitgeschickt. Neue Ideen schreibst du in die Box „Wunsch oder Idee“.</p></details>
+      <p>Oben rechts unter „Mehr“ findest du „Fehler melden“. Beschreibe kurz, was falsch ist oder was du erwartet hättest. Dein Originaltext und die Übersetzung werden automatisch mitgeschickt. Neue Ideen schreibst du in die Box „Wunsch oder Idee“.</p></details>
   </div>
 </section>
 <input type="file" id="fo-in" accept="image/*" class="hide">
 <dialog id="fv" aria-label="Foto"><img id="fv-i" alt="Foto"><div class="row" style="justify-content:center"><button type="button" id="fv-x">Schließen</button><button type="button" class="ghost" id="fv-d">Foto löschen</button></div></dialog>
-<div class="stitches deco" style="order:98"></div>
-<footer id="ver" style="order:99"></footer>
 </main>
+<div class="fuss"><figure class="quote" id="qt"></figure><footer id="ver"></footer></div>
+<div class="meldung hide" id="meldung" role="status"><span></span><button type="button"></button></div>
 
 <script>
 const CHANGES=[
+["5.16","25.12.2026","Neue Oberfläche: Der Reihenzähler steht beim Stricken immer rechts neben der Anleitung. Die aktuelle Reihe ist groß hervorgehoben, zum Abhaken tippst du irgendwo auf die Zeile. Ein kleines Gestrick zeigt, wie weit du bist. Seltene Funktionen liegen unter „Mehr“, Material und Originaltext lassen sich auf- und zuklappen."],
 ["5.15","25.12.2026","Fotos in Projekten: ein Foto vom fertigen Stück und bis zu fünf von der Anleitung. Ein für die Übersetzung aufgenommenes Foto kommt beim Speichern automatisch ins Projekt. Die Sicherung enthält jetzt auch alle Projekte mit Anleitungen, Haken, Zählern und Fotos. Beim Einspielen wird entweder alles übernommen oder nichts verändert."],
 ["5.14","25.12.2026","Übersetzung als Projekt speichern: Jedes Projekt hat jetzt seine eigene Anleitung, eigene Haken und einen eigenen Zähler. Mit „Weiterstricken“ machst du genau dort weiter. Neuer Status „Startbereit“. Noch nicht gespeicherte Texte bleiben als Entwurf erhalten, und beim Ändern des Textes bleiben die Haken stehen. Beim nächsten Öffnen ist die Seite wieder dort, wo du aufgehört hast."],
 ["5.13","25.12.2026","Foto: Bei mehrspaltigen Seiten wird jetzt auch der obere Teil mit Titel und Material gelesen. Übersetzung: „herhaal vanaf *“ und „loosely“ werden jetzt richtig übersetzt, und nach „wdh.“ steht kein doppelter Punkt mehr."],
@@ -2320,14 +2384,15 @@ function row(line,lang,used,cr){
     const n=m[2].replace(/\s*(?:[-–—]|to|[àa]|t\/m|tot)\s*/gi,"–").replace(/\s*(?:&|and|et|en)\s*/gi," + ").replace(/\s*,\s*/g,", ");
     lb=/^\d+$/.test(n)?`${n}. ${typ}`:`${typ==="Runde"?"Runden":"Reihen"} ${n}`;
     if(m[3]){const s=m[3].trim();
-      lb+=` (${/^(rs|right side|endroit|end\.?)$/i.test(s)?"Hinr.":/^(ws|wrong side|envers|env\.?)$/i.test(s)?"Rückr.":esc(s)})`}
+      lb+=` <small>(${/^(rs|right side|endroit|end\.?)$/i.test(s)?"Hinr.":/^(ws|wrong side|envers|env\.?)$/i.test(s)?"Rückr.":esc(s)})</small>`}
     rest=line.slice(m[0].length);
   }
   const li=document.createElement("li");
   if(!lb)li.className="nolb";
   li.dataset.src=line.slice(0,240);
   li.innerHTML=`<input type="checkbox" aria-label="erledigt">${lb?`<span class="lb">${lb}</span>`:""}<span class="st">${tr(rest.trim(),lang,used,cr)}</span>`;
-  li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save();if(e.target.checked)working()};
+  li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save();if(e.target.checked){working();zeigCur()}};
+  li.onclick=e=>{if(e.target!==li.firstChild&&String(getSelection())==="")li.firstChild.click()};
   return li;
 }
 
@@ -2346,6 +2411,7 @@ function chunks(u){
 }
 function plain(u,hd){const li=document.createElement("li");li.className="plain"+(hd?" hd":"");li.innerHTML=`<span class="st">${esc(u)}</span>`;return li}
 // Material, Größen und Maschenprobe: übersetzt nach oben, ohne Haken
+const ihd=t=>{const li=plain(t,true);li.classList.add("inf");return li};
 const IH=[[FRE(/^(materials?|what you(?:'ll)? need|you will need|supplies|notions|materiaal|materialen|benodigdheden|fournitures|materiel|materialien)$/i),"Material"],[FRE(/^(sizes?|sizing|finished (?:measurements|size)|measurements|maten|tailles?|gro(?:ß|ss|s)en)$/i),"Größen"],[FRE(/^(gauge|tension|stekenproef|echantillon|maschenprobe)$/i),"Maschenprobe"]];
 const STARTACT=/^(cast on|co\b|join\b|work\b|knit\b|purl\b|k\d|p\d|rep\b|repeat\b|begin\b|start\b|monter\b|tricoter\b|travailler\b|commencer\b|opzetten\b|breien\b|zet\b|werk\b|haak\b|crochet\b|chain\b|ch\b)/i;
 function infoScan(units,lang,cr,rg){
@@ -2405,11 +2471,11 @@ function build(units,lang,cr,used,rg){
   let n=0;
   units.forEach((u,i)=>{
     const k=kinds[i];
-    if(k==="ihead"){top.push(plain(info[i].t,true));lastT=info[i].t;return}
+    if(k==="ihead"){top.push(ihd(info[i].t));lastT=info[i].t;return}
     if(k==="info"){
-      if(info[i].t!==lastT){top.push(plain(info[i].t,true));lastT=info[i].t}
+      if(info[i].t!==lastT){top.push(ihd(info[i].t));lastT=info[i].t}
       const src=info[i].inline?u.replace(/^[^:–-]+[:–-]\s+/,""):u;
-      const li=document.createElement("li");li.className="plain info";li.innerHTML=`<span class="st">${tr(src,lang,used,cr).replace(/<span class="unk">([^<]*)<\/span>/g,"$1")}</span>`;top.push(li);return}
+      const li=document.createElement("li");li.className="plain info inf";li.innerHTML=`<span class="st">${tr(src,lang,used,cr).replace(/<span class="unk">([^<]*)<\/span>/g,"$1")}</span>`;top.push(li);return}
     if(k==="ins"){
       if(auto&&cand[i]){n++;els.push(row((rd?"Rnd ":"Row ")+n+": "+u,lang,used,cr))}
       else chunks(u).forEach(c=>els.push(row(c,lang,used,cr)));
@@ -2426,7 +2492,7 @@ function run(){
   const cr=$("craft").value==="auto"?d.craft:$("craft").value,cn={k:"Stricken",h:"Häkeln",t:"Tunesisch häkeln"},manual=sel!=="auto"||$("craft").value!=="auto";
   $("det").textContent=!raw.trim()?"Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein."
     :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
-  resetRb();
+  resetRb();still();
   const used=new Map(),out=$("out"),old=rowsNow().map(li=>({s:li.dataset.src,d:li.classList.contains("done")}));
   out.innerHTML="";
   const units=raw.split("\n").map(l=>l.trim().replace(/\b(\d+)\s?(?:e|ste|de|er|re|[èe]re|[èe]me)\s+(naald|nld|rij|ronde|toer|rang|tour)\b(?=\s*[:.\-–])/gi,"$2 $1")).filter(Boolean);
@@ -2435,28 +2501,47 @@ function run(){
   res.els.forEach(li=>out.appendChild(li));
   keepTicks(old);ranT=$("in").value;lastCr=cr;
   $("outS").classList.toggle("hide",!units.length);
+  $("in-h").textContent=units.length?"Originaltext ansehen und ändern":"Original-Anleitung einfügen";if(!units.length)inAuf(true);
+  {const T=[...out.querySelectorAll(".inf.hd")].map(x=>x.textContent),m=[...new Set(T)];$("matz").classList.toggle("hide",!m.length||!rowsNow().length);
+   $("matz").textContent=m.length>1?m.slice(0,-1).join(", ")+" und "+m[m.length-1]:m[0]||"";if(m.length&&!rowsNow().length)matAuf(true)}
   if(res.unc&&!rng&&units.length)openPk(true);else $("pk").classList.add("hide");
   updCur();save();lastUsed=used;renderGl();renderUnk();renderBar();
 }
+
+const inAuf=b=>{$("inS").querySelector("details").open=b};
+const matAuf=b=>{$("out").classList.toggle("zu",!b);$("matz").classList.toggle("zu",!b);$("matz").setAttribute("aria-expanded",b)};
+$("matz").onclick=()=>matAuf($("out").classList.contains("zu"));
+const oben=()=>window.scrollTo({top:0,behavior:"smooth"});
+// Kurze Meldung unten, auf Wunsch mit „Rückgängig“
+let sagTm=null;
+function still(){clearTimeout(sagTm);$("meldung").classList.add("hide")}
+function sag(t,undo){
+  const m=$("meldung"),b=m.lastElementChild;m.firstElementChild.textContent=t;b.textContent=undo?"Rückgängig":"Schließen";
+  b.onclick=()=>{still();if(undo)undo()};m.classList.remove("hide");clearTimeout(sagTm);sagTm=setTimeout(still,undo?8000:4000);
+}
+const menuZu=()=>{$("menue").classList.add("hide");$("mehr").setAttribute("aria-expanded","false")};
+$("mehr").onclick=()=>{const zu=$("menue").classList.toggle("hide");$("mehr").setAttribute("aria-expanded",!zu)};
+document.addEventListener("click",e=>{if(!e.target.closest("#mehr"))menuZu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("menue").classList.contains("hide")){menuZu();$("mehr").focus()}});
 
 const EXS=[
 "Row 1 (RS): k2, p2, yo, k2tog, sl1, k1, psso\nRow 2: k to last 3 sts, p3\nRnd 3: kfb, k3, ssk, rep from * to end",
 "Rang 1 (endroit): 2 m.e, 2 m.env, jeté, 2 m ens, répéter de * jusqu'à la fin\nRang 2: m.e jusqu'à 3 m de la fin, 3 m.env\nTour 3: monter 24 m, fermer en rond",
 "ch 4, sl st to join, 8 dc in ring\nch 1, 2 sc in each st around, sl st to first sc\nFasten off, weave in ends"];
 let ei=0;
-$("go").onclick=()=>{run();reportUnknown(false);$("outS").querySelector("details").open=true;$("outS").scrollIntoView({behavior:"smooth",block:"start"})};
+$("go").onclick=()=>{run();reportUnknown(false);if(UNITS.length){inAuf(false);oben()}};
 $("mode").onchange=run;$("craft").onchange=run;
-$("ex").onclick=()=>neu(()=>{fresh(cur);$("in").value=EXS[ei++%EXS.length];run()});
+$("ex").onclick=()=>neu(()=>{fresh(cur);$("in").value=EXS[ei++%EXS.length];run();inAuf(false);oben()});
 $("pr").onclick=()=>print();
 
 // ---- Fehler melden ----
 function sent(){
   $("repS").classList.add("hide");$("rc").value="";$("rst").textContent="";
-  $("rb").textContent=`✓ Feedback gesendet, danke ${NAME}!`;$("rb").classList.add("sent");
+  $("rb").textContent=`✓ Feedback gesendet, danke ${NAME}!`;$("rb").classList.add("sent");sag(`Gesendet, danke ${NAME}!`);
 }
 function resetRb(){$("rb").textContent="Fehler melden";$("rb").classList.remove("sent")}
 $("chg").innerHTML=CHANGES.map(c=>`<li><b>Version ${c[0]}</b>${c[1]?` (${c[1]})`:""}: ${esc(c[2])}</li>`).join("");
-$("ver").innerHTML=`Mit <b>♥</b> für ${esc(NAME)}<br>Version ${esc(VERSION)} · Stand ${esc(STAND)}`;
+$("ver").innerHTML=`Mit <b>♥</b> für ${esc(NAME)}<br>Version ${esc(VERSION)}, Stand ${esc(STAND)}`;
 // Push aufs Handy: ntfy-App installieren und dieses Thema abonnieren (frei wählbar, möglichst unratbar)
 const NTFY="maschen-bugs-x7f3q9k2vw";
 const SLUG=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||location.hostname):"";
@@ -2476,7 +2561,8 @@ async function pushPhoto(id){
   if(!r.ok)throw 0;
   return ((await r.json()).attachment||{}).url||"";
 }
-$("rb").onclick=()=>{$("repS").classList.toggle("hide");$("ri").classList.toggle("hide",!SLUG);photoUI()};
+$("rb").onclick=()=>{$("repS").classList.toggle("hide");if(!$("repS").classList.contains("hide"))oben();$("ri").classList.toggle("hide",!SLUG);photoUI()};
+$("rx").onclick=()=>$("repS").classList.add("hide");
 $("rs").onclick=async e=>{
   const id=newId(),ph=wantPhoto(),btn=e.target;
   btn.disabled=true;$("rst").textContent="Sende …";
@@ -2487,7 +2573,7 @@ $("rs").onclick=async e=>{
   let fail=false;
   if(ph){try{await pushPhoto(id)}catch{fail=true}}
   btn.disabled=false;sent();
-  if(fail)$("rb").textContent+=" (Foto ging nicht durch)";
+  if(fail)sag("Die Meldung ist angekommen, das Foto ging nicht durch.");
 };
 $("ri").onclick=async()=>{
   const id=newId(),w=open("about:blank","_blank");
@@ -2530,16 +2616,16 @@ function keepTicks(old){
   let j=p;for(let i=p;i<m-q;i++){let k=j;while(k<n-q&&!like(i,k))k++;if(k<n-q){if(old[i].d)tick(L[k]);j=k+1}}
 }
 function applyW(w){
-  loading=true;
+  loading=true;still();
   try{
     snap=null;photo=null;ocrText="";pend=null;afterSp=null;["un","rv","dfA","spS","repS"].forEach(i=>$(i).classList.add("hide"));$("ocr").textContent="";
-    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;$("cv").textContent=zc;
+    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;zahl();
     $("out").innerHTML="";$("in").value=w.rt!=null?w.rt:w.t||"";run();
     const L=rowsNow();
     if(w.k)w.k.forEach(([i,src])=>{const li=L[i]&&L[i].dataset.src===src?L[i]:L.find(x=>x.dataset.src===src&&!x.classList.contains("done"));if(li)tick(li)});
     else(w.d||[]).forEach((v,i)=>{const li=$("out").children[i];if(v&&li&&li.dataset.src!==undefined)tick(li)});   // Stand vor 5.14
     if(w.rt!=null)$("in").value=w.t||"";
-    updCur();
+    updCur();inAuf(!UNITS.length||w.rt!=null);matAuf(!rowsNow().length);
   }finally{loading=false}
 }
 function leave(){if(rvTm){clearTimeout(rvTm);rvTm=null;rvApply()}save()}
@@ -2549,7 +2635,7 @@ function openP(id,quiet){
   if(cur!==id){leave();setCur(id);applyW(readW(WK(id))||{});updCm();save()}
   renderBar();if(quiet)return;
   showTab("u");
-  const has=$("in").value.trim(),sec=$(has?"outS":"inS");sec.querySelector("details").open=true;
+  const has=$("in").value.trim(),sec=$(has?"outS":"inS");if(!has)inAuf(true);
   const li=has&&$("out").querySelector("li.cur");(li&&rowsNow().some(x=>x.classList.contains("done"))?li:has?$("pbS"):sec).scrollIntoView({behavior:"smooth",block:li?"center":"start"});
 }
 function closeP(){if(!cur)return;leave();setCur(null);applyW(readW(KEY)||{});updCm();renderBar()}
@@ -2570,15 +2656,15 @@ $("df-s").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(
 // Neuer Text ohne alte Haken; start = Projekt (oder Entwurf), für das er gedacht ist
 function fresh(start){
   if(cur!==start){if(start&&projects.all().some(x=>x.id===start))openP(start,true);else closeP()}
-  $("out").innerHTML="";rng=null;zc=0;$("cv").textContent=0;updCm();
+  $("out").innerHTML="";rng=null;zc=0;zahl();updCm();still();
 }
 function askTitle(f){
   afterSp=f||null;
   const first=(UNITS.find(u=>u.length>2)||"").replace(/\s+/g," ").trim();
   $("sp-t").value=first.length<=50&&!LABS.test(first)&&!/[:;*]|\d+\s*(?:sts?|m|cm)\b/i.test(first)&&UNITS.length>1?first:"";
-  $("sp-st").textContent="";$("outS").querySelector("details").open=true;$("spS").classList.remove("hide");$("spS").scrollIntoView({behavior:"smooth",block:"center"});$("sp-t").focus({preventScroll:true});
+  $("sp-st").textContent="";$("spS").classList.remove("hide");$("spS").scrollIntoView({behavior:"smooth",block:"center"});$("sp-t").focus({preventScroll:true});
 }
-$("sp").onclick=()=>askTitle();
+$("sp").onclick=()=>{if(ranT!==$("in").value)run();askTitle()};
 $("sp-no").onclick=()=>{afterSp=null;$("spS").classList.add("hide")};
 $("sp-t").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("sp-ok").click()}};
 $("sp-ok").onclick=()=>{
@@ -2603,18 +2689,22 @@ function working(){
 const goLabel=p=>["Fertig","Verschenkt"].includes(p.status)?"Anleitung ansehen":(p.tech||[]).length&&!(p.tech||[]).includes("k")?"Weiterhäkeln":"Weiterstricken";
 function renderBar(){
   if(!projects)return;
-  const p=curProj(),has=!!$("in").value.trim();let h="",t="";
+  const p=curProj(),has=!!$("in").value.trim();let h="",l=null,t="";
   if(p){
-    h=`<b>🧶 ${esc(p.title)}</b><span class="sb sb-${SCLS[p.status]||"idee"}">${esc(p.status)}</span><span class="sp"></span><button type="button" class="ghost" data-b="show">Zum Projekt</button><button type="button" class="ghost" data-b="close">Projekt schließen</button>`;
-    t=has?"Text, Haken und Zähler werden in diesem Projekt gespeichert. Für eine neue Übersetzung schließe das Projekt.":"Füge unten die Anleitung ein. Sie wird in diesem Projekt gespeichert.";
+    h=`<b>${esc(p.title)}</b><span class="sb sb-${SCLS[p.status]||"idee"}">${esc(p.status)}</span>`;
+    if(!has)t="Füge unten die Anleitung ein. Sie wird in diesem Projekt gespeichert.";
   }else{
-    const l=projects.all().filter(x=>!["Fertig","Verschenkt"].includes(x.status)).map(x=>({x,w:readW(WK(x.id))})).filter(z=>z.w&&(z.w.t||"").trim()).sort((a,b)=>(b.w.at||0)-(a.w.at||0))[0];
-    if(l){h=`<span>Zuletzt geöffnet:</span><b>${esc(l.x.title)}</b><span class="sp"></span><button type="button" data-b="open" data-id="${esc(l.x.id)}">${goLabel(l.x)}</button>`;if(has)t="Der Text unten ist ein Entwurf. Er bleibt erhalten, auch wenn du ein Projekt öffnest."}
+    if(has)h='<b>Neue Übersetzung</b><span class="sb sb-idee">Entwurf</span>';
+    l=projects.all().filter(x=>!["Fertig","Verschenkt"].includes(x.status)).map(x=>({x,w:readW(WK(x.id))})).filter(z=>z.w&&(z.w.t||"").trim()).sort((a,b)=>(b.w.at||0)-(a.w.at||0))[0];
   }
-  $("pb").innerHTML=h;$("pb-h").textContent=t;$("pbS").classList.toggle("hide",!h&&$("pb-full").classList.contains("hide"));
-  ["ph","pdfP"].forEach(i=>$(i).classList.toggle("hide",!!p&&has));["ex","cl","cl2","spB"].forEach(i=>$(i).classList.toggle("hide",!!p));
+  $("pb").innerHTML=h;$("pb-h").textContent=t;$("pb").parentNode.classList.toggle("hide",!h);
+  $("pbL").innerHTML=l?`<span>Zuletzt geöffnet: <b>${esc(l.x.title)}</b></span><button type="button"${has?' class="ghost"':""} data-b="open" data-id="${esc(l.x.id)}">${goLabel(l.x)}</button>`:"";
+  $("pbS").classList.toggle("hide",!h&&!l&&$("pb-full").classList.contains("hide"));
+  ["ph","pdfP"].forEach(i=>$(i).classList.toggle("hide",!!p&&has));["ex","cl"].forEach(i=>$(i).classList.toggle("hide",!!p));
+  ["spB","cl2"].forEach(i=>$(i).classList.toggle("hide",!!p||!has));["pr","pkb","rb","rk"].forEach(i=>$(i).classList.toggle("hide",!has));
+  $("menue").querySelectorAll("[data-b]").forEach(b=>b.classList.toggle("hide",!p));
 }
-$("pb").onclick=e=>{
+$("pbS").onclick=e=>{
   const b=e.target.closest("button[data-b]");if(!b)return;
   if(b.dataset.b==="open")openP(b.dataset.id);
   else if(b.dataset.b==="close"){closeP();window.scrollTo({top:0,behavior:"smooth"})}
@@ -2625,10 +2715,26 @@ $("in").addEventListener("paste",e=>{
   if(cur||!t||!v.trim()||EXS.includes(v)||x.selectionStart>0||x.selectionEnd<v.length)return;
   e.preventDefault();neu(()=>{fresh(null);$("in").value=t;run()});
 });
-function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur")}
-function setC(n){zc=Math.max(0,n);$("cv").textContent=zc;updCm();save()}
-$("cplus").onclick=()=>{setC(zc+1);working()};$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>setC(0);
-$("rk").onclick=()=>{[...$("out").children].forEach(li=>{li.classList.remove("done");li.firstChild.checked=false});updCur();save()};
+function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur");strick()}
+function zeigCur(){const c=$("out").querySelector("li.cur");if(c)c.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+// Fortschritt als wachsendes Gestrick: bis 14 Zeilen entspricht jede Maschenreihe einem Haken, darüber anteilig
+function strick(){
+  const L=rowsNow(),n=L.length,f=L.filter(x=>x.classList.contains("done")).length;
+  $("alles").classList.toggle("hide",!n||f<n);$("gst").classList.toggle("hide",!n);if(!n)return;
+  const R=Math.min(n,14),d=f===n?R:f?Math.max(1,Math.floor(f/n*R)):0,H=R*12+18,y0=H-6-d*12-5,k=lastCr==="k";let s="";
+  for(let r=0;r<R;r++){const y=H-6-(r+1)*12,c=r<d?(r===d-1?"#a63a63":"#d983a1"):"#e4dbe8";
+    for(let x=0;x<20;x++)s+=k?`<path d="M${(x*13+1.8).toFixed(1)} ${y}l4.7 9.5l4.7-9.5" stroke="${c}"/>`:`<ellipse cx="${x*13+6.5}" cy="${y+5}" rx="4.6" ry="3" stroke="${c}"/>`}
+  $("gst-b").innerHTML=`<svg viewBox="-6 0 276 ${H}" aria-hidden="true"><g fill="none" stroke-width="${k?3.6:2.8}" stroke-linecap="round" stroke-linejoin="round">${s}${k?`<path d="M-2 ${y0}H262" stroke="#4a1f38" stroke-width="4"/>`:""}</g>${k?`<circle cx="264" cy="${y0}" r="5" fill="#4a1f38"/>`:""}</svg>`;
+  $("gst-t").textContent=`${f} von ${n} erledigt`;
+}
+function zahl(){$("cv").textContent=zc;$("cv").classList.toggle("lang",zc>999)}
+function setC(n){zc=Math.max(0,n);zahl();updCm();save()}
+$("cplus").onclick=()=>{setC(zc+1);working()};$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>{const a=zc;if(!a)return;setC(0);sag("Der Zähler steht auf 0.",()=>setC(a))};
+$("rk").onclick=()=>{
+  const L=rowsNow(),a=L.filter(li=>li.classList.contains("done"));if(!a.length)return;
+  L.forEach(li=>{li.classList.remove("done");li.firstChild.checked=false});updCur();save();
+  sag("Alle Haken sind entfernt.",()=>{a.forEach(tick);updCur();save()});
+};
 $("in").oninput=()=>{save();if($("in").value.trim())$("un").classList.add("hide")};
 function shrink(f){return new Promise(res=>{
   const img=new Image(),u=URL.createObjectURL(f);
@@ -2640,7 +2746,7 @@ let snap=null;
 function clearAll(){
   const t=$("in").value;if(!t&&!$("out").children.length)return;
   snap={t,c:zc,p:photo,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
-  $("in").value="";run();setC(0);$("un").classList.remove("hide");
+  $("in").value="";run();setC(0);oben();$("un").classList.remove("hide");
 }
 $("cl").onclick=$("cl2").onclick=()=>neu(clearAll);
 $("un").onclick=()=>{
@@ -2824,7 +2930,7 @@ $("pf").onchange=async e=>{
     fresh(start);photo=await sh;if(cur&&photo)fotoAdd(cur,"a",[photo]).catch(()=>{});$("in").value=blocks.join("\n\n");ocrText=$("in").value;
     o.textContent="Text erkannt. Bitte lies ihn kurz durch. Unter „Erkannte Textblöcke prüfen“ kannst du Blöcke verschieben, löschen oder verbessern. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
     rvShow(blocks,await sh);
-    run();$("outS").scrollIntoView({behavior:"smooth"});
+    run();inAuf(true);$("rv").scrollIntoView({behavior:"smooth",block:"start"});
   }catch{o.textContent="Texterkennung fehlgeschlagen. Bitte tippe den Text ab oder probiere ein schärferes Foto."}
   e.target.value="";
 };
@@ -2901,7 +3007,7 @@ $("pdff").onchange=async e=>{
     if(!blocks.length){o.textContent="In dieser PDF-Datei habe ich keinen Text gefunden. Vielleicht ist sie eingescannt. Bitte lies sie als Foto oder Screenshot ein.";return}
     fresh(start);$("in").value=blocks.join("\n\n");ocrText="";
     o.textContent=`PDF gelesen (${n} ${n===1?"Seite":"Seiten"}${pdf.numPages>n?", mehr als 12 Seiten werden nicht gelesen":""}). Bitte lies den Text kurz durch. Die Datei bleibt auf deinem Gerät.`;
-    rvShow(blocks,null);run();$("outS").scrollIntoView({behavior:"smooth"});
+    rvShow(blocks,null);run();inAuf(true);$("rv").scrollIntoView({behavior:"smooth",block:"start"});
   }catch{o.textContent="Die PDF-Datei konnte nicht gelesen werden (der PDF-Leser braucht Internet). Bitte probiere ein Foto oder einen Screenshot."}
 };
 
@@ -2924,7 +3030,7 @@ function renderPk(auto){
 $("pka").onclick=()=>{rng=[pkS,UNITS.length-1];rngN=UNITS.length;$("pk").classList.add("hide");run()};
 $("pkr").onclick=()=>{rng=null;$("pk").classList.add("hide");run()};
 $("pkc").onclick=()=>$("pk").classList.add("hide");
-$("pkb").onclick=()=>openPk(false);
+$("pkb").onclick=()=>{openPk(false);$("pk").scrollIntoView({behavior:"smooth",block:"center"})};
 
 const NT=[[2,"0","14"],[2.25,"1","13"],[2.75,"2","12"],[3,"–","11"],[3.25,"3","10"],[3.5,"4","–"],[3.75,"5","9"],[4,"6","8"],[4.5,"7","7"],[5,"8","6"],[5.5,"9","5"],[6,"10","4"],[6.5,"10½","3"],[7,"–","2"],[7.5,"–","1"],[8,"11","0"],[9,"13","00"],[10,"15","000"]];
 const fm=n=>String(n).replace(".",",");
@@ -3330,7 +3436,7 @@ function fillArtSel(){
   const f=$("p-fa"),fv=f.value;f.innerHTML='<option value="">Alle Arten</option>'+optHtml(artList());if([...f.options].some(o=>o.value===fv))f.value=fv;
 }
 $("p-art").onchange=()=>{$("p-art2").classList.toggle("hide",$("p-art").value!=="__o");if($("p-art").value==="__o")$("p-art2").focus()};
-$("p-status").innerHTML=optHtml(STATI,"Idee");$("p-fs").innerHTML='<option value="">Alle Stati</option>'+optHtml(SORDER);
+$("p-status").innerHTML=optHtml(STATI,"Idee");$("p-fs").innerHTML='<option value="">Jeder Status</option>'+optHtml(SORDER);
 $("p-garn").innerHTML='<option value="">–</option>'+optHtml(GDICKE);
 $("p-cx").innerHTML=CXL.map((l,i)=>`<option value="${i}">${i?l:"–"}</option>`).join("");
 $("p-ft").innerHTML='<option value="">Alle Techniken</option>'+Object.entries(TECHN).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
@@ -3594,7 +3700,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 const TABOF={pbS:"u",pjS:"p",perS:"p",inS:"u",outS:"u",cntS:"u",szS:"u",nadS:"m",garnS:"m",ortS:"m",ndS:"m",bkS:"m",glS:"w",faqS:"h",wsS:"h"};
 function showTab(t){
   document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("tab-off",TABOF[s.id]!==t));
-  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.body.dataset.tab=t;
   if(t==="p"&&projects)projects.draw();
   try{localStorage.setItem("maschen5tab",t)}catch{}
 }
@@ -3713,13 +3819,13 @@ const Q=[
 ["Schließe dein leibliches Auge, damit du mit dem geistigen Auge zuerst siehst dein Bild.","Caspar David Friedrich","Äußerungen bei Betrachtung einer Sammlung von Gemälden (um 1830)"],
 ["Der Mond ist aufgegangen, / Die goldnen Sternlein prangen / Am Himmel hell und klar.","Matthias Claudius","„Abendlied“ (1779)"]];
 {const n=new Date(),q=Q[Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)%Q.length];
- $("qt").innerHTML=`<blockquote>${esc(q[0]).replace(/ \/ /g," <span style=\"color:#e9a9bf\">/</span> ")}</blockquote><figcaption>— ${esc(q[1])}, <cite>${esc(q[2])}</cite></figcaption>`}
+ $("qt").innerHTML=`<blockquote>${esc(q[0]).replace(/ \/ /g," <span style=\"color:#c26a8a\">/</span> ")}</blockquote><figcaption>${esc(q[1])}, <cite>${esc(q[2])}</cite></figcaption>`}
 
 // Kleine Erklärungen (Fragezeichen)
 const HELP={
  inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
- outS:"Hier steht deine Anleitung auf Deutsch. Material, Größen und Maschenprobe stehen oben auf Deutsch ohne Haken. Setze einen Haken, wenn du eine Reihe fertig hast. Die nächste Reihe ist farbig hinterlegt. Andere Texte, die keine Anweisungen sind, bleiben unverändert. Stimmt etwas nicht, hilft „Fehler melden“.",
- cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert, bei jedem Projekt ein eigener. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
+ outS:"Hier steht deine Anleitung auf Deutsch. Material, Größen und Maschenprobe stehen oben auf Deutsch ohne Haken. Tippe auf eine Reihe, wenn sie fertig ist. Die nächste Reihe ist groß und dunkel hervorgehoben. Andere Texte, die keine Anweisungen sind, bleiben unverändert. Stimmt etwas nicht, findest du unter „Mehr“ den Punkt „Fehler melden“.",
+ cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert, bei jedem Projekt ein eigener. Das kleine Gestrick darunter zeigt, wie viele Haken du schon gesetzt hast. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
  glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Stern merkst du dir Begriffe und findest sie unter „Meine Begriffe“. Unter „Filter und Sortierung“ wählst du Stricken oder Häkeln, die Sprache und das Thema. Fehlt ein Wort, kannst du es melden.",
  szS:"Hier rechnest du in beide Richtungen: Zentimeter in Maschen und Reihen und zurück, und die Zahlen der Anleitung auf deine Maschenprobe. Trage zuerst oben die Maschenproben ein (Maschen und Reihen auf 10 cm) und dann nur das, was du weißt. Der Rest wird berechnet.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
@@ -3746,12 +3852,13 @@ document.addEventListener("click",closeQ);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
 {const lab=document.querySelector(".opts label"),w=document.createElement("span");w.className="qw";lab.after(w);addHelp(w,HELP.lang)}
 // Einklappbare Boxen (Zustand wird gemerkt)
-{const OPEN={inS:1,outS:1,cntS:1,glS:1,nadS:1,garnS:1,bkS:1,pjS:1,perS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
+{const OPEN={inS:1,faqS:1,glS:1,nadS:1,garnS:1,bkS:1,pjS:1,perS:1},UI=(()=>{try{return JSON.parse(localStorage.getItem(KEY+"ui")||"{}")}catch{return{}}})();
  document.querySelectorAll("main>section").forEach(sec=>{
   if(sec.id==="pbS")return;
+  if(sec.id==="outS"||sec.id==="cntS"){addHelp(sec.querySelector("h2"),HELP[sec.id]);return}   // immer offen
   const h=sec.querySelector("h2"),d=document.createElement("details"),sm=document.createElement("summary"),kids=[...sec.childNodes];
-  h.innerHTML=h.innerHTML.replace(/^(\S+)\s+/,'<span class="ico">$1</span>');sm.appendChild(h);d.appendChild(sm);addHelp(sm,HELP[sec.id]);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
-  d.open=sec.id in UI?UI[sec.id]:!!OPEN[sec.id];
+  sm.appendChild(h);d.appendChild(sm);addHelp(sm,HELP[sec.id]);kids.forEach(k=>{if(k!==h)d.appendChild(k)});sec.appendChild(d);
+  d.open=sec.id!=="inS"&&sec.id in UI?UI[sec.id]:!!OPEN[sec.id];if(sec.id==="inS")return;   // richtet sich nach dem Text
   d.ontoggle=()=>{UI[sec.id]=d.open;try{localStorage.setItem(KEY+"ui",JSON.stringify(UI))}catch{}};
  })}
 
@@ -3774,7 +3881,7 @@ function gSave(){try{localStorage.setItem(GKEY,JSON.stringify({gm:$("gm").value,
 function gLoad(){try{const g=JSON.parse(localStorage.getItem(GKEY)||"null");if(g){["gm","gr","mm","mr"].forEach(i=>$(i).value=g[i]||"");if(g.basis)$("c-basis").value=g.basis}}catch{}}
 function updCm(){
   const r=num("mr"),el=$("cv-cm");if(!el)return;
-  el.textContent=r?(zc>0?`≈ ${fcm(zc/r*10)} cm hoch`:""):"Tipp: Trage unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm ein, dann siehst du hier die Höhe in cm.";
+  el.textContent=r?(zc>0?`etwa ${fcm(zc/r*10)} cm hoch`:""):"Höhe in cm: Trage links unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm ein.";
 }
 function dim(src){
   const g=$("c-basis").value==="guide",gm=g?num("gm"):num("mm"),gr=g?num("gr"):num("mr"),msg=$("c-msg"),who=g?"die Maschenprobe der Anleitung":"deine Maschenprobe";
