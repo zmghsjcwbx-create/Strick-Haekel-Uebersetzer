@@ -273,7 +273,7 @@ footer b{color:var(--acc)}
 .meldung button,.meldung button:hover{background:none;border:0;padding:0 12px;font-weight:800;color:var(--wolle)}
 
 @media(max-width:860px){.kopf{--kopf:auto}.kopf>div{flex-direction:column;gap:0;padding:10px 14px 0}.tabs button{min-height:46px}main{padding:12px}body[data-tab=u] main{display:block}#cntS{position:static}}
-@media print{body,section{background:#fff}.noprint,.kopf,.fuss,.meldung,button,.row{display:none!important}body[data-tab=u] main{display:block}#infoB.zu{display:block}#info{display:block}.ib{break-inside:avoid;padding:0 0 6px}#erg .fb{width:200px}.df img{max-height:160px}#out li,#out li.cur{font-size:1rem;padding:5px 0;margin:0;min-height:0;background:none;color:#000;break-inside:avoid}#out li.cur .lb,#out li.cur .lb small{color:#000}#out li.cur input{border-color:#a893ae}}
+@media print{body,section{background:#fff}.noprint,.kopf,.fuss,.meldung,button,.row{display:none!important}body[data-tab=u] main{display:block}#infoB.zu{display:block}#info{display:block}.ib{break-inside:avoid;padding:0 0 6px}#erg .fb{width:200px}.df img{max-height:160px}#out li,#out li.cur{font-size:1rem;padding:5px 0;margin:0;min-height:0;background:none;color:#000;break-inside:avoid}#out li.cur .lb,#out li.cur .lb small{color:#000}#out li .lb,#out li.cur .lb{font-size:1rem}#out li .lb small,#out li.cur .lb small{font-size:.75rem}#out li.cur input{border-color:#a893ae}}
 </style>
 </head>
 <body>
@@ -706,6 +706,7 @@ footer b{color:var(--acc)}
 
 <script>
 const CHANGES=[
+["5.18","25.12.2026","Bessere Übersetzung, vor allem beim Häkeln: Lm-Bögen, Fächer, Kanten und Nähte lesen sich flüssiger, Kommazahlen stehen mit Komma. Tabellen in PDF-Dateien bleiben ganz, auch wenn sie über mehrere Textspalten reichen. Beim Einlesen von Fotos und PDF-Dateien gehen Zeilen mit vielen Zahlen, zum Beispiel Anschlag oder Größen, nicht mehr verloren."],
 ["5.17","25.12.2026","Material, Größen, Maschenprobe, Muster, Hinweise und Tabellen stehen übersetzt in einem eigenen Block vor der Anleitung, Haken gibt es erst ab dem Arbeitsbeginn. „Alles Material ist da“ macht das Projekt startbereit. Garn, Nadeln und Maschenprobe werden zum Übernehmen vorgeschlagen. Mehrere Seiten lassen sich auf einmal einlesen und werden geordnet, Fotos aus der Anleitung kommen an die passende Stelle. Zwei Anleitungen auf einer Seite werden getrennt. Deutsche Anleitungen werden geordnet."],
 ["5.16","25.12.2026","Neue Oberfläche: Der Reihenzähler steht beim Stricken immer rechts neben der Anleitung. Die aktuelle Reihe ist groß hervorgehoben, zum Abhaken tippst du irgendwo auf die Zeile. Ein kleines Gestrick zeigt, wie weit du bist. Seltene Funktionen liegen unter „Mehr“, Material und Originaltext lassen sich auf- und zuklappen."],
 ["5.15","25.12.2026","Fotos in Projekten: ein Foto vom fertigen Stück und bis zu fünf von der Anleitung. Ein für die Übersetzung aufgenommenes Foto kommt beim Speichern automatisch ins Projekt. Die Sicherung enthält jetzt auch alle Projekte mit Anleitungen, Haken, Zählern und Fotos. Beim Einspielen wird entweder alles übernommen oder nichts verändert."],
@@ -1388,6 +1389,31 @@ function sortAlts(p){
 }
 function mkEntry([p,d,g,e,t,c0,wk,cat,prio]){const pp=(typeof d==="string"&&!/\((?!\?)/.test(p))?sortAlts(p):p;try{return{cat,prio,src:p,re:new RegExp("(?:"+fold(pp).replace(/ (?!\?)/g,"\\s+")+")(?![\\p{L}\\d])","iuy"),d,g,e,t,c0,wk,len:p.length}}catch(err){console.warn("Glossar-Muster fehlerhaft:",p);return null}}
 // ---- Ergänzungen aus den Testvorlagen (5.17) ----
+// ---- Ergänzungen 5.18 ----
+const ORD={first:"ersten",second:"zweiten",third:"dritten",next:"nächsten",last:"letzten"};
+const N18=[
+["(?:in|into) (?:the )?(first|second|third|next|last) ch-(\\d+) (?:sp|space)",m=>`in den ${ORD[m[1].toLowerCase()]} ${m[2]}-Lm-Bogen`,"in next ch-3 sp","In den Luftmaschenbogen","en","h"],
+["(?:in|into) (?:the )?ch-(\\d+) (?:sp|space)",m=>`in den ${m[1]}-Lm-Bogen`,"in ch-3 sp","In den Luftmaschenbogen","en","h"],
+["(?:in|into) each ch-(\\d+) (?:sp|space)",m=>`in jeden ${m[1]}-Lm-Bogen`,"in each ch-3 sp","In jeden Luftmaschenbogen","en","h"],
+["ch-(\\d+) (?:sps|spaces)",m=>`${m[1]}-Lm-Bögen`,"ch-3 sps","Luftmaschenbögen","en","h"],
+["(?:in|into) (?:the )?(second|third|fourth) (?:ch|chain) from (?:the )?hook",m=>`in die ${({second:2,third:3,fourth:4})[m[1].toLowerCase()]}. Lm von der Nadel`,"in second ch from hook","In die n-te Luftmasche ab Nadel","en","h"],
+["(?:in|into) (?:the )?top of (?:the )?(?:beg(?:inning)?|turning|starting) ch-?(\\d+)",m=>`in die oberste der ${m[1]} Anfangs-Lm`,"in top of beg ch-3","In die oberste Anfangsluftmasche","en","h"],
+["fans?","Fächer","fan","Fächer aus mehreren Stäbchen","en","h"],["of each fan","jedes Fächers","of each fan","Fächer","en","h"],
+["st(?:itch)? patt(?:ern)? rep(?:eat)?s?","Mustersätze in der Breite","stitch patt reps","Mustersatz","en"],["row patt(?:ern)? rep(?:eat)?s?","Mustersätze in der Höhe","row patt reps","Mustersatz","en"],["over (?:st(?:itch)? )?patt(?:ern)?","im Muster","over patt","Im Muster","en"],["to measure","ergeben","to measure","Maschenprobe","en"],
+["on (?:the )?(?:ws|wrong side)(?: of (?:the )?work)?(?! rows?)","auf der Rückseite","on WS","Linke Seite der Arbeit","en"],["on (?:the )?(?:rs|right side)(?: of (?:the )?work)?(?! rows?)","auf der Vorderseite","on RS","Rechte Seite der Arbeit","en"],
+["draw (?:the )?(?:tail|yarn) through (?:the )?rem(?:aining|\\.)? (?:sts|stitches)","Fadenende durch die restlichen M ziehen","draw tail through rem sts","Schließen der Mützenspitze","en"],["pull (?:up )?tight(?:ly)? to gather (?:the )?(?:sts|stitches)","fest zusammenziehen","pull tight to gather sts","Zusammenziehen","en"],
+["repeat these (?:rounds|rnds)","diese Runden wiederholen","repeat these rounds","Wiederholen","en"],["repeat these rows","diese Reihen wiederholen","repeat these rows","Wiederholen","en"],["repeat (?:the )?patt(?:ern)?","das Muster wiederholen","repeat pattern","Wiederholen","en"],
+["cut (mc|cc|dc|lc)",m=>`Faden ${m[1].toUpperCase()} abschneiden`,"cut MC","Faden abschneiden","en","k"],["ending with (?:a )?chart row (\\d+)",m=>`enden mit Reihe ${m[1]} der Strickschrift`,"ending with chart row n","Strickschrift","en","k"],
+["neck(?:line)? edge","Halsausschnittkante","neckline edge","Halsausschnitt","en"],["of (?:the )?(right|left) shoulder seam",m=>`der ${m[1].toLowerCase()==="right"?"rechten":"linken"} Schulternaht`,"of right shoulder seam","Schulternaht","en"],["at (?:the )?neck(?:line)? edge","an der Halsausschnittkante","at neckline edge","Halsausschnitt","en"],["around (?:the )?neck(?:line)?","rund um den Halsausschnitt","around neckline","Halsausschnitt","en"],
+["scalloped edges","Bogenkanten","scalloped edges","Bogenkante","en"],["along (?:the )?selv(?:edge|age)","entlang der Seitenkante","along the selvedge","Seitenkante","en"],["buttons","Knöpfe","buttons","Knöpfe","en","",1],
+["block by covering with a (?:clean|damp) cloth and steaming gently","zum Spannen mit einem sauberen Tuch bedecken und vorsichtig dämpfen","block by steaming","Dämpfen","en"],["following (?:any |the )?(?:yarn )?care instructions on (?:the )?ball band","dabei die Pflegehinweise auf der Banderole beachten","care instructions on ball band","Pflegehinweise","en"],
+["knit to (?:the )?last (\\d+) (?:sts?|stitches)",m=>`rechts stricken bis ${m[1]} M vor Reihenende`,"knit to last n sts","Rechts bis kurz vor Reihenende","en","k"],["knit to (?:the )?(?:next )?marker","rechts stricken bis zum Markierer","knit to marker","Rechts bis zum Markierer","en","k"],["knit (?:to|until) (?:the )?end(?: of (?:the )?(?:row|rnd|round))?","rechts stricken bis Reihenende","knit to end","Rechts bis zum Ende der Reihe","en","k"],["belly","Bauchteil","belly","Bauchteil (Hundepullover)","en","",1],["i\\.e\\.","d. h.","i.e.","Das heißt","en","",1],["garter (?:lines|ridges)","Krausrippen","garter ridges","Rippen bei kraus rechts","en","k"],
+["is worked in the round","wird in Runden gestrickt","worked in the round","In Runden","en","k"],["is worked in the round","wird in Runden gehäkelt","worked in the round","In Runden","en","h"],["in a (?:stitch )?pattern that is a multiple of","im Muster mit einem Vielfachen von","multiple of","Mustersatz","en"],["this hat","diese Mütze","this hat","Mütze","en","",1],["this cowl","dieser Loop","this cowl","Loop","en","",1],
+["(?:the )?(?:wrap|shawl|scarf) is (?:knitted|worked) in one piece","Das Tuch wird in einem Stück gestrickt","worked in one piece","In einem Stück","en","k"],["in a zigzag lace (?:stitch )?pattern","in einem Zickzack-Lochmuster","zigzag lace pattern","Lochmuster","en","k"],["mirrored","gespiegelten","mirrored","Gespiegelt","en","",1],
+["from the bottom up","von unten nach oben","from the bottom up","Von unten nach oben","en"],["beginning with","beginnend mit","beginning with","","en"],["(?:the )?body of the hat","Der Mützenkörper","body of the hat","Mütze ohne Spitze","en","",1],["is worked in (?:two|2)[- ]colou?r stranded knitting","wird zweifarbig mit mitgeführten Fäden gestrickt","two-color stranded knitting","Zweifarbiges Stricken","en","k"],
+["pin out scalloped edges","Bogenkanten feststecken","pin out scalloped edges","Spannen","en"],["(?:using (?:the )?)?stem stitch bind[- ]?off","mit Abketten im Stielstich","stem stitch bind-off","Abketten mit der Nadel im Stielstich","en","k"],["on each side of (?:the )?","auf jeder Seite der ","on each side of","Beidseitig","en"],["(?:the )?belly to (?:the )?back","Bauchteil an das Rückenteil","belly to back","Zusammennähen","en"],
+["rab\\.? les m(?:ailles|\\.)?","alle M abketten","rab. les m.","Abketten","fr","k"],
+];
 const N17=[
 ["US","US","US","US-Größe","en","",1],["UK","UK","UK","Britische Größe","en","",1],
 ["knit (?:all|every) (?:sts?|stitches)|knit across|k all sts?","alle M re","knit all sts","Alle Maschen rechts stricken","en","k"],
@@ -1429,7 +1455,7 @@ const N17=[
 ["centre stitch|center stitch","Mittelmasche","centre stitch","Mittelmasche","en"],["sew(?: the)?","annähen: ","sew","Annähen","en"],["neck ?band","Halsblende","neckband","Halsblende","en","",1],["armhole bands?","Armausschnittblende","armhole band","Armausschnittblende","en","",1],
 ["repeat (\\d+) times from \\* to \\*",m=>`von * bis * ${m[1]}-mal wiederholen`,"repeat n times from * to *","Wiederholen","en"],["repeat from \\* to \\*","von * bis * wiederholen","repeat from * to *","Wiederholen","en"],
 ["(?:cast on|co) (\\d+) (\\([^)]*\\)) (?:sts?|stitches)",m=>`${m[1]} ${m[2]} M anschlagen`,"cast on n (n) sts","Maschen anschlagen","en","k"],["knit (\\d+) stitches together",m=>`${m[1]} M re zusammenstr.`,"knit n stitches together","Rechts zusammenstricken","en","k"],
-["of the (second|third|fourth|sixth|eighth) row",m=>`in der ${({second:"2.",third:"3.",fourth:"4.",sixth:"6.",eighth:"8."})[m[1].toLowerCase()]} Reihe`,"of the nth row","","en"],["sts? x (\\d+(?:\\.\\d+)?)",m=>`M × ${m[1]}`,"sts x n","Maschen mal Reihen","en","",1],["pair","Paar","pair","Paar","en","",1],
+["of the (second|third|fourth|sixth|eighth) row",m=>`in der ${({second:"2.",third:"3.",fourth:"4.",sixth:"6.",eighth:"8."})[m[1].toLowerCase()]} Reihe`,"of the nth row","","en"],["sts? x (\\d+(?:\\.\\d+)?)",m=>`M × ${m[1].replace(".",",")}`,"sts x n","Maschen mal Reihen","en","",1],["pair","Paar","pair","Paar","en","",1],
 ["(\\d+) ?tr",m=>`${m[1]} Stb`,"n tr (UK)","UK treble: Stäbchen","uk","h"],["(\\d+) ?tr",m=>`${m[1]} DStb`,"n tr (US)","US treble: Doppelstäbchen","us","h"],
 ["brk ?1","1 Patentmasche re","brk1","Abgehobene Masche mit ihrem Umschlag rechts zusammenstricken","en","k"],["brp ?1","1 Patentmasche li","brp1","Abgehobene Masche mit ihrem Umschlag links zusammenstricken","en","k"],
 ["knit the stitch that was slipped in the previous row together with its yarn[- ]?over","die in der Vorreihe abgehobene M mit ihrem Umschlag rechts zusammenstricken","knit slipped stitch with yarn-over","Patentmasche rechts","en","k"],["purl the stitch that was slipped in the previous row together with its yarn[- ]?over","die in der Vorreihe abgehobene M mit ihrem Umschlag links zusammenstricken","purl slipped stitch with yarn-over","Patentmasche links","en","k"],["also known as a \\w+","auch „burp/bark“ genannt","also known as","","en","",1],
@@ -1450,7 +1476,7 @@ const N17=[
 ];
 // Kleine Füllwörter, wenn keine Wendung passt. „“ heißt: weglassen
 const FUELL={en:{the:"",a:"",an:"",of:"von",on:"auf",at:"an",is:"ist",are:"sind",this:"dieses",or:"oder",as:"wie",then:"dann",for:"für",by:"um",into:"in",over:"über",if:"wenn",also:"auch",each:"jede",using:"mit",when:"wenn",while:"während"},fr:{le:"",la:"",les:"",un:"ein",une:"eine",de:"von",du:"von",des:"von",au:"am",aux:"an",sur:"auf",pour:"für",par:"durch",ou:"oder",que:"wie",puis:"dann"},nl:{de:"",het:"",een:"",van:"von",op:"auf",aan:"an",bij:"bei",te:"zu",er:"",voor:"für",of:"oder",als:"als",dan:"dann",door:"durch",wordt:"wird",is:"ist",naar:"nach",met:"mit"}};
-const V=[...GEN,...N17.map(e=>[e[0],e[1],e[2],e[3]||(typeof e[1]==="string"?e[1]:""),e[4],e[5]||"",e[6]||0,undefined,1]),...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Abschnitt: "+SECN[x]+")",t,c,w,SECCAT[x],1]),
+const V=[...GEN,...[...N18,...N17].map(e=>[e[0],e[1],e[2],e[3]||(typeof e[1]==="string"?e[1]:""),e[4],e[5]||"",e[6]||0,undefined,1]),...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Abschnitt: "+SECN[x]+")",t,c,w,SECCAT[x],1]),
 
 // ---- Stricken EN ----
 ["k(\\d*)tog tbl",m=>`${m[1]||2} M re verschränkt zusammenstr.`,"k2tog tbl","Rechts verschränkt zusammenstricken","en"],
@@ -2473,6 +2499,7 @@ function tr(text,lang,used,cr,stt){
   let o="",i=0;
   while(i<text.length){
     const c=text[i];
+    if(c==="."&&lang!=="nl"&&/\d$/.test(text.slice(0,i))&&/^\.\d+(?!\.?\d)/.test(text.slice(i))&&!/\d\.\d+$/.test(text.slice(0,i))){o+=",";i++;continue}
     if(!isW(c)){if(!(c===" "&&/\s$/.test(o)))o+=esc(c);i++;continue}
     if(HF&&/^[LD]C(?![\p{L}\d])/u.test(text.slice(i,i+3))){o+=text.slice(i,i+2);i+=2;continue}
     let hit=null;
@@ -2696,8 +2723,8 @@ const trI=(s,t,lang,used,cr)=>{
 };
 const ohneP=s=>s.replace(/^\s*[•›»·▪■●○#*+–—-]\s*/,"");
 function tabHtml(T,lang,cr){
-  const lb=l=>{const k=norm(l).toLowerCase(),e=/\b(in|inches|ins)$/i.test(l)?" (Zoll)":/\bcm$/i.test(l)?" (cm)":"",b=k.replace(/\s*\b(in|inches|ins|cm|g)$/,"").trim();
-    const m={size:"Größe",sizes:"Größe",taille:"Größe",tailles:"Größe",maat:"Größe","to fit bust":"Für Brustumfang","to fit chest":"Für Brustumfang","actual bust":"Fertiger Brustumfang","actual bust approx":"Fertiger Brustumfang (ungefähr)","actual chest":"Fertiger Brustumfang","finished bust":"Fertiger Brustumfang",length:"Länge","sleeve length":"Ärmellänge",yarn:"Garn"}[b];
+  const lb=l=>{const k=norm(l).toLowerCase(),e=/\b(in|inches|ins)$/i.test(l)?" (Zoll)":/\bcm\)?$/i.test(l)?" (cm)":"",b=k.replace(/\s*\b(in|inches|ins|cm|g)$/,"").trim();
+    const m={size:"Größe",sizes:"Größe",taille:"Größe",tailles:"Größe",maat:"Größe","to fit bust":"Für Brustumfang","to fit chest":"Für Brustumfang",bust:"Brustumfang",chest:"Brustumfang","actual bust":"Fertiger Brustumfang","actual bust approx":"Fertiger Brustumfang (ungefähr)","actual chest":"Fertiger Brustumfang","finished bust":"Fertiger Brustumfang",length:"Länge","sleeve length":"Ärmellänge",yarn:"Garn"}[b];
     return esc((m||(b?hdTxt(l.replace(/\s*\b(in|inches|ins|cm)$/i,""),lang,cr):""))+e+(/\d+\s?g\b/.test(l)&&m?" ("+l.match(/\d+\s?g\b/)[0]+")":""))};
   // Zoll-Zeilen weglassen, wenn dieselbe Angabe in Zentimeter darüber steht
   T={...T,r:T.r.filter((r,i)=>!(i&&/^in(?:ch(?:es)?|s)?$/i.test(r.l)&&/\bcm$/i.test(T.r[i-1].l)))};
@@ -3113,19 +3140,22 @@ const okLine=t=>{
   if(L>=3&&L/t.length>=.55||tabZeile(t))return true;
   // Reihen mit vielen Zahlen und Satzzeichen (zum Beispiel „Rnd 1: *k2, p2; rep from *“) nicht wegwerfen
   if(/^(?:ch|co|k|p|sc|dc|ss)\s?\d+\b/i.test(t))return true;   // „Ch110 (118: 126)“
+  // Anschlag, Größen und Material bestehen oft fast nur aus Zahlen und Klammern
+  const O=t.replace(/[\s■•·▪*]/g,"").length,G=(t.match(/\p{L}{3,}|(?<![\p{L}])(?:co|bo|cm|mm|rg|st|in|g|m)(?![\p{L}])/giu)||[]).length;
+  if(L>=3&&D&&G&&(L+D)/O>=.55&&!/[|~_{}\\<>§©®]/.test(t))return true;
   return L>=3&&(LABS.test(t)||((L+D)/t.length>=.6&&/(?:^|[\s,;(*])(?:k|p|sl|yo|st|sts|ch|dc|sc|tr|rep|rnd|row|m|r|l|v|st|nld)\d*(?=[\s,;.)*]|$)/i.test(t)))
 };
 // Umbrüche der Spalte zusammenführen, Überschriften/Aufzählungen/Reihen bleiben eigene Zeilen
 const NEUZ=/^(?:repeat|rep rows?|fasten off|cast (?:on|off)|bind off|next r|work|change to|break|cut|join|cont|set[- ]up|last r|rabattre|monter|répéter|à \d|zet|kant|brei|herhaal|sluit)\b/i;
-function unwrap(t){
+function unwrap(t,alles){
   const out=[];
   for(const para of t.replace(/¢/g,"c").split(/\n\s*\n/)){
-    let cur="";const flush=()=>{const v=cur.trim();if(v&&okLine(v))out.push(v);cur=""};
+    let cur="";const flush=()=>{const v=cur.trim();if(v&&(alles||okLine(v)))out.push(v);cur=""};
     for(let ln of para.split("\n")){
       ln=ln.trim();if(!ln)continue;
       if(!cur)cur=ln;
       else if(/[.\])]$/.test(cur)&&NEUZ.test(ln)){flush();cur=ln}
-      else if(tabZeile(ln)||tabZeile(cur)||/^(?:[•›»·▪■+–—-]|\*(?!\s*(?:to|à|tot|and)\b))\s/.test(ln)||LABS.test(ln)||isHead(ln,1)||isHead(cur,1)||isSecHead(ln)||isSecHead(cur)){flush();cur=ln}
+      else if(/^\d+(?:[.,]\d+)?\s?mm\b.*(?:needle|hook|nadel|aig|crochet)/i.test(ln)||tabZeile(ln)||tabZeile(cur)||/^(?:[•›»·▪■+–—-]|\*(?!\s*(?:to|à|tot|and)\b))\s/.test(ln)||LABS.test(ln)||isHead(ln,1)||isHead(cur,1)||isSecHead(ln)||isSecHead(cur)){flush();cur=ln}
       else if(/[A-Za-z]-$/.test(cur)&&/^[a-z]/.test(ln))cur=cur.slice(0,-1)+ln;
       else cur+=" "+ln;
     }
@@ -3409,6 +3439,11 @@ function pdfBlocks(items,W){
   }
   const colOf=i=>{const cx=i.x+i.w/2;let c=0;while(c<gut.length&&cx>=(gut[c][0]+gut[c][1])/2)c++;return c},crosses=i=>gut.some(g=>{const cx=i.x+i.w/2,t=W*.015;return(cx>g[0]-t&&cx<g[1]+t)||(i.x<g[0]&&i.x+i.w>g[1])});
   const spanYs=gut.length?it.filter(i=>wide(i)||crosses(i)).map(i=>i.y):[];
+  if(gut.length){   // Tabelle quer über die Spalten: mindestens zwei Zeilen untereinander aus lauter kurzen Zellen
+    const zl=[];[...it].sort((a,b)=>b.y-a.y).forEach(i=>{const L=zl[zl.length-1];if(L&&Math.abs(L.y-i.y)<=H*.5)L.it.push(i);else zl.push({y:i.y,it:[i]})});
+    const tz=zl.map(L=>{const a=[...L.it].sort((x,y)=>x.x-y.x);let n=1;for(let k=1;k<a.length;k++)if(a[k].x-a[k-1].x-a[k-1].w>H*1.8)n++;return n>=5&&!a.some(i=>i.w>=W*.2)&&new Set(a.map(colOf)).size>1});
+    zl.forEach((L,k)=>{if(tz[k]&&(tz[k-1]||tz[k+1]))spanYs.push(L.y)});
+  }
   const isSpan=i=>wide(i)||crosses(i)||spanYs.some(y=>Math.abs(y-i.y)<=H*.5);
   it.sort((a,b)=>b.y-a.y||a.x-b.x);
   const blocks=[];let buf=Array.from({length:gut.length+1},()=>[]),span=[];
@@ -3436,11 +3471,11 @@ $("pdff").onchange=async e=>{
       const page=await pdf.getPage(p),vp=page.getViewport({scale:1}),tc=await page.getTextContent();
       pdfBlocks(tc.items,vp.width).forEach(b=>raw.push(b));
     }
-    const blocks=raw.map(b=>unwrap(b).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean);
+    const blocks=raw.map(b=>unwrap(b,true).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean);
     if(!blocks.length){o.textContent="In dieser PDF-Datei habe ich keinen Text gefunden. Vielleicht ist sie eingescannt. Bitte lies sie als Foto oder Screenshot ein.";return}
     fresh(start);$("in").value=blocks.join("\n\n");ocrText="";
     o.textContent=`PDF gelesen (${n} ${n===1?"Seite":"Seiten"}${pdf.numPages>n?", mehr als 12 Seiten werden nicht gelesen":""}). Bitte lies den Text kurz durch. Die Datei bleibt auf deinem Gerät.`;
-    rvShow(blocks,null);run();inAuf(true);$("rv").scrollIntoView({behavior:"smooth",block:"start"});
+    rvShow(blocks,null);run();matAuf(true);inAuf(true);$("rv").scrollIntoView({behavior:"smooth",block:"start"});
   }catch{o.textContent="Die PDF-Datei konnte nicht gelesen werden (der PDF-Leser braucht Internet). Bitte probiere ein Foto oder einen Screenshot."}
 };
 
