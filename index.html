@@ -115,10 +115,46 @@ label{font-size:.95rem;font-weight:700;color:var(--mut);display:block;margin-bot
 .unk{border-bottom:2px dotted #d0742a}
 #out li.plain{display:block;min-height:0;font-size:1rem;color:var(--mut);padding:6px 14px;cursor:auto}
 #out li.plain.hd{font-weight:800;font-size:1.0625rem;color:var(--plum);padding-top:18px}
-#out li.info{color:var(--fg)}
-#out li.inf.hd{padding-top:8px}
-#out li.info+li:not(.inf){margin-top:6px}
-#out.zu li.inf{display:none}
+/* Infoblock vor der Anleitung */
+#infoB{padding:4px 14px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+#infoB.zu{display:none}
+#infoB::after{content:"";display:block;clear:both}
+#erg{float:right;width:230px;margin:10px 0 10px 20px}
+.fb,.fk,.df{cursor:pointer}
+.fb img{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
+#info{display:block}
+.ib{padding:12px 0 2px}
+.ib h3{margin:0 0 4px;font:800 1.0625rem/1.3 Nunito,system-ui,sans-serif;color:var(--plum)}
+.ib ul{margin:0 0 6px;padding:0;list-style:none}
+.ib li{padding:3px 0;line-height:1.45;overflow-wrap:break-word}
+.tabw{overflow-x:auto;margin:6px 0 10px}
+.gt{border-collapse:collapse;width:auto;font-size:1rem}
+.gt th,.gt td{padding:7px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;position:static;background:none;color:inherit}
+.gt th[scope=row]{text-align:left;font-weight:700;white-space:normal;min-width:130px}
+.gt thead th{color:var(--plum);border-bottom:2px solid var(--plum)}
+#matL{font-weight:700;margin-top:10px}
+#vor{background:var(--soft);border-radius:12px;margin-top:8px;padding:0 14px}
+#vor[open]{padding-bottom:14px}
+#vor summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--acc)}
+.vz{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.vz .ck{margin:0}
+.vz input[type=number]{width:110px}.vz select{width:auto}
+.vz small{display:block;margin:2px 0 0}
+.vg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.vg .on,.vg .on:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.df{grid-column:1/-1;margin:10px 0 4px 46px}
+.df img{max-width:100%;max-height:300px;border-radius:12px;display:block}
+#ft-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#ft-l>*{min-width:0}#ft-l select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.tb{clear:both}
+.fz img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:8px;display:block}
+select.offen{border-color:var(--acc);border-width:2px}
+#se-l{display:flex;flex-wrap:wrap;gap:14px}
+.se{width:170px;display:grid;gap:6px}
+.se img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:10px}
+.se span{display:flex;gap:6px}.se button{flex:1}
+#rest{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#rest b{color:var(--plum)}
 .matz,.matz:hover{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border:0;background:var(--soft);color:var(--plum);text-align:left}
 .matz::after{content:"Zuklappen";color:var(--acc)}
 .matz.zu::after{content:"Zeigen"}
@@ -237,7 +273,7 @@ footer b{color:var(--acc)}
 .meldung button,.meldung button:hover{background:none;border:0;padding:0 12px;font-weight:800;color:var(--wolle)}
 
 @media(max-width:860px){.kopf{--kopf:auto}.kopf>div{flex-direction:column;gap:0;padding:10px 14px 0}.tabs button{min-height:46px}main{padding:12px}body[data-tab=u] main{display:block}#cntS{position:static}}
-@media print{body,section{background:#fff}.noprint,.kopf,.fuss,.meldung,button,.row{display:none!important}body[data-tab=u] main{display:block}#out.zu li.inf{display:block}#out li,#out li.cur{font-size:1rem;padding:5px 0;margin:0;min-height:0;background:none;color:#000;break-inside:avoid}#out li.cur .lb,#out li.cur .lb small{color:#000}#out li.cur input{border-color:#a893ae}}
+@media print{body,section{background:#fff}.noprint,.kopf,.fuss,.meldung,button,.row{display:none!important}body[data-tab=u] main{display:block}#infoB.zu{display:block}#info{display:block}.ib{break-inside:avoid;padding:0 0 6px}#erg .fb{width:200px}.df img{max-height:160px}#out li,#out li.cur{font-size:1rem;padding:5px 0;margin:0;min-height:0;background:none;color:#000;break-inside:avoid}#out li.cur .lb,#out li.cur .lb small{color:#000}#out li.cur input{border-color:#a893ae}}
 </style>
 </head>
 <body>
@@ -260,6 +296,7 @@ footer b{color:var(--acc)}
       <div class="menue hide" id="menue">
         <button type="button" data-b="show">Zum Projekt</button>
         <button type="button" id="pr">Drucken</button>
+        <button type="button" id="fz">Fotos zuordnen</button>
         <button type="button" id="pkb">Anleitung festlegen</button>
         <button type="button" id="rb">Fehler melden</button>
         <button type="button" id="rk">Haken zurücksetzen</button>
@@ -268,6 +305,7 @@ footer b{color:var(--acc)}
       </div></div>
   </div>
   <div id="pbL"></div>
+  <div id="rest" class="hide"></div>
   <p class="hint" id="pb-h" style="margin:6px 0 0"></p>
   <p class="hint hide" id="pb-full" role="alert" style="color:#a1282c;font-weight:700;margin:6px 0 0">Der Speicher auf diesem Gerät ist voll. Die letzten Änderungen sind nicht gespeichert. Bitte lege eine Sicherung an und lösche alte Projekte.</p>
   <div id="spS" class="pk hide noprint">
@@ -285,10 +323,18 @@ footer b{color:var(--acc)}
 </section>
 
 <section id="outS" class="hide">
-  <h2 class="noprint">Deine Anleitung auf Deutsch</h2>
+  <h2 id="out-h">Deine Anleitung auf Deutsch</h2>
+  <div id="zwei" class="pk hide noprint"><p id="zw-q"></p><div class="row" id="zw-l"></div></div>
+  <div id="fotoS" class="pk hide noprint"><p>Fotos aus der Anleitung</p><p class="hint">Prüfe, wohin jedes Foto gehört.</p><div id="ft-l"></div><div class="row"><button type="button" id="ft-ok">Fertig</button></div></div>
   <div id="pk" class="pk hide noprint"><p id="pkq"></p><div id="pkl" class="pkl"></div><div class="row"><button class="ghost hide" id="pka">Bis zum Ende</button><button class="ghost" id="pkr">Automatisch erkennen</button><button class="ghost" id="pkc">Schließen</button></div></div>
-  <button type="button" class="matz zu hide noprint" id="matz" aria-expanded="false" aria-controls="out"></button>
-  <ol id="out" class="zu"></ol>
+  <button type="button" class="matz zu hide noprint" id="matz" aria-expanded="false" aria-controls="infoB"></button>
+  <div id="infoB" class="zu hide">
+    <div id="erg" class="hide"></div>
+    <div id="info"></div>
+    <label class="ck noprint" id="matL"><input type="checkbox" id="mat"> Alles Material ist da</label>
+    <details id="vor" class="noprint hide"><summary>Garn, Nadeln und Maschenprobe übernehmen</summary><p class="hint">Das habe ich in der Anleitung gefunden. Prüfe es bitte, ändere es, wenn etwas nicht stimmt, und nimm den Haken weg, wo du nichts übernehmen willst.</p><div id="vor-f"></div><div class="row"><button type="button" id="vor-ok">Ins Projekt übernehmen</button></div></details>
+  </div>
+  <ol id="out"></ol>
   <p class="alles hide noprint" id="alles">Alle Reihen sind fertig.</p>
   <p class="hint noprint">Tippe auf eine Reihe, wenn sie fertig ist. Gepunktet unterstrichene Wörter hat die Seite nicht erkannt.</p>
   <p class="hint noprint" id="unkn"></p>
@@ -296,20 +342,20 @@ footer b{color:var(--acc)}
 
 <section class="noprint" id="inS">
   <h2><span id="in-h">Original-Anleitung einfügen</span></h2>
-  <p class="hint lead">Füge hier den Text deiner Anleitung ein oder tippe ihn ab. Englisch, Französisch und Niederländisch sind möglich. Für jede neue Reihe beginnst du eine neue Zeile.</p>
+  <p class="hint lead">Füge hier den Text deiner Anleitung ein oder tippe ihn ab. Englisch, Französisch und Niederländisch werden übersetzt, deutsche Anleitungen nur geordnet. Für jede neue Reihe beginnst du eine neue Zeile.</p>
   <div id="dfA" class="pk hide" role="alertdialog" aria-label="Entwurf speichern?">
     <p>Dein Entwurf ist noch kein Projekt. Was soll damit passieren?</p>
-    <div class="row"><button type="button" id="df-s">Als Projekt speichern</button><button type="button" class="ghost" id="df-x">Verwerfen</button><button type="button" class="ghost" id="df-n">Abbrechen</button></div>
+    <div class="row"><button type="button" class="ghost hide" id="df-p">Neue Fotos als weitere Seiten anhängen</button><button type="button" id="df-s">Als Projekt speichern</button><button type="button" class="ghost" id="df-x">Verwerfen</button><button type="button" class="ghost" id="df-n">Abbrechen</button></div>
   </div>
   <textarea id="in" aria-label="Original-Anleitung"></textarea>
   <div class="row">
     <button id="go">Übersetzen</button>
-    <button class="ghost" id="ph">Foto einlesen</button>
+    <button class="ghost" id="ph">Fotos einlesen</button>
     <span id="pdfP"><button type="button" class="ghost" id="pdfb">PDF einlesen</button><input type="file" id="pdff" accept="application/pdf,.pdf" class="hide"></span>
     <button class="ghost hide" id="un">Rückgängig</button>
     <button class="still" id="ex">Beispiel</button>
     <button class="still" id="cl">Leeren</button>
-    <input type="file" id="pf" accept="image/*" class="hide">
+    <input type="file" id="pf" accept="image/*" multiple class="hide">
   </div>
   <div class="row opts">
     <label for="mode">Sprache</label>
@@ -319,10 +365,12 @@ footer b{color:var(--acc)}
       <option value="uk">Englisch (UK)</option>
       <option value="fr">Französisch</option>
       <option value="nl">Niederländisch</option>
+      <option value="de">Deutsch (nur ordnen)</option>
     </select>
     <select id="craft" aria-label="Stricken oder Häkeln"><option value="auto">Stricken/Häkeln: automatisch</option><option value="k">Stricken</option><option value="h">Häkeln</option><option value="t">Tunesisch häkeln</option></select>
   </div>
   <p class="hint" id="ocr"></p>
+  <div id="seiten" class="pk hide noprint"><p id="se-q"></p><p class="hint">Mit den Pfeilen änderst du die Reihenfolge. Gehört eine Seite zu einer anderen Anleitung, stelle es darunter um.</p><div id="se-l"></div><div class="row"><button type="button" id="se-ok">Stimmt so</button><button type="button" class="ghost" id="se-no">Abbrechen</button></div></div>
   <div id="rv" class="pk hide noprint" style="margin-top:12px">
     <p>Erkannte Textblöcke prüfen</p>
     <img id="rv-img" class="hide" alt="Dein Foto">
@@ -612,9 +660,15 @@ footer b{color:var(--acc)}
     <details><summary>Wie lege ich ein Projekt an?</summary>
       <p>Wechsle oben auf „Projekte“ und öffne „Projekt anlegen“. Nur der Titel ist Pflicht, alles andere trägst du ein, wenn du magst: Status, Projektart, Technik, Maschenart, Garndicke, für wen, Frist, Größe, Komplexität (1 bis 3 Knäuel), geschätzte Dauer, Lauflänge, Garnmenge, die Anleitung und die benötigten Nadeln. Tippe in der Liste auf ein Projekt, dann siehst du oben die Übersicht und unten das Änderungsprotokoll. Den Status kannst du dort direkt ändern.</p></details>
     <details><summary>Wie speichere ich eine Übersetzung als Projekt?</summary>
-      <p>Tippe oben auf „Als Projekt speichern“ und gib einen Titel ein. Das Projekt bekommt den Status „Startbereit“ und behält Text, Haken und Zähler für sich. Für eine neue Übersetzung tippst du auf „Mehr“ und „Projekt schließen“. Unter „Projekte“ machst du mit „Weiterstricken“ genau dort weiter. Sobald du einen Haken setzt oder zählst, wechselt der Status auf „In Arbeit“. Den Text kannst du jederzeit verbessern: ändern und auf „Übersetzen“ tippen, die Haken bleiben stehen.</p></details>
+      <p>Tippe oben auf „Als Projekt speichern“ und gib einen Titel ein. Das Projekt bekommt den Status „Geplant“ (oder „Startbereit“, wenn du „Alles Material ist da“ angehakt hast) und behält Text, Haken und Zähler für sich. Für eine neue Übersetzung tippst du auf „Mehr“ und „Projekt schließen“. Unter „Projekte“ machst du mit „Weiterstricken“ genau dort weiter. Sobald du einen Haken setzt oder zählst, wechselt der Status auf „In Arbeit“. Den Text kannst du jederzeit verbessern: ändern und auf „Übersetzen“ tippen, die Haken bleiben stehen.</p></details>
     <details><summary>Wie füge ich Fotos zu einem Projekt hinzu?</summary>
       <p>Öffne das Projekt unter „Projekte“. Bei „Fotos“ kannst du ein Foto vom fertigen Stück und bis zu fünf Fotos der Anleitung hinzufügen. Tippe auf ein Foto, um es groß zu sehen oder zu löschen. Die Fotos werden verkleinert und bleiben auf deinem Gerät. In der Sicherung sind sie enthalten.</p></details>
+    <details><summary>Was steht vor der Anleitung?</summary>
+      <p>Größen, Material, Maschenprobe, Muster, Hinweise und Tabellen stehen übersetzt in einem eigenen Block vor der Anleitung. Dort gibt es nichts abzuhaken, nur „Alles Material ist da“. Damit wechselt der Status des Projekts auf „Startbereit“. Unter „Garn, Nadeln und Maschenprobe übernehmen“ schlägt die Seite Angaben für dein Projekt vor. Übernommen wird nur, was du bestätigst. Fehlt dir eine Nadel, nennt sie eine passende aus deinem Bestand.</p></details>
+    <details><summary>Wie lese ich mehrere Seiten ein?</summary>
+      <p>Tippe auf „Fotos einlesen“ und wähle alle Seiten auf einmal aus. Die Seite ordnet sie nach Seitenzahl, Farbe und Text und fragt, ob es stimmt. Mehrere Anleitungen werden getrennt, die übrigen warten oben auf dich. Hast du eine Seite vergessen, tippe noch einmal auf „Fotos einlesen“ und dann auf „Neue Fotos als weitere Seiten anhängen“.</p></details>
+    <details><summary>Was passiert mit den Fotos in der Anleitung?</summary>
+      <p>Das Foto vom fertigen Stück steht vorn. Bei Nahaufnahmen fragt die Seite, zu welcher Zeile sie gehören, und zeigt sie dort an. Ändern kannst du das unter „Mehr“ und „Fotos zuordnen“. Dauerhaft gespeichert werden die Fotos erst mit dem Projekt.</p></details>
     <details><summary>Was ist ein Entwurf?</summary>
       <p>Solange du eine Übersetzung nicht als Projekt gespeichert hast, ist sie ein Entwurf. Er bleibt auf diesem Gerät erhalten, auch wenn du zwischendurch ein Projekt öffnest. Bevor etwas Neues den Entwurf ersetzt, fragt die Seite nach.</p></details>
     <details><summary>Wozu ist das Änderungsprotokoll?</summary>
@@ -652,6 +706,7 @@ footer b{color:var(--acc)}
 
 <script>
 const CHANGES=[
+["5.17","25.12.2026","Material, Größen, Maschenprobe, Muster, Hinweise und Tabellen stehen übersetzt in einem eigenen Block vor der Anleitung, Haken gibt es erst ab dem Arbeitsbeginn. „Alles Material ist da“ macht das Projekt startbereit. Garn, Nadeln und Maschenprobe werden zum Übernehmen vorgeschlagen. Mehrere Seiten lassen sich auf einmal einlesen und werden geordnet, Fotos aus der Anleitung kommen an die passende Stelle. Zwei Anleitungen auf einer Seite werden getrennt. Deutsche Anleitungen werden geordnet."],
 ["5.16","25.12.2026","Neue Oberfläche: Der Reihenzähler steht beim Stricken immer rechts neben der Anleitung. Die aktuelle Reihe ist groß hervorgehoben, zum Abhaken tippst du irgendwo auf die Zeile. Ein kleines Gestrick zeigt, wie weit du bist. Seltene Funktionen liegen unter „Mehr“, Material und Originaltext lassen sich auf- und zuklappen."],
 ["5.15","25.12.2026","Fotos in Projekten: ein Foto vom fertigen Stück und bis zu fünf von der Anleitung. Ein für die Übersetzung aufgenommenes Foto kommt beim Speichern automatisch ins Projekt. Die Sicherung enthält jetzt auch alle Projekte mit Anleitungen, Haken, Zählern und Fotos. Beim Einspielen wird entweder alles übernommen oder nichts verändert."],
 ["5.14","25.12.2026","Übersetzung als Projekt speichern: Jedes Projekt hat jetzt seine eigene Anleitung, eigene Haken und einen eigenen Zähler. Mit „Weiterstricken“ machst du genau dort weiter. Neuer Status „Startbereit“. Noch nicht gespeicherte Texte bleiben als Entwurf erhalten, und beim Ändern des Textes bleiben die Haken stehen. Beim nächsten Öffnen ist die Seite wieder dort, wo du aufgehört hast."],
@@ -1332,7 +1387,70 @@ function sortAlts(p){
   return parts.length>1?parts.sort((a,b)=>b.length-a.length).join("|"):p;
 }
 function mkEntry([p,d,g,e,t,c0,wk,cat,prio]){const pp=(typeof d==="string"&&!/\((?!\?)/.test(p))?sortAlts(p):p;try{return{cat,prio,src:p,re:new RegExp("(?:"+fold(pp).replace(/ (?!\?)/g,"\\s+")+")(?![\\p{L}\\d])","iuy"),d,g,e,t,c0,wk,len:p.length}}catch(err){console.warn("Glossar-Muster fehlerhaft:",p);return null}}
-const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Abschnitt: "+SECN[x]+")",t,c,w,SECCAT[x],1]),
+// ---- Ergänzungen aus den Testvorlagen (5.17) ----
+const N17=[
+["US","US","US","US-Größe","en","",1],["UK","UK","UK","Britische Größe","en","",1],
+["knit (?:all|every) (?:sts?|stitches)|knit across|k all sts?","alle M re","knit all sts","Alle Maschen rechts stricken","en","k"],
+["purl (?:all|every) (?:sts?|stitches)|purl across|p all sts?","alle M li","purl all sts","Alle Maschen links stricken","en","k"],
+["knit each row|knit every row","in jeder Reihe alle M re","knit each row","Kraus rechts: Hin- und Rückreihen rechts","en","k"],
+["next (\\d+) rows? knit(?! \\d)",m=>`nächste ${m[1]} Reihen alle M re`,"next n rows knit","Die nächsten Reihen rechts stricken","en","k"],
+["knit (\\d+) rows?",m=>`${m[1]} Reihen re stricken`,"knit n rows","Reihen rechts stricken","en","k"],
+["knit (\\d+) (?:further |more )rows?",m=>`weitere ${m[1]} Reihen re stricken`,"knit n further rows","Weitere Reihen rechts stricken","en","k"],
+["change to (?:the )?larger (?:cir|circ|circular needles?|needles?|dpns?)","zu den dickeren Nadeln wechseln","change to larger needles","Auf die größere Nadelstärke wechseln","en","k"],
+["change to (?:the )?smaller (?:cir|circ|circular needles?|needles?|dpns?)","zu den dünneren Nadeln wechseln","change to smaller needles","Auf die kleinere Nadelstärke wechseln","en","k"],
+["change to (?:the )?(\\d+(?:\\.\\d+)?) ?mm needles?",m=>`zu den Nadeln ${m[1].replace(".",",")} mm wechseln`,"change to n mm needles","Nadelstärke wechseln","en","k"],
+["change to","wechseln zu","change to","Wechseln","en"],
+["smaller (?:cir|circ)","dünnere Rundstricknadel","smaller cir","Kleinere Rundstricknadel","en","k",1],["larger (?:cir|circ)","dickere Rundstricknadel","larger cir","Größere Rundstricknadel","en","k",1],
+["larger needles?","dickere Nadeln","larger needles","Größere Nadelstärke","en","k",1],["smaller needles?","dünnere Nadeln","smaller needles","Kleinere Nadelstärke","en","k",1],
+["fingering weight yarn","Sockengarn (Fingering)","fingering weight yarn","Garnstärke","en","",1],["fingering weight","Garnstärke Fingering (Sockengarn)","fingering weight","Garnstärke","en","",1],
+["dk weight","Garnstärke DK","DK weight","Garnstärke","en","",1],["worsted weight","Garnstärke Worsted (mittelstark)","worsted weight","Garnstärke","en","",1],["aran weight","Garnstärke Aran","aran weight","Garnstärke","en","",1],["sport weight","Garnstärke Sport","sport weight","Garnstärke","en","",1],
+["aran ?/ ?worsted(?: knitting)? yarn","Garn in Stärke Aran/Worsted","aran/worsted yarn","Garnstärke","en","",1],["yarn weight","Garnstärke","yarn weight","Garnstärke","en","",1],
+["lace pattern|lace stitch pattern","Lochmuster","lace pattern","Lochmuster","en","k"],["wave stitch pattern","Wellenmuster","wave stitch pattern","Wellenmuster","en"],["main pattern","Hauptmuster","main pattern","Hauptmuster","en"],["striped garter stitch","gestreift kraus rechts","striped garter stitch","Kraus rechts in Streifen","en","k"],["chart patt(?:ern)?","Muster nach Strickschrift","chart pattern","Muster nach Strickschrift","en"],
+["(\\d+(?:[.,]\\d+)?) ?[x×] ?(\\d+(?:[.,]\\d+)?) ?cm",m=>`${m[1]} × ${m[2]} cm`,"n x n cm","Maße","", "",1],
+["until (?:the )?(?:piece|work|wrap|back|front|sleeve|scarf|cowl|body|hat) measures?","bis zu einer Länge von","until piece measures","So lange arbeiten, bis das Teil so lang ist","en"],
+["when (?:the )?(?:piece|work) measures?","bei einer Länge von","when the piece measures","Sobald das Teil so lang ist","en"],
+["until cowl is desired height","bis zur gewünschten Höhe","until desired height","Bis zur gewünschten Höhe","en"],["desired (?:length|height)","gewünschte Länge","desired length","Gewünschte Länge","en"],
+["work in patt(?:ern)? as for (?:the )?back","im Muster wie beim Rückenteil arbeiten","work in patt as for back","Wie das Rückenteil","en"],["work as for (?:the )?back","wie das Rückenteil arbeiten","work as for back","Wie das Rückenteil","en"],["cont(?:inue)? in patt(?:ern)?","im Muster weiterarbeiten","cont in patt","Im Muster weiter","en"],["continue straight","gerade weiterstricken","continue straight","Ohne Zu- und Abnahmen weiter","en","k"],
+["work rnds? (\\d+)[-–](\\d+)",m=>`${m[1]}. bis ${m[2]}. Runde arbeiten`,"work rnds n-n","Runden arbeiten","en"],["work rows? (\\d+)[-–](\\d+)",m=>`${m[1]}. bis ${m[2]}. Reihe arbeiten`,"work rows n-n","Reihen arbeiten","en"],
+["rows? (\\d+)[-–](\\d+) form (?:the )?patt(?:ern)?",m=>`${m[1]}. bis ${m[2]}. Reihe bilden das Muster`,"rows n-n form pattern","Mustersatz","en"],["rnds? (\\d+)[-–](\\d+) (?:form|constitute) (?:the )?patt(?:ern)?",m=>`${m[1]}. bis ${m[2]}. Runde bilden das Muster`,"rnds n-n form pattern","Mustersatz","en"],
+["once more","noch einmal","once more","Noch einmal","en"],["two times","2-mal","two times","Zweimal","en"],["twice more","noch 2-mal","twice more","Noch zweimal","en"],
+["with (?:rs|right side) facing","Vorderseite zeigt zu dir","with RS facing","Die rechte Seite der Arbeit liegt vorn","en"],["with (?:ws|wrong side) facing","Rückseite zeigt zu dir","with WS facing","Die linke Seite der Arbeit liegt vorn","en"],
+["(?:each|both) sides?","an jeder Seite","each side","Beidseitig","en"],["at each end","an beiden Enden","at each end","Am Anfang und Ende der Reihe","en"],["of (?:every|each) (\\w+) row",m=>`in jeder ${({second:"2.",other:"2.",third:"3.",fourth:"4.",sixth:"6.",eighth:"8."})[m[1].toLowerCase()]||m[1]} Reihe`,"of every nth row","In jeder n-ten Reihe","en"],["every (second|other|third|fourth|sixth|eighth) row",m=>`in jeder ${({second:"2.",other:"2.",third:"3.",fourth:"4.",sixth:"6.",eighth:"8."})[m[1].toLowerCase()]} Reihe`,"every nth row","In jeder n-ten Reihe","en"],
+["cast off all (?:the )?(?:sts?|stitches)|bind off all (?:the )?(?:sts?|stitches)","alle M abketten","cast off all sts","Alle Maschen abketten","en","k"],["remaining","restliche","remaining","Übrige","en","",1],
+["place (?:a )?(?:stitch )?marker|placing (?:a )?(?:stitch )?marker","Markierer setzen","place marker","Markierer setzen","en"],["to indicate beginning of (?:rnd|round)","für den Rundenbeginn","beginning of rnd","Rundenbeginn","en"],
+["being careful not to twist(?: (?:the )?(?:cast-on )?(?:sts|stitches))?","dabei die Maschen nicht verdrehen","being careful not to twist","Anschlag nicht verdrehen","en"],["long[- ]tail(?: tubular)? cast[- ]?on(?: method)?","Kreuzanschlag","long-tail cast-on","Kreuzanschlag","en","k"],["two[- ]colou?r long tail cast[- ]?on","Kreuzanschlag in zwei Farben","two-color long tail cast-on","Kreuzanschlag in zwei Farben","en","k"],
+["cast off purlwise|bind off purlwise","links abketten","cast off purlwise","Beim Abketten links stricken","en","k"],["break yarn","Faden abschneiden","break yarn","Faden abschneiden","en"],["weave in (?:all )?(?:the )?ends?|work in ends?|weave in end","Fäden vernähen","weave in ends","Fadenenden vernähen","en"],
+["block to (?:finished )?measurements","auf die angegebenen Maße spannen","block to measurements","Spannen","en"],["block as desired","nach Wunsch spannen","block as desired","Spannen","en"],["pin to measurements","auf die Maße feststecken","pin to measurements","Feststecken","en"],["pin out","feststecken","pin out","Feststecken","en"],["spray with water","mit Wasser besprühen","spray with water","Beim Spannen","en","",1],["leave to dry","trocknen lassen","leave to dry","Trocknen lassen","en","",1],
+["set aside","beiseitelegen","set aside","Beiseitelegen","en"],["to be picked up later","für später","to be picked up later","Später weiterarbeiten","en"],["fold(?: the)?","falten: ","fold","Falten","en"],["in place","an der richtigen Stelle","in place","","en","",1],["attach","befestigen","attach","Annähen","en"],["apart","Abstand","apart","","en","",1],["from (?:the )?shoulder","ab der Schulter","from shoulder","","en"],
+["finished size","Fertige Größe","finished size","Fertige Größe","en","",1],["total back length","Rückenlänge","total back length","Rückenlänge","en","",1],["chest size","Brustumfang","chest size","Brustumfang","en","",1],["collar size","Halsumfang","collar size","Halsumfang","en","",1],["circumference","Umfang","circumference","Umfang","en","",1],
+["or size needed to obtain (?:the )?(?:correct )?(?:gauge|tension)","oder die Stärke, mit der du die Maschenprobe triffst","or size needed to obtain gauge","Nadelstärke anpassen","en","",1],["adjust needle size if necessary to obtain (?:the )?correct gauge","Nadelstärke anpassen, bis die Maschenprobe stimmt","adjust needle size","Nadelstärke anpassen","en","",1],["see table for","siehe Tabelle für","see table for","","en","",1],["yarn quantities","Garnmengen","yarn quantities","Garnmengen","en","",1],["measurements","Maße","measurements","Maße","en","",1],
+["(?:in )?an easy[- ]care blend","pflegeleichte Mischung","easy-care blend","","en","",1],["balls? of","Knäuel","balls of","Knäuel","en","",1],["one ball each of","je 1 Knäuel","one ball each of","","en","",1],["notions","Zubehör","notions","Zubehör","en","",1],["optional","nach Wunsch","optional","","en","",1],["black","Schwarz","black","Farbe","en","",1],["yellow","Gelb","yellow","Farbe","en","",1],["red","Rot","red","Farbe","en","",1],["mauve","Mauve","mauve","Farbe","en","",1],["vermilion","Zinnoberrot","vermilion","Farbe","en","",1],["dark gr[ae]y","Dunkelgrau","dark gray","Farbe","en","",1],["light gr[ae]y","Hellgrau","light gray","Farbe","en","",1],
+["set of double[- ]pointed(?: \\(dpns?\\))?","Nadelspiel","set of double-pointed","Nadelspiel","en","k",1],["circular \\(cir\\)","Rundstricknadel","circular (cir)","Rundstricknadel","en","k",1],
+["centre stitch|center stitch","Mittelmasche","centre stitch","Mittelmasche","en"],["sew(?: the)?","annähen: ","sew","Annähen","en"],["neck ?band","Halsblende","neckband","Halsblende","en","",1],["armhole bands?","Armausschnittblende","armhole band","Armausschnittblende","en","",1],
+["repeat (\\d+) times from \\* to \\*",m=>`von * bis * ${m[1]}-mal wiederholen`,"repeat n times from * to *","Wiederholen","en"],["repeat from \\* to \\*","von * bis * wiederholen","repeat from * to *","Wiederholen","en"],
+["(?:cast on|co) (\\d+) (\\([^)]*\\)) (?:sts?|stitches)",m=>`${m[1]} ${m[2]} M anschlagen`,"cast on n (n) sts","Maschen anschlagen","en","k"],["knit (\\d+) stitches together",m=>`${m[1]} M re zusammenstr.`,"knit n stitches together","Rechts zusammenstricken","en","k"],
+["of the (second|third|fourth|sixth|eighth) row",m=>`in der ${({second:"2.",third:"3.",fourth:"4.",sixth:"6.",eighth:"8."})[m[1].toLowerCase()]} Reihe`,"of the nth row","","en"],["sts? x (\\d+(?:\\.\\d+)?)",m=>`M × ${m[1]}`,"sts x n","Maschen mal Reihen","en","",1],["pair","Paar","pair","Paar","en","",1],
+["(\\d+) ?tr",m=>`${m[1]} Stb`,"n tr (UK)","UK treble: Stäbchen","uk","h"],["(\\d+) ?tr",m=>`${m[1]} DStb`,"n tr (US)","US treble: Doppelstäbchen","us","h"],
+["brk ?1","1 Patentmasche re","brk1","Abgehobene Masche mit ihrem Umschlag rechts zusammenstricken","en","k"],["brp ?1","1 Patentmasche li","brp1","Abgehobene Masche mit ihrem Umschlag links zusammenstricken","en","k"],
+["knit the stitch that was slipped in the previous row together with its yarn[- ]?over","die in der Vorreihe abgehobene M mit ihrem Umschlag rechts zusammenstricken","knit slipped stitch with yarn-over","Patentmasche rechts","en","k"],["purl the stitch that was slipped in the previous row together with its yarn[- ]?over","die in der Vorreihe abgehobene M mit ihrem Umschlag links zusammenstricken","purl slipped stitch with yarn-over","Patentmasche links","en","k"],["also known as a \\w+","auch „burp/bark“ genannt","also known as","","en","",1],
+["dropping yarn to front at end of (?:rnd|round)","am Rundenende den Faden vor die Arbeit legen","dropping yarn to front","Faden nach vorn","en","k"],["throughout","durchgehend","throughout","Durchgehend","en"],["until (?:the )?(?:\\w+ )?measures? desired length","bis zur gewünschten Länge","until desired length","","en"],["ensuring there is at least (?:two|2) (?:metres|meters) of yarn left for finishing","dabei mindestens 2 Meter Garn zum Fertigstellen übrig lassen","at least two metres left","","en"],["knit a second band","eine zweite Blende stricken","knit a second band","","en","k"],["mark","markieren:","mark","Markieren","en"],["pin","feststecken:","pin","Feststecken","en"],["begin","beginnen","begin","Beginnen","en"],["if desired","nach Wunsch","if desired","Nach Wunsch","en"],["wrap measures","das Tuch misst","wrap measures","","en"],
+// Französisch
+["tout à l'env(?:ers|\\.)?","alle M li","tout à l'env.","Alle Maschen links","fr","k"],["tout à l'endr(?:oit|\\.)?","alle M re","tout à l'endr.","Alle Maschen rechts","fr","k"],
+["coloris","Farbe","col. (coloris)","Farbe","fr","",1],["rép(?:éter|\\.)? de \\* à \\*","von * bis * wdh.","rép. de * à *","Wiederholen","fr"],["répéter ces (\\d+) rgs?\\.?",m=>`diese ${m[1]} R wiederholen`,"répéter ces n rgs","Wiederholen","fr"],["les (\\d+) m\\.? suiv\\.?",m=>`die folgenden ${m[1]} M`,"les n m. suiv.","Folgende Maschen","fr"],["rab\\.? la m\\. glissée sur la m\\. obtenue","die abgehobene M darüberziehen","rab. la m. glissée","Überziehen","fr","k"],["monter (\\d+)(?: (\\[[^\\]]*\\]))? m(?:ailles|\\.)?",m=>`${m[1]}${m[2]?" "+m[2]:""} M anschlagen`,"monter n m.","Maschen anschlagen","fr","k"],
+["tric\\.? (?:ts|tous) les rgs? à l'endr\\.?","alle R re stricken","tric. ts les rgs à l'endr.","Alle Reihen rechts","fr","k"],["tric\\.?","stricken","tric.","tricoter: stricken","fr","k"],["endr\\.?","re","endr.","endroit: rechts","fr","k"],["m\\. endr\\.?","M re","m. endr.","Rechte Maschen","fr","k"],["m\\. endr\\. dble","tiefer gestochene M re","m. endr. dble","maille endroit double: rechte Masche, eine Reihe tiefer eingestochen","fr","k"],["env\\.?","li","env.","envers: links","fr","k"],["à l'endr\\.?|à l'endroit","rechts","à l'endr.","Rechts","fr","k"],["à l'env\\.?|à l'envers","links","à l'env.","Links","fr","k"],
+["rgs?\\.?","R","rg","rang: Reihe","fr"],["(?:(?:1er|1re) rg)","1. R","1er rg","Erste Reihe","fr"],["(\\d+)e rg",m=>`${m[1]}. R`,"2e rg","Reihe","fr"],["m\\. lis\\.?","Randmasche","m. lis.","maille lisière: Randmasche","fr","k"],["m\\. suiv\\.?","folgende M","m. suiv.","Folgende Maschen","fr"],["suiv\\.?","folgende","suiv.","suivant: folgende","fr"],["ens\\.?","zusammen","ens.","ensemble: zusammen","fr"],["rab\\.?","abketten","rab.","rabattre: abketten","fr","k"],["augm?\\.?","zunehmen","augm.","augmenter: zunehmen","fr"],["dim\\.?","abnehmen","dim.","diminuer: abnehmen","fr"],["cont\\.?","weiterstricken","cont.","continuer: weiterstricken","fr","k"],["cont\\.? droit","gerade weiterstricken","cont. droit","Ohne Zu- und Abnahmen","fr","k"],["term\\.?","beenden","term.","terminer: beenden","fr"],["altern\\.?","abwechselnd","altern.","alternativement: abwechselnd","fr"],["rest\\.?","restliche","rest.","restantes: restliche","fr"],["aig\\.?","Nadeln","aig.","aiguilles: Nadeln","fr","k",1],["aig\\.? n° ?(\\d+(?: 1/2|,\\d)?)",m=>`Nadeln ${m[1].replace(" 1/2",",5")} mm`,"aig. n°","Nadelstärke in Millimeter","fr","k",1],
+["(?:un |1 )?jeu de (\\d) aig\\.? à (?:2|deux) (?:extrémités|pointes) n° ?(\\d+)",m=>`1 Nadelspiel (${m[1]} Nadeln) ${m[2]} mm`,"jeu de 5 aig.","Nadelspiel","fr","k",1],["à (\\d+) (?:\\[(\\d+)\\] )?cm de haut\\.? tot\\.?",m=>`bei ${m[1]}${m[2]?` [${m[2]}]`:""} cm Gesamthöhe`,"à n cm de haut. tot.","Gesamthöhe","fr"],["(\\d+) (?:\\[(\\d+)\\] )?fs (\\d+) m\\.?",m=>`${m[1]}${m[2]?` [${m[2]}]`:""}-mal ${m[3]} M`,"n fs n m.","fois: so oft so viele Maschen","fr"],["ts les (\\d+) rgs?|tous les (\\d+) (?:rgs?|rangs)",m=>`in jeder ${m[1]||m[2]}. R`,"ts les n rgs","tous les: in jeder n-ten Reihe","fr"],["fs","mal","fs","fois: mal","fr"],["ts les|tous les","alle","ts les","Alle","fr"],
+["de ch(?:aque|\\.) côté","an jeder Seite","de ch. côté","de chaque côté: beidseitig","fr"],["à gauche","links außen","à gauche","An der linken Seite","fr"],["à droite","rechts außen","à droite","An der rechten Seite","fr"],["à (\\d+) m\\.? du bord",m=>`${m[1]} M vom Rand entfernt`,"à n m. du bord","Abstand vom Rand","fr"],["comme le dos","wie das Rückenteil","comme le dos","Wie das Rückenteil","fr"],["en vis-à-vis","gegengleich","en vis-à-vis","Spiegelverkehrt","fr"],["ainsi","so","ainsi","So","fr"],["en côtes perlées","im Perlrippenmuster","en côtes perlées","Perlrippen","fr","k"],["côtes perlées","Perlrippenmuster","côtes perlées","Perlrippen","fr","k"],["surjet double","doppelter Überzug","surjet double","Doppelter Überzug","fr","k"],["en jersey endr\\.?","glatt rechts","en jersey endr.","Glatt rechts","fr","k"],["jersey endr(?:oit|\\.)?","glatt rechts","jersey endroit","Glatt rechts","fr","k"],["en rond","in Runden","en rond","In Runden","fr"],["glisser (\\d+) m\\.? sans la tric\\.?",m=>`${m[1]} M abheben`,"glisser 1 m. sans la tric.","Abheben","fr","k"],
+["fermer l'épaule droite","rechte Schulter schließen","fermer l'épaule droite","Naht schließen","fr"],["fermer l'épaule gauche","linke Schulter schließen","fermer l'épaule gauche","Naht schließen","fr"],["fermer","schließen:","fermer","Naht schließen","fr"],["la monter","einsetzen","la monter","Ärmel einsetzen","fr"],["manche droite","rechter Ärmel","manche droite","Rechter Ärmel","fr"],["manche gauche","linker Ärmel","manche gauche","Linker Ärmel","fr"],["coudre","annähen:","coudre","Annähen","fr"],["en les répartissant sur (\\d+) aig\\.?",m=>`auf ${m[1]} Nadeln verteilen`,"en les répartissant sur 4 aig.","Auf Nadeln verteilen","fr","k"],["une deuxième mitaine semblable","eine zweite Stulpe genauso","une deuxième mitaine","Zweites Teil","fr"],
+["fil à tricoter","Strickgarn","fil à tricoter","Strickgarn","fr","",1],["même fil que","gleiches Garn wie","même fil que","","fr","",1],["qualité","Qualität","qualité","","fr","",1],["alpaga","Alpaka","alpaga","Alpaka","fr","",1],["laine vierge","Schurwolle","laine vierge","Schurwolle","fr","",1],["col\\. (?=[A-ZÉ])","Farbe ","col.","coloris: Farbe","fr","",1],["un carré de (\\d+) cm",m=>`Ein Quadrat von ${m[1]} cm`,"un carré de 10 cm","Maschenprobe","fr","",1],["avec les","mit","avec les","","fr","",1],["coût","Kosten","coût","","fr","",1],["temps","Zeit","temps","","fr","",1],["niveau","Schwierigkeit","niveau","","fr","",1],["(?:débutante?s?)","Anfänger","débutante","","fr","",1],["experte?s?","Fortgeschrittene","experte","","fr","",1],
+// Niederländisch
+["nr\\.? (\\d+(?:,\\d+)?)",m=>`Nr. ${m[1]}`,"nr.","Nummer","nl","",1],["tip (\\d)",m=>`Tipp ${m[1]}`,"tip","Tipp","nl","",1],["krokodilgroen","Krokodilgrün","krokodilgroen","Farbe","nl","",1],["olijfgroen","Olivgrün","olijfgroen","Farbe","nl","",1],["de middelste (\\d+) stn af",m=>`die mittleren ${m[1]} M`,"de middelste n stn af","Mittlere Maschen abketten","nl","k"],["zet in de volgende naald","in der folgenden R","zet in de volgende naald","Folgende Reihe","nl","k"],["meteen","gleich","meteen","Sofort","nl"],
+["rondbreinld|rondbreinaald(?:en)?","Rundstricknadel","rondbreinld","Rundstricknadel","nl","k",1],["breinldn?|breinaalden?","Stricknadeln","breinldn","Stricknadeln","nl","k",1],["korte rondbreinld","kurze Rundstricknadel","korte rondbreinld","Kurze Rundstricknadel","nl","k",1],["lange rondbreinld","lange Rundstricknadel","lange rondbreinld","Lange Rundstricknadel","nl","k",1],["(?:nld|naald(?:en)?) nr\\.? ?(\\d+(?:,\\d+)?)",m=>`Nadel Nr. ${m[1]}`,"nld nr.","Nadelstärke","nl","k",1],
+["nldn","R","nldn","naalden: Reihen","nl"],["stn","M","stn","steken: Maschen","nl"],["zet (\\d+) st(?:n|eken)? op",m=>`${m[1]} M anschlagen`,"zet n stn op","Anschlagen","nl","k"],["brei verder over alle stn","über alle M weiterstricken","brei verder","Weiterstricken","nl","k"],["brei verder","weiterstricken","brei verder","Weiterstricken","nl","k"],["pat(?:roon)? (I+)",m=>`Muster ${m[1]}`,"pat I","Muster","nl"],["in pat(?:roon)? (I+)",m=>`im Muster ${m[1]}`,"in pat I","Muster","nl"],["volgens","nach","volgens","","nl","",1],["(?:de )?gegeven kleurvolgorde","der angegebenen Farbfolge","gegeven kleurvolgorde","Farbfolge","nl","",1],["kleurvolgorde","Farbfolge","kleurvolgorde","Farbfolge","nl","",1],["afwisselend","abwechselnd","afwisselend","Abwechselnd","nl"],["draden","Fäden","draden","Fäden","nl","",1],["bollen","Knäuel","bollen","Knäuel","nl","",1],["zie","siehe","zie","","nl","",1],["ong\\.?","ungefähr","ong.","ongeveer: ungefähr","nl"],["vanaf de opzetrand","ab dem Anschlag","vanaf de opzetrand","Ab der Anschlagkante","nl"],["kant bij","abketten bei","kant bij","Abketten bei","nl","k"],["de middelste (\\d+) stn",m=>`die mittleren ${m[1]} M`,"de middelste n stn","Mittlere Maschen","nl"],["aan de verkeerde kant","auf der Rückseite","aan de verkeerde kant","Linke Seite der Arbeit","nl"],["weer (\\d+) nieuwe stn op",m=>`wieder ${m[1]} neue M anschlagen`,"nieuwe stn op","Neu anschlagen","nl","k"],["(\\d+) nieuwe stn op",m=>`${m[1]} neue M anschlagen`,"nieuwe stn op","Neu anschlagen","nl","k"],["in de volgende naald","in der folgenden R","in de volgende naald","Folgende Reihe","nl"],["aan weerszijden","an beiden Seiten","aan weerszijden","Beidseitig","nl"],["langs de halsopening","entlang des Halsausschnitts","langs de halsopening","Halsausschnitt","nl"],["ong\\. (\\d+) stn op",m=>`ungefähr ${m[1]} M aufnehmen`,"n stn op(nemen)","Maschen aufnehmen","nl","k"],["sluit de naden","Nähte schließen","sluit de naden","Nähte schließen","nl"],["sluit de zijnaden","Seitennähte schließen","sluit de zijnaden","Nähte schließen","nl"],["neem","(aufnehmen)","neem … op","opnemen: aufnehmen","nl"],["zijde","Seide","zijde","Seide","nl","",1],["mohair","Mohair","mohair","Mohair","nl","",1],["bedraagt","beträgt","bedraagt","","nl","",1],["het patroon is uitgewerkt in de maten","Die Anleitung gibt es in den Größen","uitgewerkt in de maten","Größen","nl","",1],["wordt overdwars gebreid","wird quer gestrickt","overdwars gebreid","Quer gestrickt","nl","",1]
+];
+// Kleine Füllwörter, wenn keine Wendung passt. „“ heißt: weglassen
+const FUELL={en:{the:"",a:"",an:"",of:"von",on:"auf",at:"an",is:"ist",are:"sind",this:"dieses",or:"oder",as:"wie",then:"dann",for:"für",by:"um",into:"in",over:"über",if:"wenn",also:"auch",each:"jede",using:"mit",when:"wenn",while:"während"},fr:{le:"",la:"",les:"",un:"ein",une:"eine",de:"von",du:"von",des:"von",au:"am",aux:"an",sur:"auf",pour:"für",par:"durch",ou:"oder",que:"wie",puis:"dann"},nl:{de:"",het:"",een:"",van:"von",op:"auf",aan:"an",bij:"bei",te:"zu",er:"",voor:"für",of:"oder",als:"als",dan:"dann",door:"durch",wordt:"wird",is:"ist",naar:"nach",met:"mit"}};
+const V=[...GEN,...N17.map(e=>[e[0],e[1],e[2],e[3]||(typeof e[1]==="string"?e[1]:""),e[4],e[5]||"",e[6]||0,undefined,1]),...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Abschnitt: "+SECN[x]+")",t,c,w,SECCAT[x],1]),
 
 // ---- Stricken EN ----
 ["k(\\d*)tog tbl",m=>`${m[1]||2} M re verschränkt zusammenstr.`,"k2tog tbl","Rechts verschränkt zusammenstricken","en"],
@@ -2332,9 +2450,12 @@ const NLW="rij|rijen|naald|naalden|nld|toer|toeren|ronde|ronden|averecht|av|omsl
 const TNW="tunisian|tunesisch|tunesische|tss|tks|tps|trs|tfs|thdc|tdc|tslst|forward pass|return pass|fwp|retp|afghan hook|vorwärtspass|rückwärtspass|crochet tunisien|rang aller|rang retour|heengaande rij|teruggaande rij";
 const UKW="htr|yrh|yrn|tension|colour|cast off|miss",USW="hdc|sc|sc\\d*tog|bind off|gauge|color";
 
+const DEW="maschen?|reihen?|runden?|rechts|links|stricken|häkeln|anschlagen|anschl|abketten|umschlag|wiederholen|wdh|hinreihe|rückreihe|nd|rd|und|mit|die|der|das|alle|bis";
 function detect(t){
+  const de=cnt(t,DEW);
   const fr=cnt(t,FRW),en=cnt(t,ENW),ch=cnt(t,CRW),kn=cnt(t,KNW),tn=cnt(t,TNW),craft=tn>=2?"t":ch>kn?"h":"k",cu=ch+kn+tn===0;
   const nl=cnt(t,NLW);
+  if(de>=4&&de>en&&de>fr&&de>nl)return{lang:"de",craft:/häkel|luftmasche|stäbchen|\bLm\b|\bfM\b/i.test(t)&&!/strick|\bNd\b/i.test(t)?"h":"k",none:false};
   if(nl>fr&&nl>en)return{lang:"nl",craft,none:cu};
   if(fr>en)return{lang:"fr",craft,none:cu};
   const uk=cnt(t,UKW),us=cnt(t,USW);
@@ -2345,12 +2466,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const isW=c=>/[\p{L}\d]/u.test(c||"");
 
+let HF=false;   // „LC“ und „DC“ heißen hier helle und dunkle Farbe
 function tr(text,lang,used,cr,stt){
-  const ft=fold(text);
+  if(lang==="de")return esc(text);
+  const ft=fold(text),FU=FUELL[lang==="us"||lang==="uk"?"en":lang]||{};
   let o="",i=0;
   while(i<text.length){
     const c=text[i];
-    if(!isW(c)){o+=esc(c);i++;continue}
+    if(!isW(c)){if(!(c===" "&&/\s$/.test(o)))o+=esc(c);i++;continue}
+    if(HF&&/^[LD]C(?![\p{L}\d])/u.test(text.slice(i,i+3))){o+=text.slice(i,i+2);i+=2;continue}
     let hit=null;
     for(const e of V){
       if(!ok(e,lang,cr))continue;
@@ -2368,38 +2492,48 @@ function tr(text,lang,used,cr,stt){
     }else{
       const w=text.slice(i).match(/^[\p{L}\d]+/u)[0];
       if(stt&&/^\p{L}{2,}$/u.test(w)&&!STOP.has(w.toLowerCase()))stt.w++;
-      o+=/^\p{L}{2,}$/u.test(w)&&!STOP.has(w.toLowerCase())?`<span class="unk">${esc(w)}</span>`:esc(w);
+      const fw=/^[a-zà-ÿ]/.test(w)||(/^\p{Lu}\p{Ll}*$/u.test(w)&&/^[^\p{L}\d]*$/u.test(text.slice(0,i)))?FU[w.toLowerCase()]:undefined;
+      o+=fw!==undefined?esc(fw):/^\p{L}{2,}$/u.test(w)&&!STOP.has(w.toLowerCase())?`<span class="unk">${esc(w)}</span>`:esc(w);
       i+=w.length;
     }
   }
   return o;
 }
 
-const LAB=/^\s*(rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*(\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and|t\/m|tot|en)\s*\d+)*)\s*(?:\(([^)]*)\))?\s*[:.\-–]\s*/i;
+const LAB=/^\s*(rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*(\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and|t\/m|tot|en)\s*\d+)*)\s*(?:\(([^)]*)\))?\s*(?:[:.]|[-–](?!\s*\d))\s*/i;
+// Ohne Doppelpunkt: „Row 1 K3 …“, „Row 1 (RS) Dc …“
+const LAB2=/^\s*([Rr](?:ow|nd|ound|OW|ND)s?|[Rr](?:ang|ij)|[Tt]o(?:ur|er))\.?\s*(\d+(?:\s*[-–]\s*\d+)?)\s*(?:\(([^)]*)\))?\s+(?=[A-Z*(\[])/;
+const LAB3=/^\s*(set[- ]?up|foundation|next|last)\s+(rnd|round|row)\s*(\d+)?\s*(?:\(([^)]*)\)|([LD]C)(?=:))?\s*(?::\s*|(?=[*A-Z(\[]))/i;
 function row(line,lang,used,cr){
   let lb="",rest=line;
-  const m=line.match(LAB);
+  const seite=s=>` <small>(${/^(rs|right side|endroit|end\.?)$/i.test(s)?"Hinr.":/^(ws|wrong side|envers|env\.?)$/i.test(s)?"Rückr.":esc(s)})</small>`;
+  const m=lang==="de"?null:line.match(LAB)||line.match(LAB2),v=lang==="de"||m?null:line.match(LAB3),g=lang==="de"?line.match(LABD):null;
   if(m){
     const typ=/^(rnd|round|tour|rond|toer)/i.test(m[1])?"Runde":"Reihe";
-    const n=m[2].replace(/\s*(?:[-–—]|to|[àa]|t\/m|tot)\s*/gi,"–").replace(/\s*(?:&|and|et|en)\s*/gi," + ").replace(/\s*,\s*/g,", ");
+    const n=m[2].replace(/\s*(?:[-–—]|(?:to|[àa]|t\/m|tot)(?=\s))\s*/gi,"–").replace(/\s*(?:&|and|et|en)\s*/gi," + ").replace(/\s*,\s*/g,", ");
     lb=/^\d+$/.test(n)?`${n}. ${typ}`:`${typ==="Runde"?"Runden":"Reihen"} ${n}`;
-    if(m[3]){const s=m[3].trim();
-      lb+=` <small>(${/^(rs|right side|endroit|end\.?)$/i.test(s)?"Hinr.":/^(ws|wrong side|envers|env\.?)$/i.test(s)?"Rückr.":esc(s)})</small>`}
+    if(m[3])lb+=seite(m[3].trim());
     rest=line.slice(m[0].length);
-  }
+  }else if(v){
+    const r=/^r(?:n|ou)/i.test(v[2]),w=v[1].toLowerCase();
+    lb=(w==="next"?"Nächste ":w==="last"?"Letzte ":"Vorbereitung")+(w==="next"||w==="last"?(v[3]?v[3]+". ":"")+(r?"Runde":"Reihe"):"");
+    if(v[4]||v[5])lb+=seite((v[4]||v[5]).trim());
+    rest=line.slice(v[0].length);
+  }else if(g){lb=esc(g[0].replace(/\s*:\s*$/,"").trim());rest=line.slice(g[0].length)}
+  if(lang!=="de")rest=rest.replace(/^(\s*)knit(?: (?:all|every) (?:sts?|stitches))?\s*\.?\s*$/i,"$1knit all sts").replace(/^(\s*)purl(?: (?:all|every) (?:sts?|stitches))?\s*\.?\s*$/i,"$1purl all sts");
   const li=document.createElement("li");
   if(!lb)li.className="nolb";
   li.dataset.src=line.slice(0,240);
   li.innerHTML=`<input type="checkbox" aria-label="erledigt">${lb?`<span class="lb">${lb}</span>`:""}<span class="st">${tr(rest.trim(),lang,used,cr)}</span>`;
   li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save();if(e.target.checked){working();zeigCur()}};
-  li.onclick=e=>{if(e.target!==li.firstChild&&String(getSelection())==="")li.firstChild.click()};
+  li.onclick=e=>{if(e.target!==li.firstChild&&!e.target.closest(".df")&&String(getSelection())==="")li.firstChild.click()};
   return li;
 }
 
 const LABS=/^\s*(?:rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*\d/i;
-const SPL=/(?<=^|[\s.)])(?:rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and|t\/m|tot|en)\s*\d+)*\s*(?:\([^)]*\))?\s*:/gi;
+const SPL=/(?<=^|[\s.)])(?<!\b(?:last|next|every|each|with|from|to|of|a|repeat|rep|work)\s+)(?:rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*\d+(?:\s*(?:[-–—,&]|to|[àa]|et|and|t\/m|tot|en)\s*\d+)*\s*(?:\([^)]*\))?\s*:/gi;
 const FRE=re=>new RegExp(fold(re.source),re.flags);
-const HEADZ=FRE(/^(pattern|patterns|instructions?|directions?|method|anleitung|explications?|r[ée]alisation|patroon|werkwijze|werkbeschrijving|beschrijving|instructies?|handleiding|uitleg|haakpatroon|breipatroon)$/i);
+const HEADZ=FRE(/^(pattern|patterns|instructions?|directions?|method|anleitung|explications?|r[ée]alisation|patroon|werkwijze|werkbeschrijving|beschrijving|instructies?|handleiding|uitleg|haakpatroon|breipatroon|zo maak je het|so geht's|arbeitsanleitung|strickanleitung|h[äa]kelanleitung)$/i);
 const STOPH=FRE(/^(designed by|about me|about the (?:designer|author)|abbreviations?|special abbreviations|materials?|notes?|measurements?|sizes?|what you(?:'ll)? need|you will need|tension|gauge|abkürzungen|materialien|fournitures|matériel|materiaal|materialen|benodigdheden|afkortingen|steken|stekenproef|opmerkingen?|ontwerp(?:er)?|ontworpen door|over de ontwerper|let op|legenda|telpatroon|maten)$/i);
 const norm=u=>fold(u).replace(/[^\p{L}\s']/gu," ").replace(/\s+/g," ").trim();
 const isHead=(u,z)=>{const t=u.trim(),n=t.split(/\s+/).length;return n<=4&&t.length<=40&&t===t.toUpperCase()&&new RegExp("\\p{L}{"+(z?3:4)+"}","u").test(t)&&!/\d/.test(t)};
@@ -2410,85 +2544,201 @@ function chunks(u){
   return idx.map((a,i)=>u.slice(a,idx[i+1]).trim()).filter(Boolean);
 }
 function plain(u,hd){const li=document.createElement("li");li.className="plain"+(hd?" hd":"");li.innerHTML=`<span class="st">${esc(u)}</span>`;return li}
-// Material, Größen und Maschenprobe: übersetzt nach oben, ohne Haken
-const ihd=t=>{const li=plain(t,true);li.classList.add("inf");return li};
-const IH=[[FRE(/^(materials?|what you(?:'ll)? need|you will need|supplies|notions|materiaal|materialen|benodigdheden|fournitures|materiel|materialien)$/i),"Material"],[FRE(/^(sizes?|sizing|finished (?:measurements|size)|measurements|maten|tailles?|gro(?:ß|ss|s)en)$/i),"Größen"],[FRE(/^(gauge|tension|stekenproef|echantillon|maschenprobe)$/i),"Maschenprobe"]];
+// ---- Gliederung: Infos nach vorn (ohne Haken), Haken erst ab dem Arbeitsbeginn ----
+const IH=[[FRE(/^(materials?|what you(?:'ll)? need|you(?:'ll| will) need|supplies|notions|yarns?|needles?|hooks?|tools|equipment|yarn requirements|materiaal|materialen|benodigdheden|benodigd materiaal|wat heb je nodig|garen|naalden|fournitures|mat[ée]riel|fils?|aiguilles|crochet|material|materialien|garn|wolle|nadeln?|zubeh[öo]r|du brauchst|das brauchst du|ben[öo]tigtes material)$/i),"Material"],
+[FRE(/^(sizes?|sizing|finished (?:measurements|sizes?|dimensions)|measurements|dimensions|to fit|maten|maat|afmetingen|tailles?|mesures|gr(?:ö|o|oe)(?:ß|ss|s)en?|ma(?:ß|ss|s)e|fertige gr(?:ö|o|oe)(?:ß|ss|s)e)$/i),"Größen"],
+[FRE(/^(gauge|tension|stekenproef|stekenverhouding|proeflapje|[ée]chantillon|maschenprobe)$/i),"Maschenprobe"],
+[FRE(/^(stitch(?:es)? (?:used|guide|key)|special stitch(?:es)?|special techniques?|techniques?(?: used)?|pattern stitches|points? employ[ée]s?|points? utilis[ée]s?|techniques? employ[ée]es?|basistechnieken|gebruikte (?:steken|technieken)|technieken|steken|steekpatronen|grundmuster|muster|maschenarten|techniken|verwendete (?:muster|maschen))$/i),"Muster und Techniken"],
+[FRE(/^(abbreviations?|special abbreviations|abbreviations used|key|legend|chart key|abr[ée]viations?|l[ée]gende|afkortingen|legenda|abk[üu]rzungen|zeichenerkl[äa]rung)$/i),"Abkürzungen"],
+[FRE(/^(notes?|pattern notes?|notes? on (?:the )?pattern|before you (?:begin|start)|construction|how to use (?:our|the) charts?|tips?|good to know|remarques?|conseils?|notes? importantes?|algemeen|opmerkingen?|let op|vooraf|hinweise?|allgemeines?|allgemeine hinweise|tipps?|difficulty|skill level|level|skills|niveau|schwierigkeit(?:sgrad)?|moeilijkheidsgraad)$/i),"Hinweise"]];
+const IORD=["Größen","Material","Maschenprobe","Muster und Techniken","Abkürzungen","Hinweise","Beschreibung"];
+// Angaben, die ohne Doppelpunkt in derselben Zeile stehen, zum Beispiel „Gauge 28½ sts …“
+const ILAB=[[/^(finished size|finished measurements|sizes?|tailles?|maten|maat|größen?)\s*:?\s+(?=[\d"XSMLU(])/i,"Größen"],[/^(yarns?|needles?|hooks?|notions|garen|garn|nadeln?|naalden)\s+(?=[A-Z\d(])/,"Material"],[/^(Yarns?|Needles?|Hooks?|Notions|Materials?) (?=[A-Z\d(])/,"Material"],[/^(gauge|tension|stekenproef|échantillon|maschenprobe)\s*:?\s+(?=\d)/i,"Maschenprobe"],[/^(difficulty|skill level|skills|yarn weight|niveau)\b\s*:?\s*/i,"Hinweise"],[/^(co[ûu]t|temps)\s*:\s*/i,"Hinweise"]];
+const PW="left|right|upper|lower|top|bottom|first|second|inner|outer|front|back|neck|arm ?hole|button|shoulder|sleeve|shape|shaping|work|begin|continue(?: with)?|the|main|thumb|heel|toe|hem|waist|body|and";
+const PARTH=new RegExp("^(?:(?:(?:"+PW+")\\s+)*(?:back|front|sleeves?|cuffs?|body|yoke|collar|neck|neckline|neckband|bands?|edging|edge|borders?|hood|hat|brim|crown|rib(?:bing)?|foot|leg|heel(?: flap| turn)?|gusset|toe|thumb|hand|palm|pocket|straps?|belly|shoulders?|flap|wrap|scarf|shawl|cowl|jumper|sweater|cardigan|pullover|blanket|bag|hem|placket|mittens?|socks?|armhole)(?: make| knit| work| both| alike)*|finishing|making up|(?:to )?make up|to finish|assembly|blocking|joining(?: and finishing)?|seaming|finish"
+  +"|(?:demi )?(?:dos|devant)(?: gauche| droite?)?|manches?(?: gauche| droite)?|encolure|col|bordures?|capuche|finitions?|assemblage|montage|bonnet|echarpe|corps|cotes|talon|pied|pouce|poches?|empiecement"
+  +"|(?:linker |rechter )?(?:rug|voor|achter)pand(?:en)?|mouw(?:en)?|lijf(?: en mouwen)?|afwerking|in elkaar zetten|(?:hals|mouw)?boord|halsopening|rand|kraag|muts|sjaal|hiel|voet|teen|duim"
+  +"|(?:linkes |rechtes )?(?:ruckenteil|vorderteil)|armel|kragen|rumpf|korper|passe|(?:hals)?blende|fertigstellung|ausarbeitung|zusammennahen|boden|bundchen|schaft|ferse|fuß|fuss|spitze|daumen)$","i");
+const PSTART=/^(?:back|front|sleeves?|body|yoke|belly|collar|neck ?band|neck|armhole bands?|bottom band|cuffs?|hood|thumb|halsopening|halsboord|boord|mouw|rugpand|voorpand|kraag|dos|devant|manche|encolure|col|rückenteil|vorderteil|ärmel|kragen|boden)\b/i;
+const HEADT={back:"Rückenteil",front:"Vorderteil",body:"Rumpf",sleeve:"Ärmel",sleeves:"Ärmel",hat:"Mütze",wrap:"Umschlagtuch",scarf:"Schal",shawl:"Tuch",cowl:"Loop",jumper:"Pullover",sweater:"Pullover",cardigan:"Strickjacke",crown:"Mützenspitze","shape crown":"Mützenspitze formen",brim:"Mützenrand",border:"Rand",edging:"Umrandung",cuff:"Bündchen",cuffs:"Bündchen",yoke:"Passe",collar:"Kragen",neckband:"Halsblende","neck band":"Halsblende","neck edging":"Halsblende",belly:"Bauchteil","bottom band":"Untere Blende","armhole bands":"Armausschnittblenden","left shoulder":"Linke Schulter","right shoulder":"Rechte Schulter","left front":"Linkes Vorderteil","right front":"Rechtes Vorderteil","left sleeve":"Linker Ärmel","right sleeve":"Rechter Ärmel","continue with front":"Weiter mit dem Vorderteil",thumb:"Daumen",heel:"Ferse",toe:"Spitze",foot:"Fuß",leg:"Schaft",
+finishing:"Fertigstellung",finish:"Fertigstellung","to finish":"Fertigstellung","making up":"Zusammennähen","to make up":"Zusammennähen","make up":"Zusammennähen",assembly:"Zusammennähen",seaming:"Zusammennähen",blocking:"Spannen",joining:"Zusammennähen","joining and finishing":"Zusammennähen und Fertigstellen",
+pattern:"Anleitung",instructions:"Anleitung",instruction:"Anleitung",directions:"Anleitung",direction:"Anleitung",method:"Anleitung",realisation:"Anleitung",anleitung:"Anleitung",explications:"Anleitung",explication:"Anleitung",patroon:"Anleitung",werkwijze:"Anleitung",werkbeschrijving:"Anleitung",beschrijving:"Anleitung",instructies:"Anleitung","zo maak je het":"Anleitung",
+dos:"Rückenteil",devant:"Vorderteil",manche:"Ärmel",manches:"Ärmel","manche droite":"Rechter Ärmel","manche gauche":"Linker Ärmel",encolure:"Halsausschnitt",col:"Kragen",finitions:"Fertigstellung",finition:"Fertigstellung",assemblage:"Zusammennähen",montage:"Zusammennähen",bordure:"Rand",corps:"Rumpf",bonnet:"Mütze",pouce:"Daumen",talon:"Ferse",
+rugpand:"Rückenteil",achterpand:"Rückenteil",voorpand:"Vorderteil",mouw:"Ärmel",mouwen:"Ärmel",lijf:"Rumpf","lijf en mouwen":"Rumpf und Ärmel",afwerking:"Fertigstellung","in elkaar zetten":"Zusammennähen",halsopening:"Halsausschnitt",halsboord:"Halsblende",boord:"Bündchen","boord onderkant lijf":"Bündchen am unteren Rand",rand:"Rand",kraag:"Kragen",muts:"Mütze",sjaal:"Schal"};
+const hdTxt=(u,lang,cr)=>{
+  const mk=/\((?:make|knit|work|x)\s*(\d+)\)|\((\d+)\s*x\)/i.exec(u),t=u.replace(/\s*\([^)]*\)\s*$/,"").replace(/[:.]\s*$/,"").trim(),k=norm(t).toLowerCase(),b=/^(.+?) beginning with the neck$/.exec(k);
+  let d=b&&HEADT[b[1]]?HEADT[b[1]]+", am Hals beginnend":HEADT[k];
+  if(!d&&/^begin (?=\S)/.test(k))return"Jetzt: "+hdTxt(t.slice(6),lang,cr);
+  if(!d&&lang!=="de"){const s={w:0,h:0},h=tr(t.toLowerCase(),lang,new Map(),cr,s);if(!/class="unk"/.test(h)&&s.h)d=(x=>x.charAt(0).toUpperCase()+x.slice(1))(h.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&"))}
+  return(d||t)+(mk?` (${mk[1]||mk[2]}-mal)`:"");
+};
 const STARTACT=/^(cast on|co\b|join\b|work\b|knit\b|purl\b|k\d|p\d|rep\b|repeat\b|begin\b|start\b|monter\b|tricoter\b|travailler\b|commencer\b|opzetten\b|breien\b|zet\b|werk\b|haak\b|crochet\b|chain\b|ch\b)/i;
-function infoScan(units,lang,cr,rg){
-  const info=new Array(units.length).fill(null);let cur=null,cnt=0;
-  units.forEach((u,i)=>{
-    if(rg&&i>=rg[0]&&i<=rg[1]){cur=null;return}
-    const n=norm(u);let h=IH.find(([re])=>re.test(n));
-    if(h){cur=h[1];cnt=0;info[i]={t:cur,head:true};return}
-    const im=u.match(/^([A-Za-zÀ-ÿß' ]{3,28})\s*[:–-]\s+\S/);
-    if(im){h=IH.find(([re])=>re.test(norm(im[1])));if(h){cur=h[1];cnt=0;info[i]={t:cur,head:false,inline:true};return}}
-    if(!cur)return;
-    if(HEADZ.test(n)||STOPH.test(n)||isHead(u,1)||LABS.test(u)||chunks(u).length>1){cur=null;return}
-    if(STARTACT.test(u.trim())||++cnt>14){cur=null;return}
-    if(cur==="Material"){
-      const st={w:0,h:0};tr(u,lang,new Map(),cr,st);
-      if(!/^[A-Za-zÀ-ÿß' ]{2,24}\s*[:–-]\s+/.test(u)&&st.h>=3&&st.h/Math.max(st.w,1)>=.6&&!/^[•›»·▪*+–—-]\s/.test(u)){cur=null;return}
-    }
-    info[i]={t:cur,head:false};
-  });
-  return info;
+const CASTON=/^(?:cast on|co\s?\d|chain \d|ch\s?\d|monter \d|zet \d|haak \d+ l|\d+ m (?:wie folgt )?(?:anschl|anschlagen))|\bcast[- ]on\b.{0,60}\bCO \d|^(?:with|using) .{0,90}\b(?:co|cast on) \d/i;
+// Tätigkeiten, die nach dem Arbeitsbeginn immer als Schritt zählen
+const TUN=/^(?:change|weave|pin|block|attach|sew|mark|press|steam|fold|turn|place|break|cut|pull|fasten|slip|decrease|increase|continue|cont|complete|make|using|with|when|next|set[- ]?up|last|leave|divide|pick up|then|to block|on the|at the|for the|tric|dim|augm|aug|rab|cont|puis|fermer|coudre|former|relever|assembler|rentrer|répéter|rép|à \d|au \d|en \d|sluit|naai|neem|brei|minder|meerder|kant|herhaal|knip|\d+ m\b|auf|alle|die|den|mit|faden|fäden|in jeder|weiter)\b/i;
+const BIO=/^(?:\p{Lu}{2,}[ .]){1,3}(?:is|was|has|lives|est|vit|is een|ist)\b|\bwww\.|https?:|©/u;
+const LABD=/^\s*(?:\d+\.(?:\s*(?:[-–]|und|\+)\s*\d+\.)?\s*(?:Nd|R|Rd|Reihe|Runde|Rnd|Hinr|Rückr)\b\.?|(?:Reihe|Runde|Rd|R)\s*\d+(?:\s*[-–]\s*\d+)?)\s*(?:\([^)]*\))?\s*:\s*/;
+const STUFE=/^(?:difficulty|skill|level|yarn weight|niveau|schwierigkeit|co[ûu]t|temps)/i;
+const isLab=(u,l)=>l==="de"?LABD.test(u):LABS.test(u);
+
+// Tabellen: mindestens zwei Zeilen hintereinander mit gleich vielen Zahlen oder Größen
+const ZELLE="(?:\\d+(?:[.,]\\d+)?\\s?[¼½¾⅓⅔⅛⅜⅝⅞]?(?:[-–/]\\d+(?:[.,]\\d+)?)?(?:\\s?(?:cm|mm|g|m)(?![\\p{L}]))?|[–—-]|(?:\\d?X{0,3}[SL]|M)(?:[-/](?:\\d?X{0,3}[SL]|M))?)";
+const TZEILE=new RegExp("^([^\\d]{0,46}?)\\s*((?:(?:^|(?<=\\s))"+ZELLE+"(?:\\s+|$)){3,})$","u"),TZ1=new RegExp(ZELLE,"gu");
+function tabZeile(u){
+  if(/\t/.test(u)){const c=u.split(/\s*\t\s*/).filter(Boolean);if(c.length>=3)return{l:c[0],c:c.slice(1),tab:1}}
+  const m=u.trim().match(TZEILE);
+  return !m||LABS.test(u)||LABD.test(u)||/[:;*]\s*$/.test(m[1])||m[1].split(/\s+/).length>6?null:{l:m[1].trim(),c:m[2].match(TZ1).map(x=>x.trim())};
 }
-function build(units,lang,cr,used,rg){
-  let kinds=[],zone=false,hasZ=false,unc=false;
-  units.forEach((u,i)=>{
-    if(rg){kinds.push(isHead(u,1)?"head":i>=rg[0]&&i<=rg[1]?"ins":"txt");return}
-    const n=norm(u);
-    if(HEADZ.test(n)){zone=hasZ=true;kinds.push("head");return}
-    if(zone&&STOPH.test(n)){zone=false;kinds.push("head");return}
-    kinds.push(zone?(isHead(u,1)?"head":"zin"):"?");
-  });
-  kinds=kinds.map((k,i)=>{
-    if(k!=="zin")return k;
-    const u=units[i],st={w:0,h:0};
-    if(LABS.test(u)||chunks(u).length>1)return"ins";
-    tr(u,lang,new Map(),cr,st);
-    return Math.min(1,st.h/Math.max(st.w,1))>=.2?"ins":"txt";
-  });
-  if(!rg&&!hasZ){
-    units.forEach((u,i)=>{
-      if(isHead(u,0)){kinds[i]="head";return}
-      const lab=LABS.test(u),st={w:0,h:0};
-      tr(u,lang,new Map(),cr,st);
-      const sc=Math.min(1,st.h/Math.max(st.w,1));
-      kinds[i]=lab||sc>=.35?"ins":"txt";
-      if(!lab&&sc>=.12&&sc<.35&&st.w>=4)unc=true;
-    });
-    if(units.length>=3&&!kinds.includes("ins"))unc=true;
+function tabellen(units){
+  const T=[];let i=0;
+  while(i<units.length){
+    const R=[];let j=i,vor="",ende=i;
+    while(j<units.length){
+      const z=tabZeile(units[j]);
+      if(z&&(!R.length||Math.abs(z.c.length-R[0].c.length)<=1)){if(vor){z.l=(vor+" "+z.l).trim();vor=""}R.push(z);ende=++j}
+      else if(R.length&&!vor&&units[j].length<=30&&!/[\d.:;*]/.test(units[j])&&!STOPH.test(norm(units[j]))&&!HEADZ.test(norm(units[j]))&&j+1<units.length&&tabZeile(units[j+1]))vor=units[j++];
+      else break;
+    }
+    if(R.length>1){
+      const n=R.map(z=>z.c.length).sort((a,b)=>a-b)[R.length>>1];
+      R.forEach(z=>{while(z.c.length>n)z.l=(z.l+" "+z.c.shift()).trim();while(z.c.length<n)z.c.push("")});
+      T.push({a:i,b:ende,r:R});i=ende;
+    }else i++;
   }
-  const info=infoScan(units,lang,cr,rg);
-  info.forEach((x,i)=>{if(x)kinds[i]=x.head?"ihead":"info"});
-  const els=[],top=[];let lastT=null;
+  return T;
+}
+
+// Ergebnis je Zeile: tab | ihead | info | desc | head | ins | txt
+function gliedern(units,lang,cr,rg){
+  const N=units.length,K=units.map(()=>null),nn=units.map(norm),T=tabellen(units),SC=new Map();
+  const sc=i=>{if(!SC.has(i)){const st={w:0,h:0};tr(units[i],lang,new Map(),cr,st);SC.set(i,{q:Math.min(1,st.h/Math.max(st.w,1)),w:st.w,h:st.h})}return SC.get(i)};
+  const inRg=i=>rg&&i>=rg[0]&&i<=rg[1],lab=i=>isLab(units[i],lang)||(lang!=="de"&&chunks(units[i]).length>1);
+  T.forEach(t=>{if(!rg||t.b<=rg[0]||t.a>rg[1])for(let i=t.a;i<t.b;i++)K[i]={k:"tab",T:t,first:i===t.a}});
+  const ih=i=>{const h=IH.find(([re])=>re.test(nn[i]));return h&&h[1]};
+  const caps=i=>isHead(units[i],1)&&!LABS.test(units[i]),part=i=>i>0&&units[i].length<=48&&PARTH.test(nn[i].replace(/^(\S.*?) x$/,"$1"))&&!/[,;]|\.\s*\S/.test(units[i]);
+  // Wo beginnt der gegliederte Teil? Erst danach zählen freie Sätze als Schritt
+  const big=units.map((u,i)=>!K[i]&&(HEADZ.test(nn[i])||part(i))),later=i=>{for(let j=i+1;j<N;j++)if(big[j])return true;return false},struct=big.some(Boolean);
+  let cur=null,cnt=0,begun=false,zone=false,unc=false,anyInfo=false;
+  units.forEach((u,i)=>{
+    if(K[i]){return}
+    if(rg&&inRg(i)){cur=null;K[i]={k:caps(i)||part(i)||HEADZ.test(nn[i])?"head":"ins"};return}
+    if(i&&u.length<=50&&/\((?:continued|cont'd|fortsetzung|vervolg|suite)\)/i.test(u)){K[i]={k:"weg"};return}
+    const h=ih(i);
+    if(h&&(u.length<=40||/^\p{Lu}/u.test(u)&&u.length<=48)){cur=h;cnt=0;anyInfo=true;K[i]={k:"ihead",t:h};return}
+    const im=u.match(/^([A-Za-zÀ-ÿß' ]{3,28})\s*(?::|[–-](?=\s))\s*\S/);
+    if(im&&!(cur==="Material"&&/\d\s?(?:g|mm)\b/.test(u)&&/^(?:tailles?|sizes?|maat|gr)/i.test(norm(im[1])))){const g=IH.find(([re])=>re.test(norm(im[1])));if(g&&!(begun&&g[1]==="Hinweise")){const eig=g[1]===cur||["Material","Hinweise"].includes(g[1])&&!/^(materials?|materiaal|materialen|fournitures|notes?|hinweise?|tips?)$/i.test(norm(im[1]));cur=g[1];cnt=0;anyInfo=true;K[i]={k:"info",t:cur,s:eig?u:u.replace(/^[^:–-]+[:–-]\s*/,"")};if(STUFE.test(u))cur=null;return}}
+    if(!begun&&!rg&&u.length>6){const g=ILAB.find(([re])=>re.test(u));if(g&&!(cur==="Material"&&g[1]==="Größen"&&/mm\b|needle|hook|\d\s?g\b/i.test(u))&&!LABS.test(u)){cur=g[1];cnt=0;anyInfo=true;const rest=u.replace(g[0],"");K[i]={k:"info",t:cur,s:["Größen","Maschenprobe"].includes(cur)?rest:u.replace(g[0],m=>m.trim().replace(/:$/,"")+": ")};if(STUFE.test(u))cur=null;return}}
+    if(HEADZ.test(nn[i])){cur=null;if(!rg)begun=zone=true;K[i]={k:"head"};return}
+    if(STOPH.test(nn[i])){cur="Beschreibung";cnt=0;K[i]={k:"ihead",t:cur};return}
+    if(part(i)){cur=null;if(!rg)begun=zone=true;K[i]={k:"head"};return}
+    if(caps(i)){
+      if(!begun&&!anyInfo&&(i<4)&&units.length>i+1){K[i]={k:"desc",kurz:1};return}
+      cur=null;if(anyInfo)begun=true;K[i]={k:"head"};return;
+    }
+    if(cur){
+      let ende=CASTON.test(u.trim())&&cur!=="Hinweise"||(cur!=="Muster und Techniken"||!later(i))&&lab(i);
+      if(!ende&&["Material","Größen","Maschenprobe"].includes(cur)){
+        ende=STARTACT.test(u.trim())||++cnt>14;
+        if(!ende&&cur==="Material"&&!later(i)&&!/^[A-Za-zÀ-ÿß' ]{2,24}\s*[:–-]\s+/.test(u)&&!/^[•›»·▪■*+–—-]\s/.test(u)&&!/\d\s?(?:mm|g|m)\b/.test(u)){const s=sc(i);ende=s.h>=3&&s.q>=.6}
+      }else if(!ende&&!later(i)&&cur!=="Abkürzungen")ende=cur==="Beschreibung"?sc(i).q>=.5:sc(i).q>=.35&&(begun||cur==="Hinweise"||STARTACT.test(u.trim()))||++cnt>14;
+      if(!ende&&begun&&["Hinweise","Beschreibung"].includes(cur)&&zone&&!later(i)&&(lab(i)||STARTACT.test(u.trim())))ende=true;
+      if(!ende){K[i]={k:cur==="Beschreibung"?"desc":"info",t:cur};return}
+      cur=null;
+    }
+    if(rg){K[i]={k:"txt"};return}
+    if(lab(i)||CASTON.test(u.trim())){begun=true;K[i]={k:"ins"};return}
+    if(!begun&&struct&&later(i)){K[i]={k:"desc",kurz:i===0||undefined};return}
+    if(BIO.test(u)){K[i]={k:"desc"};return}
+    const s=sc(i);
+    if(zone){K[i]={k:lang==="de"||s.q>=.12||STARTACT.test(u)||TUN.test(u)?"ins":"txt"};return}
+    const ja=s.q>=.35;if(ja)begun=true;
+    if(!ja&&s.q>=.12&&s.w>=4)unc=true;
+    K[i]={k:ja?"ins":"txt"};
+  });
+  if(rg)return{K,T,unc:false};
+  // Nichts zum Abhaken gefunden: Muster-Abschnitte doch als Anleitung behandeln
+  if(!K.some(x=>x.k==="ins")){K.forEach((x,i)=>{if(x.t==="Muster und Techniken"&&x.k==="info"&&(lab(i)||sc(i).q>=.35))x.k="ins"});if(N>=3&&lang!=="de"&&!K.some(x=>x.k==="ins"))unc=true}
+  // Text vor der ersten Anweisung ist Beschreibung, wenn es überhaupt Infos gibt
+  const f=K.findIndex(x=>x.k==="ins"||x.k==="head");
+  if(anyInfo&&f>=0)for(let i=0;i<f;i++)if(K[i].k==="txt")K[i].k="desc";
+  if(zone)unc=false;
+  return{K,T,unc};
+}
+// Titel: die erste kurze Zeile ohne Zahlen und Maschenangaben
+function titelVon(units){
+  const u=(units.find(x=>x.length>2)||"").replace(/\s+/g," ").trim(),n=norm(u);
+  return units.length>1&&u.length<=60&&!LABS.test(u)&&!LABD.test(u)&&!/[:;*]|\d+\s*(?:sts?|m|cm)\b/i.test(u)&&!HEADZ.test(n)&&!IH.some(([re])=>re.test(n))&&!/[.!?]$/.test(u)&&!STARTACT.test(u)&&!/nadel|needle|\byarn|garn\b|aiguille/i.test(u)?u:"";
+}
+// Zwei Anleitungen in einem Text: Nach dem ersten Arbeitsteil kommt noch einmal „Material“
+function teileText(raw,lang,cr){
+  const L=raw.split("\n"),ix=[],units=[];L.forEach((l,i)=>{if(l.trim()){ix.push(i);units.push(l.trim())}});
+  const {K}=gliedern(units,lang,cr,null),cut=[0];let work=false;
+  for(let i=0;i<units.length;i++){
+    if(K[i].k==="ins")work=true;
+    if(work&&K[i].k==="ihead"&&K[i].t==="Material"){
+      let j=i;for(let q=i-1;q>=Math.max(cut[cut.length-1]+1,i-8);q--){const u=units[q],w=u.split(/\s+/).length;if(w<=6&&!/[\d.:;,]/.test(u)&&!HEADZ.test(nn(u))&&!IH.some(([re])=>re.test(nn(u)))&&!(PARTH.test(nn(u))&&K[q].k==="head")){j=q;break}}
+      cut.push(j);work=false;
+    }
+  }
+  if(!work&&cut.length>1)cut.pop();
+  return cut.length<2?null:cut.map((a,k)=>{const b=cut[k+1],t=L.slice(ix[a],b==null?undefined:ix[b]).join("\n").trim();return{t,n:titelVon(t.split("\n").map(x=>x.trim()).filter(Boolean))||`Anleitung ${k+1}`}});
+}
+const nn=u=>norm(u);
+// Mengen in der Materialliste nicht übersetzen („125 m“ sind Meter, keine Maschen)
+const trI=(s,t,lang,used,cr)=>{
+  const f=x=>tr(x,lang,used,cr).replace(/<span class="unk">([^<]*)<\/span>/g,"$1");
+  s=s.replace(/\bcol\.\s+(?=\p{Lu})/u,"coloris ");
+  if(!["Material","Größen","Maschenprobe"].includes(t)){   // Fließtext mit zu vielen unbekannten Wörtern bleibt lieber im Original
+    const h=tr(s,lang,new Map(),cr),n=(s.match(/\p{L}{3,}/gu)||[]).length;
+    if((h.match(/class="unk"/g)||[]).length>Math.max(1,n*.16))return esc(s)+' <small class="hint">(Original)</small>';
+  }
+  return t!=="Material"?f(s):s.split(/((?<![\p{L}\d])\d+(?:[.,]\d+)?\s?(?:m|g|cm|mm)(?![\p{L}\d]))/u).map((x,i)=>i%2?esc(x.replace(".",",")):x?f(x):"").join("");
+};
+const ohneP=s=>s.replace(/^\s*[•›»·▪■●○#*+–—-]\s*/,"");
+function tabHtml(T,lang,cr){
+  const lb=l=>{const k=norm(l).toLowerCase(),e=/\b(in|inches|ins)$/i.test(l)?" (Zoll)":/\bcm$/i.test(l)?" (cm)":"",b=k.replace(/\s*\b(in|inches|ins|cm|g)$/,"").trim();
+    const m={size:"Größe",sizes:"Größe",taille:"Größe",tailles:"Größe",maat:"Größe","to fit bust":"Für Brustumfang","to fit chest":"Für Brustumfang","actual bust":"Fertiger Brustumfang","actual bust approx":"Fertiger Brustumfang (ungefähr)","actual chest":"Fertiger Brustumfang","finished bust":"Fertiger Brustumfang",length:"Länge","sleeve length":"Ärmellänge",yarn:"Garn"}[b];
+    return esc((m||(b?hdTxt(l.replace(/\s*\b(in|inches|ins|cm)$/i,""),lang,cr):""))+e+(/\d+\s?g\b/.test(l)&&m?" ("+l.match(/\d+\s?g\b/)[0]+")":""))};
+  // Zoll-Zeilen weglassen, wenn dieselbe Angabe in Zentimeter darüber steht
+  T={...T,r:T.r.filter((r,i)=>!(i&&/^in(?:ch(?:es)?|s)?$/i.test(r.l)&&/\bcm$/i.test(T.r[i-1].l)))};
+  const kopf=!T.r[0].c.some(c=>/cm|mm|[¼½¾]|\d[.,]\d/.test(c)),z=(r,t)=>`<tr><th scope="row">${lb(r.l)}</th>${r.c.map(c=>`<${t}>${esc(T.r[0].tab&&!/\d/.test(c)?tr(c,lang,new Map(),cr).replace(/<[^>]+>/g,""):c)}</${t}>`).join("")}</tr>`;
+  return`<div class="tabw"><table class="gt">${kopf?`<thead>${z(T.r[0],"th")}</thead>`:""}<tbody>${T.r.slice(kopf?1:0).map(r=>z(r,"td")).join("")}</tbody></table></div>`;
+}
+const satz=u=>u.split(/(?<=[^.\s]{2}[.!?]\)?)\s+(?=[\p{Lu}“"])/u);
+function build(units,lang,cr,used,rg){
+  const {K,T,unc}=gliedern(units,lang,cr,rg),kinds=K.map(x=>x.k),els=[],info={};
+  const add=(t,h)=>(info[t]=info[t]||[]).push(h);
   const NONROW=/^(?:cast on|bind off|cast off|fasten off|weave in|break yarn|cut yarn|block|finish|monter|rabattre|arr[êe]ter|rentrer|couper|opzetten|opz|zet \d+|afkanten|afk|kant|draad afknippen|knip|hecht|afhechten|draden|werk af|afwerken|naai|spannen|stomen|vul|co|bo|fo)\b/i;
   const anyLab=units.some((u,i)=>kinds[i]==="ins"&&(LABS.test(u)||chunks(u).length>1));
   const cand=units.map((u,i)=>kinds[i]==="ins"&&!NONROW.test(u));
-  const auto=!anyLab&&cand.filter(Boolean).length>=2;
+  // Fehlende Nummern nur ergänzen, wenn wirklich jede Zeile eine Reihe ist
+  const auto=lang!=="de"&&!anyLab&&cand.filter(Boolean).length>=2&&units.every((u,i)=>!cand[i]||(u.length<=130&&!/\b\d+(?:[.,]\d+)?\s?cm\b|["”]|\buntil\b|\bmeasures\b|jusqu'à \d+ cm/i.test(u)&&!/^(?:with|using|work|change|place|when|make|sew|pin|mark|join)\b/i.test(u)))&&!kinds.includes("head");
   const rd=/(\brnds?\b|\brounds?\b|magic (?:ring|loop|circle)|in (?:the )?ring|to join|\baround\b|\btours?\b|anneau magique|cercle magique|fermer en rond|\bronden?\b|\btoeren?\b|magische ring|toverring|in de ring|sluit|kring|spiraal)/i.test(units.join(" "));
-  let n=0;
+  let n=0;const zeile=u=>els.push(row(u,lang,used,cr)),kopf=u=>els.push(plain(hdTxt(u,lang,cr),true));
   units.forEach((u,i)=>{
-    const k=kinds[i];
-    if(k==="ihead"){top.push(ihd(info[i].t));lastT=info[i].t;return}
-    if(k==="info"){
-      if(info[i].t!==lastT){top.push(ihd(info[i].t));lastT=info[i].t}
-      const src=info[i].inline?u.replace(/^[^:–-]+[:–-]\s+/,""):u;
-      const li=document.createElement("li");li.className="plain info inf";li.innerHTML=`<span class="st">${tr(src,lang,used,cr).replace(/<span class="unk">([^<]*)<\/span>/g,"$1")}</span>`;top.push(li);return}
-    if(k==="ins"){
-      if(auto&&cand[i]){n++;els.push(row((rd?"Rnd ":"Row ")+n+": "+u,lang,used,cr))}
-      else chunks(u).forEach(c=>els.push(row(c,lang,used,cr)));
-    }else els.push(plain(u,k==="head"));
+    const x=K[i],k=x.k;
+    if(k==="ihead"||k==="weg")return;
+    if(k==="tab"){if(x.first)add(/size|bust|chest|length|brust|taille|maat|größe|poitrine|longueur|lengte|borst/i.test(x.T.r.map(r=>r.l).join(" "))||x.T.r[0].c.some(c=>/^(?:\d?X{0,3}[SL]|M)$/.test(c))?"Größen":"Material",tabHtml(x.T,lang,cr));return}
+    if(k==="info"){add(x.t,`<li>${trI(ohneP(x.s||u),x.t,lang,used,cr)}</li>`);return}
+    if(k==="desc"){if(!(i===0&&titelVon(units)))add("Beschreibung",`<li>${esc(ohneP(u))}</li>`);return}
+    if(k==="head"){kopf(u);return}
+    if(k!=="ins"){els.push(plain(u));return}
+    if(/^\((?:multiple|\p{L}+ of \d)/u.test(u)){const li=plain(u);li.firstChild.innerHTML=tr(u,lang,used,cr);els.push(li);return}
+    if(auto&&cand[i]){n++;zeile((rd?"Rnd ":"Row ")+n+": "+u);return}
+    chunks(u).forEach(c=>{
+      const p=!isLab(c,lang)&&kinds.includes("head")&&c.match(/^([^:.(\d*]{3,45}):\s+(?=\S)/);
+      if(p&&PSTART.test(p[1])){kopf(p[1]);c=c.slice(p[0].length)}
+      if(isLab(c,lang)||c.length<=150)zeile(c);else satz(c).forEach(zeile);
+    });
   });
-  return{els:[...top,...els],unc};
+  return{els,info,unc,K};
 }
 
 function run(){
   const raw=$("in").value.replace(/[’‘]/g,"'");
   const sel=$("mode").value,d=detect(raw);
   const lang=sel==="auto"?d.lang:sel;
-  const names={us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch",nl:"Niederländisch"};
+  const names={us:"Englisch (US)",uk:"Englisch (UK)",fr:"Französisch",nl:"Niederländisch",de:"Deutsch (wird nur geordnet)"};
   const cr=$("craft").value==="auto"?d.craft:$("craft").value,cn={k:"Stricken",h:"Häkeln",t:"Tunesisch häkeln"},manual=sel!=="auto"||$("craft").value!=="auto";
   $("det").textContent=!raw.trim()?"Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein."
     :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
@@ -2497,20 +2747,22 @@ function run(){
   out.innerHTML="";
   const units=raw.split("\n").map(l=>l.trim().replace(/\b(\d+)\s?(?:e|ste|de|er|re|[èe]re|[èe]me)\s+(naald|nld|rij|ronde|toer|rang|tour)\b(?=\s*[:.\-–])/gi,"$2 $1")).filter(Boolean);
   UNITS=units;if(rng&&rngN!==units.length)rng=null;
+  HF=/\bLC\b/.test(raw)&&/\bDC\b/.test(raw)&&/(?:light|dark) colou?r/i.test(raw);
   const res=build(units,lang,cr,used,rng);
   res.els.forEach(li=>out.appendChild(li));
   keepTicks(old);ranT=$("in").value;lastCr=cr;
   $("outS").classList.toggle("hide",!units.length);
+  if(!units.length){matDa=false;ftWeg()}
+  zeigInfo(res.info,units,res.K,cr);zeigFotos();zeigZwei(raw,lang,cr);$("out-h").textContent=!curProj()&&TITEL||"Deine Anleitung auf Deutsch";
   $("in-h").textContent=units.length?"Originaltext ansehen und ändern":"Original-Anleitung einfügen";if(!units.length)inAuf(true);
-  {const T=[...out.querySelectorAll(".inf.hd")].map(x=>x.textContent),m=[...new Set(T)];$("matz").classList.toggle("hide",!m.length||!rowsNow().length);
-   $("matz").textContent=m.length>1?m.slice(0,-1).join(", ")+" und "+m[m.length-1]:m[0]||"";if(m.length&&!rowsNow().length)matAuf(true)}
-  if(res.unc&&!rng&&units.length)openPk(true);else $("pk").classList.add("hide");
+  if(res.unc&&!rng&&units.length&&$("zwei").classList.contains("hide"))openPk(true);else $("pk").classList.add("hide");
   updCur();save();lastUsed=used;renderGl();renderUnk();renderBar();
 }
 
 const inAuf=b=>{$("inS").querySelector("details").open=b};
-const matAuf=b=>{$("out").classList.toggle("zu",!b);$("matz").classList.toggle("zu",!b);$("matz").setAttribute("aria-expanded",b)};
-$("matz").onclick=()=>matAuf($("out").classList.contains("zu"));
+const matAuf=b=>{$("infoB").classList.toggle("zu",!b);$("matz").classList.toggle("zu",!b);$("matz").setAttribute("aria-expanded",b)};
+$("matz").onclick=()=>matAuf($("infoB").classList.contains("zu"));
+const nixFertig=()=>!rowsNow().some(x=>x.classList.contains("done"));
 const oben=()=>window.scrollTo({top:0,behavior:"smooth"});
 // Kurze Meldung unten, auf Wunsch mit „Rückgängig“
 let sagTm=null;
@@ -2529,7 +2781,7 @@ const EXS=[
 "Rang 1 (endroit): 2 m.e, 2 m.env, jeté, 2 m ens, répéter de * jusqu'à la fin\nRang 2: m.e jusqu'à 3 m de la fin, 3 m.env\nTour 3: monter 24 m, fermer en rond",
 "ch 4, sl st to join, 8 dc in ring\nch 1, 2 sc in each st around, sl st to first sc\nFasten off, weave in ends"];
 let ei=0;
-$("go").onclick=()=>{run();reportUnknown(false);if(UNITS.length){inAuf(false);oben()}};
+$("go").onclick=()=>{run();matAuf(nixFertig());reportUnknown(false);if(UNITS.length){inAuf(false);oben()}};
 $("mode").onchange=run;$("craft").onchange=run;
 $("ex").onclick=()=>neu(()=>{fresh(cur);$("in").value=EXS[ei++%EXS.length];run();inAuf(false);oben()});
 $("pr").onclick=()=>print();
@@ -2552,7 +2804,8 @@ function photoUI(){
 }
 function report(extra,max=1500){
   const out=[...$("out").children].map(li=>[...li.querySelectorAll(".lb,.st")].map(s=>s.textContent).join(" ")).join("\n");
-  return `Kommentar: ${$("rc").value.trim()||"-"}\n\nOriginal:\n${$("in").value.slice(0,max)}\n\nÜbersetzung:\n${out.slice(0,max)}\n\n${$("det").textContent} (Auswahl: ${$("mode").value}/${$("craft").value}) · v${VERSION}${extra?"\n"+extra:""}`;
+  const inf=$("info").innerText||$("info").textContent;
+  return `Kommentar: ${$("rc").value.trim()||"-"}\n\nOriginal:\n${$("in").value.slice(0,max)}\n\nÜbersetzung:\n${(inf?inf+"\n\n":"")+out.slice(0,max)}\n\n${$("det").textContent} (Auswahl: ${$("mode").value}/${$("craft").value}) · v${VERSION}${extra?"\n"+extra:""}`;
 }
 const wantPhoto=()=>photo&&$("rph").checked;
 const newId=()=>Math.random().toString(36).slice(2,8).toUpperCase();
@@ -2596,7 +2849,7 @@ const rowsNow=()=>[...$("out").children].filter(li=>li.dataset.src!==undefined);
 const tick=li=>{li.classList.add("done");li.firstChild.checked=true};
 function workState(){
   const L=rowsNow(),t=$("in").value;
-  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?[i,li.dataset.src]:0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,at:Date.now()};
+  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?[i,li.dataset.src]:0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,at:Date.now()};
 }
 function save(){
   if(loading||noSave)return;
@@ -2619,14 +2872,15 @@ function applyW(w){
   loading=true;still();
   try{
     snap=null;photo=null;ocrText="";pend=null;afterSp=null;["un","rv","dfA","spS","repS"].forEach(i=>$(i).classList.add("hide"));$("ocr").textContent="";
-    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;zahl();
+    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;matDa=!!w.mat;seitenB=[];SEITEN=[];["seiten","fotoS","zwei"].forEach(i=>$(i).classList.add("hide"));zahl();
     $("out").innerHTML="";$("in").value=w.rt!=null?w.rt:w.t||"";run();
     const L=rowsNow();
     if(w.k)w.k.forEach(([i,src])=>{const li=L[i]&&L[i].dataset.src===src?L[i]:L.find(x=>x.dataset.src===src&&!x.classList.contains("done"));if(li)tick(li)});
     else(w.d||[]).forEach((v,i)=>{const li=$("out").children[i];if(v&&li&&li.dataset.src!==undefined)tick(li)});   // Stand vor 5.14
     if(w.rt!=null)$("in").value=w.t||"";
-    updCur();inAuf(!UNITS.length||w.rt!=null);matAuf(!rowsNow().length);
+    updCur();inAuf(!UNITS.length||w.rt!=null);matAuf(nixFertig());
   }finally{loading=false}
+  ftLaden();
 }
 function leave(){if(rvTm){clearTimeout(rvTm);rvTm=null;rvApply()}save()}
 function setCur(id){cur=id;try{id?localStorage.setItem(CURKEY,id):localStorage.removeItem(CURKEY)}catch{}}
@@ -2648,35 +2902,36 @@ function goneP(id){
 function neu(fn){
   const t=$("in").value;
   if(cur||!t.trim()||EXS.includes(t))return fn();
-  pend=fn;$("inS").querySelector("details").open=true;$("dfA").classList.remove("hide");$("dfA").scrollIntoView({behavior:"smooth",block:"center"});
+  pend=fn;$("df-p").classList.add("hide");$("inS").querySelector("details").open=true;$("dfA").classList.remove("hide");$("dfA").scrollIntoView({behavior:"smooth",block:"center"});
 }
+$("df-p").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");anhang=true;if(f)f()};
 $("df-n").onclick=()=>{pend=null;$("dfA").classList.add("hide")};
 $("df-x").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(f)f()};
 $("df-s").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(ranT!==$("in").value)run();askTitle(f)};
 // Neuer Text ohne alte Haken; start = Projekt (oder Entwurf), für das er gedacht ist
 function fresh(start){
   if(cur!==start){if(start&&projects.all().some(x=>x.id===start))openP(start,true);else closeP()}
-  $("out").innerHTML="";rng=null;zc=0;zahl();updCm();still();
+  $("out").innerHTML="";rng=null;zc=0;matDa=false;zahl();updCm();still();
 }
 function askTitle(f){
   afterSp=f||null;
-  const first=(UNITS.find(u=>u.length>2)||"").replace(/\s+/g," ").trim();
-  $("sp-t").value=first.length<=50&&!LABS.test(first)&&!/[:;*]|\d+\s*(?:sts?|m|cm)\b/i.test(first)&&UNITS.length>1?first:"";
+  $("sp-t").value=TITEL.length<=50?TITEL:"";
   $("sp-st").textContent="";$("spS").classList.remove("hide");$("spS").scrollIntoView({behavior:"smooth",block:"center"});$("sp-t").focus({preventScroll:true});
 }
-$("sp").onclick=()=>{if(ranT!==$("in").value)run();askTitle()};
-$("sp-no").onclick=()=>{afterSp=null;$("spS").classList.add("hide")};
+$("sp").onclick=()=>{vorN=null;if(ranT!==$("in").value)run();askTitle()};
+$("sp-no").onclick=()=>{afterSp=null;vorN=null;$("spS").classList.add("hide")};
 $("sp-t").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("sp-ok").click()}};
 $("sp-ok").onclick=()=>{
   const title=$("sp-t").value.trim();if(!title){$("sp-st").textContent="Bitte einen Titel eintragen.";$("sp-t").focus();return}
-  const id=mkId(),f=afterSp,ph=photo,it={id,title,status:"Startbereit",art:"Sonstiges",tech:[lastCr],masche:[],garn:"",person:"",due:"",size:"",cx:0,hours:"",m:"",g:"",nadeln:[],apt:"",apd:"",apl:"",note:"",log:[{d:todayISO(),t:"Aus einer Übersetzung angelegt (Status: Startbereit)"}]};
+  const st=!nixFertig()||zc>0?"In Arbeit":!matDa&&!$("matL").classList.contains("hide")?"Geplant":"Startbereit";
+  const id=mkId(),f=afterSp,ph=seitenB.length?seitenB.slice(0,FMAX):photo?[photo]:[],fo=FT.filter(x=>x.a),vn=vorN,it={id,title,status:st,art:"Sonstiges",tech:[lastCr],masche:[],garn:"",person:"",due:"",size:"",cx:0,hours:"",m:"",g:"",nadeln:[],apt:"",apd:"",apl:"",note:"",log:[{d:todayISO(),t:`Aus einer Übersetzung angelegt (Status: ${st})`}]};
   try{
     localStorage.setItem(WK(id),JSON.stringify(workState()));
     localStorage.setItem("maschen5proj",JSON.stringify([...projects.all(),it]));   // erst sicher speichern, dann den Entwurf leeren
   }catch{try{localStorage.removeItem(WK(id))}catch{}$("sp-st").textContent="Der Speicher auf diesem Gerät ist voll. Dein Entwurf bleibt erhalten.";return}
   projects.set([...projects.all(),it]);try{localStorage.removeItem(KEY)}catch{}
-  if(ph)fotoAdd(id,"a",[ph]).catch(()=>{});
-  setCur(id);afterSp=null;$("spS").classList.add("hide");$("un").classList.add("hide");snap=null;stamp();renderBar();
+  if(ph.length)fotoAdd(id,"a",ph).catch(()=>{});
+  setCur(id);afterSp=null;vorN=null;fo.forEach(ftSichern);if(vn)vorRein(vn);$("spS").classList.add("hide");$("un").classList.add("hide");snap=null;stamp();renderBar();
   if(f){closeP();f()}else $("pbS").scrollIntoView({behavior:"smooth",block:"start"});
 };
 // Wer einen Haken setzt oder zählt, arbeitet am Projekt
@@ -2697,9 +2952,10 @@ function renderBar(){
     if(has)h='<b>Neue Übersetzung</b><span class="sb sb-idee">Entwurf</span>';
     l=projects.all().filter(x=>!["Fertig","Verschenkt"].includes(x.status)).map(x=>({x,w:readW(WK(x.id))})).filter(z=>z.w&&(z.w.t||"").trim()).sort((a,b)=>(b.w.at||0)-(a.w.at||0))[0];
   }
+  zeigRest();
   $("pb").innerHTML=h;$("pb-h").textContent=t;$("pb").parentNode.classList.toggle("hide",!h);
   $("pbL").innerHTML=l?`<span>Zuletzt geöffnet: <b>${esc(l.x.title)}</b></span><button type="button"${has?' class="ghost"':""} data-b="open" data-id="${esc(l.x.id)}">${goLabel(l.x)}</button>`:"";
-  $("pbS").classList.toggle("hide",!h&&!l&&$("pb-full").classList.contains("hide"));
+  $("pbS").classList.toggle("hide",!h&&!l&&!restL.length&&$("pb-full").classList.contains("hide"));
   ["ph","pdfP"].forEach(i=>$(i).classList.toggle("hide",!!p&&has));["ex","cl"].forEach(i=>$(i).classList.toggle("hide",!!p));
   ["spB","cl2"].forEach(i=>$(i).classList.toggle("hide",!!p||!has));["pr","pkb","rb","rk"].forEach(i=>$(i).classList.toggle("hide",!has));
   $("menue").querySelectorAll("[data-b]").forEach(b=>b.classList.toggle("hide",!p));
@@ -2745,18 +3001,18 @@ function shrink(f){return new Promise(res=>{
 let snap=null;
 function clearAll(){
   const t=$("in").value;if(!t&&!$("out").children.length)return;
-  snap={t,c:zc,p:photo,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
+  snap={t,c:zc,p:photo,m:matDa,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
   $("in").value="";run();setC(0);oben();$("un").classList.remove("hide");
 }
 $("cl").onclick=$("cl2").onclick=()=>neu(clearAll);
 $("un").onclick=()=>{
   if(!snap)return;
-  $("in").value=snap.t;photo=snap.p||null;[rng,rngN]=snap.r||[null,0];run();
+  $("in").value=snap.t;photo=snap.p||null;matDa=!!snap.m;[rng,rngN]=snap.r||[null,0];run();
   snap.d.forEach((v,i)=>{const li=$("out").children[i];if(v&&li){li.classList.add("done");li.firstChild.checked=true}});
   updCur();setC(snap.c||0);snap=null;$("un").classList.add("hide");
 };
 
-$("ph").onclick=()=>neu(()=>$("pf").click());
+$("ph").onclick=()=>{anhang=false;neu(()=>$("pf").click());$("df-p").classList.toggle("hide",$("dfA").classList.contains("hide"))};
 const loadImg=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=no;i.src=u});
 // Textspalten über helle Zwischenräume finden. Gezählt werden nur Textzeilen (keine leere Fläche, keine Fotos),
 // und eine Spaltenlücke muss breiter sein als eine Wortlücke. Sonst zerfallen Seiten mit wenigen Zeilen mitten im Satz.
@@ -2851,14 +3107,16 @@ async function ocrPage(f,say,langs){
   await wk.terminate();
   return parts;
 }
-const isSecHead=l=>{if(l.length>40)return false;const n=norm(l);return IH.some(([re])=>re.test(n))||HEADZ.test(n)||STOPH.test(n)};
+const isSecHead=l=>{if(l.length>40)return false;const n=norm(l);return PARTH.test(n)&&!/[,;:]|\.\s*\S/.test(l)&&/^\p{Lu}/u.test(l)||IH.some(([re])=>re.test(n))||HEADZ.test(n)||STOPH.test(n)};
 const okLine=t=>{
   const L=(t.match(/\p{L}/gu)||[]).length,D=(t.match(/\d/g)||[]).length;
-  if(L>=3&&L/t.length>=.55)return true;
+  if(L>=3&&L/t.length>=.55||tabZeile(t))return true;
   // Reihen mit vielen Zahlen und Satzzeichen (zum Beispiel „Rnd 1: *k2, p2; rep from *“) nicht wegwerfen
+  if(/^(?:ch|co|k|p|sc|dc|ss)\s?\d+\b/i.test(t))return true;   // „Ch110 (118: 126)“
   return L>=3&&(LABS.test(t)||((L+D)/t.length>=.6&&/(?:^|[\s,;(*])(?:k|p|sl|yo|st|sts|ch|dc|sc|tr|rep|rnd|row|m|r|l|v|st|nld)\d*(?=[\s,;.)*]|$)/i.test(t)))
 };
 // Umbrüche der Spalte zusammenführen, Überschriften/Aufzählungen/Reihen bleiben eigene Zeilen
+const NEUZ=/^(?:repeat|rep rows?|fasten off|cast (?:on|off)|bind off|next r|work|change to|break|cut|join|cont|set[- ]up|last r|rabattre|monter|répéter|à \d|zet|kant|brei|herhaal|sluit)\b/i;
 function unwrap(t){
   const out=[];
   for(const para of t.replace(/¢/g,"c").split(/\n\s*\n/)){
@@ -2866,7 +3124,8 @@ function unwrap(t){
     for(let ln of para.split("\n")){
       ln=ln.trim();if(!ln)continue;
       if(!cur)cur=ln;
-      else if(/^[•›»·▪*+–—-]\s/.test(ln)||LABS.test(ln)||isHead(ln,1)||isHead(cur,1)||isSecHead(ln)||isSecHead(cur)){flush();cur=ln}
+      else if(/[.\])]$/.test(cur)&&NEUZ.test(ln)){flush();cur=ln}
+      else if(tabZeile(ln)||tabZeile(cur)||/^(?:[•›»·▪■+–—-]|\*(?!\s*(?:to|à|tot|and)\b))\s/.test(ln)||LABS.test(ln)||isHead(ln,1)||isHead(cur,1)||isSecHead(ln)||isSecHead(cur)){flush();cur=ln}
       else if(/[A-Za-z]-$/.test(cur)&&/^[a-z]/.test(ln))cur=cur.slice(0,-1)+ln;
       else cur+=" "+ln;
     }
@@ -2917,22 +3176,196 @@ $("rv-list").oninput=e=>{const t=e.target.closest("textarea[data-i]");if(!t)retu
 $("rv-close").onclick=()=>$("rv").classList.add("hide");
 $("rv-big").onclick=()=>{const big=$("rv-img").classList.toggle("big");$("rv-big").textContent=big?"Bild kleiner":"Bild größer"};
 
+// ---- Fotos aus der Anleitung: FT = [{b,u,a:"r" fertig | "s" Skizze | "d" Nahaufnahme | "?" offen | "" weglassen, z:{i,s} Zeile, id im Projekt}] ----
+let FT=[],ftLauf=0;
+const ftNeu=(b,a,z,id)=>({b,u:URL.createObjectURL(b),a,z:z||null,id:id||""});
+const ftWeg=()=>{FT.forEach(x=>URL.revokeObjectURL(x.u));FT=[]};
+async function ftLaden(){
+  const n=++ftLauf,p=cur;ftWeg();zeigFotos();if(!p)return;
+  let l=[];try{l=await fOf(p)}catch{return}
+  if(n!==ftLauf||cur!==p)return;
+  FT=l.filter(x=>"rds".includes(x.a)).map(x=>ftNeu(new Blob([x.b],{type:x.ty}),x.a==="d"&&!x.z?"?":x.a,x.z,x.id));zeigFotos();
+}
+const ftZeile=x=>{const L=rowsNow();if(!x.z)return null;const s=L.find((li,i)=>i===x.z.i&&li.dataset.src===x.z.s)||L.find(li=>li.dataset.src===x.z.s);return s||null};
+async function ftSichern(x){
+  if(!cur)return;const p=cur;
+  try{
+    if(x.a===""){if(x.id){const id=x.id;x.id="";await fTx("readwrite",o=>{o.delete(id)})}}
+    else{if(!x.id)x.id=mkId();const r={id:x.id,p,a:x.a==="?"?"d":x.a,at:Date.now(),ty:x.b.type||"image/jpeg",b:await x.b.arrayBuffer()};if(x.z)r.z=x.z;await fTx("readwrite",o=>{o.put(r)})}
+    stamp();fotoDraw(p);
+  }catch{sag("Das Foto konnte nicht gespeichert werden.")}
+}
+const bildAuf=u=>{fvClose();$("fv-i").src=u;$("fv-d").classList.add("hide");$("fv").showModal?$("fv").showModal():$("fv").setAttribute("open","")};
+function zeigFotos(){
+  const pic=(x,c,t)=>`<div class="${c}" role="button" tabindex="0" data-u="${x.u}" aria-label="${t} groß ansehen"><img src="${x.u}" alt="${t}"></div>`;
+  $("out").querySelectorAll(".df").forEach(e=>e.remove());
+  const r=FT.find(x=>x.a==="r"),S=FT.filter(x=>x.a==="s");
+  $("erg").innerHTML=(r?pic(r,"fb","Foto vom fertigen Stück"):"")+S.map(x=>pic(x,"fb","Skizze")).join("");$("erg").classList.toggle("hide",!r&&!S.length);
+  if(r||S.length){$("infoB").classList.remove("hide");if(rowsNow().length){$("matz").classList.remove("hide");if(!$("matz").textContent)$("matz").textContent="Fotos"}}
+  FT.filter(x=>x.a==="d").forEach(x=>{const li=ftZeile(x);if(li)li.insertAdjacentHTML("beforeend",pic(x,"df","Nahaufnahme"));else x.a="?"});
+  const auf=FT.some(x=>x.a==="?");if(auf)$("fotoS").classList.remove("hide");else if(!FT.length)$("fotoS").classList.add("hide");
+  $("fz").classList.toggle("hide",!FT.length);
+  if($("fotoS").classList.contains("hide"))return;
+  const L=rowsNow(),kurz=li=>[...li.querySelectorAll(".lb,.st")].map(e=>e.textContent).join(": ").replace(/\s+/g," ").slice(0,60);
+  $("ft-l").innerHTML=FT.map((x,i)=>{const li=ftZeile(x),n=L.indexOf(li);return`<div class="fz">${pic(x,"fk","Foto "+(i+1))}<select data-i="${i}" aria-label="Wohin gehört Foto ${i+1}?"${x.a==="?"?' class="offen"':""}>${x.a==="?"?'<option value="?" selected>Wohin damit?</option>':""}<option value="r"${x.a==="r"?" selected":""}>Fertiges Stück</option><option value="s"${x.a==="s"?" selected":""}>Strickschrift oder Skizze (vorn zeigen)</option><option value=""${x.a===""?" selected":""}>Nicht verwenden</option><optgroup label="Nahaufnahme zu dieser Zeile">${L.map((l,k)=>`<option value="z${k}"${x.a==="d"&&k===n?" selected":""}>${esc(kurz(l))}</option>`).join("")}</optgroup></select></div>`}).join("");
+}
+$("ft-l").onchange=e=>{
+  const s=e.target.closest("select[data-i]");if(!s)return;const x=FT[+s.dataset.i],v=s.value;
+  if(v[0]==="z"){const k=+v.slice(1);x.a="d";x.z={i:k,s:rowsNow()[k].dataset.src}}else{x.a=v;x.z=null}
+  if(v==="r")FT.forEach(y=>{if(y!==x&&y.a==="r"){y.a="";ftSichern(y)}});
+  ftSichern(x);zeigFotos();
+};
+$("ft-ok").onclick=()=>{$("fotoS").classList.add("hide")};
+$("fz").onclick=()=>{$("fotoS").classList.remove("hide");zeigFotos();$("fotoS").scrollIntoView({behavior:"smooth",block:"center"})};
+$("outS").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b){e.preventDefault();bildAuf(b.dataset.u)}});
+$("outS").addEventListener("keydown",e=>{const b=e.target.closest("[data-u]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();bildAuf(b.dataset.u)}});
+const ausschnitt=(img,r)=>new Promise(ok=>{
+  const W=img.naturalWidth,H=img.naturalHeight,w=r.w*W,h=r.h*H,k=Math.min(1,1200/Math.max(w,h)),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext("2d").drawImage(img,r.x*W,r.y*H,w,h,0,0,c.width,c.height);c.toBlob(b=>ok(b),"image/jpeg",.85)});
+async function fotosVon(f){
+  try{
+    const img=await loadImg(f),k=700/Math.max(img.naturalWidth,img.naturalHeight),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+    const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+    const R=fotoTeile(x.getImageData(0,0,c.width,c.height).data,c.width,c.height),l=[];
+    for(const r of R){const b=await ausschnitt(img,r);if(b)l.push({b,r})}
+    return{l,pap:R.pap};
+  }catch{return{l:[],pap:null}}
+}
+// Größtes Bild = fertiges Stück; „Abb. 2“ im Text ordnet Nahaufnahmen zu; sonst nachfragen
+function ftZuordnen(S){
+  const A=S.flatMap((s,k)=>s.fo.map(x=>({...x,k}))),gr=A.filter(x=>x.r.w*x.r.h>=.05).sort((a,b)=>b.r.w*b.r.h-a.r.w*a.r.h)[0];
+  FT=A.map(x=>{const f=ftNeu(x.b,x===gr?"r":"?");f.r=x.r;f.k=x.k;return f});
+  const L=rowsNow(),d=FT.filter(x=>x.a==="?").sort((a,b)=>a.k-b.k||(Math.abs(a.r.y-b.r.y)>.05?a.r.y-b.r.y:a.r.x-b.r.x));
+  L.forEach((li,i)=>{const re=/\b(?:abb(?:ildung)?|fig(?:ure)?|photo|foto|bild|afb|picture|pic)\.?\s*(\d{1,2})\b/gi;let m;while(m=re.exec(li.dataset.src)){const x=d[m[1]-1];if(x&&x.a==="?"){x.a="d";x.z={i,s:li.dataset.src}}}});
+}
+
+// ---- Mehrere Seiten: zusammengehörige erkennen und ordnen ----
+let SEITEN=[],anhang=false;
+const FOLGE=/\b(?:continued|cont'd|cont\.|fortsetzung|vervolg|suite)\b/i;
+function seitenNr(t){
+  const c=[];t.split(/\u2063|\n\s*\n/).forEach(b=>{const l=b.split("\n").map(x=>x.trim()).filter(Boolean);if(l.length)c.push(l[0],l[l.length-1])});
+  for(const l of c.reverse()){const m=/^(?:([\p{L}][\p{L}.'’& ]{2,40}?)(?:\s\d{4})?\s)?(\d{1,3})(?:\s[+|•]?\s?[\p{L}][\p{L}.:'’ ]{2,40})?$/u.exec(l);if(m&&+m[2]>1&&l.replace(m[2],"").trim().split(/\s+/).length<=4&&!/\b(?:cm|stn|nldn?|steken|toeren|mm|sts?|rows?|rnds?|rang|tour|size|taille|maat|needles?|rep|repeat|reihe|runde|m|g|st|x)\b/i.test(l))return{n:+m[2],l:nz(l).replace(/[^a-z]+/g," ").trim()}}
+  return{n:0,l:""};
+}
+function seiteInfo(t){
+  const u=t.split("\n").map(x=>x.trim()).filter(x=>x&&x!=="\u2063"),n=u.map(norm),kopf=u.slice(0,6).join(" "),d=detect(t);
+  const s=seitenNr(t);
+  return{nr:s.n,fuss:s.l,folge:FOLGE.test(u.slice(0,12).join(" ")),wort:new Set((nz(kopf).match(/[a-z]{3,}/g)||[]).filter(w=>!/^(the|and|you|will|need|continued|with|materials?|method)$/.test(w))),
+    folgeWort:(u.find(x=>FOLGE.test(x))||"").toLowerCase().match(/[a-zà-ÿ]{3,}/g)||[],mat:n.some(x=>IH[0][0].test(x))||u.some(x=>/^(?:MATERIALS|Yarn|Materials?|Fournitures|Garen)\s[A-Z(]/.test(x)),anl:n.some(x=>HEADZ.test(x)),lang:d.none?"":d.lang==="us"||d.lang==="uk"?"en":d.lang};
+}
+function gruppieren(S){
+  const I=S.map(s=>({...seiteInfo(s.t),pap:s.pap})),G=S.map((_,i)=>i);
+  const farbe=(a,b)=>!a.pap||!b.pap?0:Math.max(...a.pap.map((v,i)=>Math.abs(v-b.pap[i])))<=1?1:-2;
+  const p=(a,b)=>{let x=farbe(a,b);const w=(f,g)=>{const l=f.folgeWort.filter(y=>!FOLGE.test(y));return f.folge&&l.length&&l.filter(y=>g.wort.has(y)).length>=Math.max(1,l.length*.5)};
+    if(w(a,b)||w(b,a))x+=5;const ff=a.fuss.length>5&&a.fuss===b.fuss;if(ff)x+=2;if(a.nr&&b.nr)x+=Math.abs(a.nr-b.nr)<=2?2:ff?0:-3;if(a.mat&&b.mat)x-=4;if(a.mat!==b.mat)x+=1;if(a.lang&&b.lang&&a.lang!==b.lang)x-=4;if((a.mat&&!a.anl&&b.anl&&!b.mat)||(b.mat&&!b.anl&&a.anl&&!a.mat))x+=1;return x};
+  // Seiten ohne eigene Materialliste suchen sich die am besten passende Seite
+  I.map((_,i)=>i).sort((a,b)=>(I[b].folge?1:0)-(I[a].folge?1:0)).forEach(i=>{if(I[i].mat&&!I[i].folge)return;let best=-1,bp=1;I.forEach((x,j)=>{if(j===i)return;const v=p(I[i],x)-Math.abs(i-j)*.1;if(v>bp){bp=v;best=j}});if(best>=0){const a=G[i],b=G[best];G.forEach((g,k)=>{if(g===a)G[k]=b})}});
+  const ord=[...new Set(G)];return ord.map(g=>{
+    const m=I.map((_,i)=>i).filter(i=>G[i]===g),nr=m.every(i=>I[i].nr)&&new Set(m.map(i=>I[i].nr)).size===m.length,r=i=>(I[i].folge?4:0)+(I[i].mat?0:2)+(I[i].anl&&!I[i].mat?1:0);
+    return m.sort((a,b)=>nr?I[a].nr-I[b].nr:r(a)-r(b)||a-b);
+  });
+}
+function zeigSeiten(){
+  $("seiten").classList.toggle("hide",SEITEN.length<2);if(SEITEN.length<2)return;
+  const g=new Set(SEITEN.map(s=>s.g)).size;
+  $("se-q").textContent=g>1?`Ich habe ${SEITEN.length} Seiten gelesen und ${g} Anleitungen erkannt. Stimmt das?`:`Ich habe ${SEITEN.length} Seiten einer Anleitung gelesen. Stimmt die Reihenfolge?`;
+  $("se-l").innerHTML=SEITEN.map((s,i)=>`<div class="se"><img src="${s.u}" alt="Seite ${i+1}"><b>${SEITEN.slice(0,i+1).filter(x=>x.g===s.g).length}. Seite</b><select data-i="${i}" aria-label="Zu welcher Anleitung gehört die Seite?">${SEITEN.map((_,k)=>`<option value="${k}"${s.g===k?" selected":""}>Anleitung ${k+1}</option>`).join("")}</select><span><button type="button" class="ghost" data-m="-1" data-i="${i}" aria-label="Weiter nach vorn"${i?"":" disabled"}>◀</button><button type="button" class="ghost" data-m="1" data-i="${i}" aria-label="Weiter nach hinten"${i<SEITEN.length-1?"":" disabled"}>▶</button></span></div>`).join("");
+}
+$("se-l").onchange=e=>{const s=e.target.closest("select");if(s){SEITEN[+s.dataset.i].g=+s.value;SEITEN=SEITEN.map((x,i)=>[x,i]).sort((a,b)=>a[0].g-b[0].g||a[1]-b[1]).map(x=>x[0]);zeigSeiten()}};
+$("se-l").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.m;[SEITEN[i],SEITEN[j]]=[SEITEN[j],SEITEN[i]];zeigSeiten()};
+function seitenRein(start){
+  if(!SEITEN.length)return;
+  const gs=[...new Set(SEITEN.map(s=>s.g))].map(g=>SEITEN.filter(s=>s.g===g)),S=gs[0],txt=l=>l.flatMap(s=>s.bl).join("\n\n");
+  fresh(start);photo=S[0].b;seitenB=S.map(s=>s.b).filter(Boolean);
+  if(cur)fotoAdd(cur,"a",seitenB).catch(()=>{});
+  $("in").value=txt(S);ocrText=$("in").value;rvShow(S.flatMap(s=>s.bl),photo);
+  run();ftWeg();ftZuordnen(S);zeigFotos();if(cur)FT.forEach(ftSichern);
+  if(gs.length>1){gs.slice(1).forEach(l=>{const t=txt(l),x={t,n:titelVon(t.split("\n").map(y=>y.trim()).filter(Boolean))||"Weitere Anleitung"};restS.set(x,l);restL.push(x)});restSave()}
+  renderBar();save();
+}
+let seitenB=[];
+$("se-ok").onclick=()=>{$("seiten").classList.add("hide");seitenRein(seStart);matAuf(true);inAuf(false);oben()};
+$("se-no").onclick=()=>{$("seiten").classList.add("hide");SEITEN=[];$("ocr").textContent=""};
+let seStart=null;
+
+// ---- Weitere Anleitungen, die noch warten (zum Beispiel zwei auf einer Heftseite) ----
+const RKEY="maschen5rest",restS=new Map();let restL=[],zweiNein="";try{restL=JSON.parse(localStorage.getItem(RKEY)||"[]").filter(x=>x&&typeof x.t==="string")}catch{}
+const restSave=()=>saveList(RKEY,restL.map(x=>({t:x.t,n:x.n})));
+function zeigRest(){$("rest").innerHTML=restL.map((x,i)=>`<span>Wartet noch: <b>${esc(x.n)}</b></span><button type="button" class="ghost" data-r="${i}">Öffnen</button><button type="button" class="still" data-rx="${i}">Verwerfen</button>`).join("");$("rest").classList.toggle("hide",!restL.length)}
+$("rest").onclick=e=>{
+  const b=e.target.closest("button"),i=b&&(b.dataset.r??b.dataset.rx);if(i==null)return;const x=restL[+i];
+  if(b.dataset.rx!=null){restL=restL.filter(y=>y!==x);restSave();renderBar();sag("Verworfen.",()=>{restL.splice(+i,0,x);restSave();renderBar()});return}
+  neu(()=>{const S=restS.get(x);closeP();restL=restL.filter(y=>y!==x);restSave();
+    if(S){SEITEN=S.map(s=>({...s,g:0}));seitenRein(null)}else{fresh(null);photo=null;seitenB=[];ftWeg();$("in").value=x.t;run()}
+    $("rv").classList.add("hide");renderBar();matAuf(true);inAuf(false);oben()});
+};
+function zeigZwei(raw,lang,cr){
+  const T=rng||raw===zweiNein||!raw.trim()?null:teileText(raw,lang,cr);
+  $("zwei").classList.toggle("hide",!T);if(!T)return;
+  $("zw-q").textContent=`In diesem Text stehen ${T.length===2?"zwei":T.length} Anleitungen. Welche möchtest du öffnen? Die andere${T.length>2?"n bleiben":" bleibt"} für später liegen.`;
+  $("zw-l").innerHTML=T.map((x,i)=>`<button type="button" class="${i?"ghost":""}" data-z="${i}">${esc(x.n)}</button>`).join("")+'<button type="button" class="still" data-z="x">Zusammen lassen</button>';
+  $("zw-l").onclick=e=>{
+    const b=e.target.closest("button[data-z]");if(!b)return;$("zwei").classList.add("hide");
+    if(b.dataset.z==="x"){zweiNein=raw;return}
+    const alt=$("in").value,altR=restL,i=+b.dataset.z,p=cur;restL=[...restL,...T.filter((_,k)=>k!==i)];restSave();
+    $("in").value=T[i].t;run();renderBar();matAuf(true);oben();$("rv").classList.add("hide");
+    sag("Die andere Anleitung liegt oben bereit.",()=>{if(cur!==p)return;restL=altR;restSave();$("in").value=alt;run();renderBar()});
+  };
+}
+
+// Fotos auf einer Seite finden: Kacheln, die weder Papierfarbe noch Text sind, zu Rechtecken zusammenfassen
+function fotoTeile(d,W,H){
+  const s=Math.max(6,Math.round(Math.max(W,H)/80)),cw=Math.floor(W/s),ch=Math.floor(H/s),mode=[],share=new Float32Array(cw*ch),q=(p)=>(d[p]>>4)<<8|(d[p+1]>>4)<<4|d[p+2]>>4;
+  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
+    const h=new Map();let best=0,bk=0;
+    for(let j=0;j<s;j++)for(let i=0;i<s;i++){const k=q(((y*s+j)*W+x*s+i)*4),v=(h.get(k)||0)+1;h.set(k,v);if(v>best){best=v;bk=k}}
+    const r=bk>>8,g=bk>>4&15,b=bk&15;let n=0;h.forEach((v,k)=>{if(Math.abs((k>>8)-r)<2&&Math.abs((k>>4&15)-g)<2&&Math.abs((k&15)-b)<2)n+=v});
+    mode.push(bk);share[y*cw+x]=n/(s*s);
+  }
+  // Papierfarben: helle Grundfarben von Kacheln, in denen Schrift steht
+  const P=new Map();mode.forEach((k,i)=>{const l=(k>>8)*.3+(k>>4&15)*.59+(k&15)*.11;if(l>=10&&share[i]>=.45&&share[i]<.93)P.set(k,(P.get(k)||0)+1)});
+  const pap=[...P].filter(([,v])=>v>=cw*ch*.012).map(([k])=>k);
+  const isP=k=>pap.some(p=>Math.abs((p>>8)-(k>>8))<2&&Math.abs((p>>4&15)-(k>>4&15))<2&&Math.abs((p&15)-(k&15))<2);
+  let M=mode.map((k,i)=>+(share[i]<.42||!isP(k)));
+  const at=(A,x,y)=>x<0||y<0||x>=cw||y>=ch?0:A[y*cw+x],glatt=min=>{const A=M;M=A.map((v,i)=>{const x=i%cw,y=(i/cw)|0;let n=0;for(let j=-1;j<2;j++)for(let k=-1;k<2;k++)n+=at(A,x+k,y+j);return+(n>=min)})};
+  glatt(6);glatt(5);
+  const seen=new Uint8Array(cw*ch),out=[];
+  for(let i=0;i<M.length;i++){
+    if(!M[i]||seen[i])continue;
+    const st=[i],zx=new Uint16Array(cw),zy=new Uint16Array(ch);seen[i]=1;let n=0;
+    while(st.length){const c=st.pop(),x=c%cw,y=(c/cw)|0;n++;zx[x]++;zy[y]++;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,j=Y*cw+X;if(at(M,X,Y)&&!seen[j]){seen[j]=1;st.push(j)}}}
+    // Ausläufer abschneiden: Ränder zählen erst, wenn dort genug Bild ist
+    const rand=(z,o)=>{const m=Math.max(...z);let a=0,b=z.length-1;while(z[a]<m*.35)a++;while(z[b]<m*.35)b--;return[a,b+1]};
+    const [x0,x1]=rand(zx),[y0,y1]=rand(zy),w=x1-x0,h=y1-y0,f=n/(w*h);
+    if(w*h>=cw*ch*.02&&w>=cw*.09&&h>=ch*.09&&f>=.6&&w/h<4&&h/w<4)out.push({x:x0*s/W,y:y0*s/H,w:Math.min(1,w*s/W),h:Math.min(1,h*s/H),f});
+  }
+  const R=out.sort((a,b)=>b.w*b.h-a.w*a.h).slice(0,8),top=[...P].sort((a,b)=>b[1]-a[1])[0];
+  R.pap=top?[top[0]>>8,top[0]>>4&15,top[0]&15]:null;return R;
+}
+
 $("pf").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  const o=$("ocr"),start=cur;o.textContent="Lade Texterkennung …";
-  const sh=shrink(f).then(b=>{photo=b;return b});
+  const fs=[...e.target.files].slice(0,12);e.target.value="";if(!fs.length)return;
+  const o=$("ocr"),start=cur,dazu=anhang;anhang=false;o.textContent="Lade Texterkennung …";
   try{
     if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
-    const parts=await ocrPage(f,t=>o.textContent=t,{us:"eng",uk:"eng",fr:"fra",nl:"nld"}[$("mode").value]||"eng+fra+nld");
-    const SEP="\n\n\u2063\n\n";
-    const joined=parts.map(p=>unwrap(p).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean).join(SEP);
-    const blocks=fixOcr(joined).split(SEP).map(b=>b.trim()).filter(Boolean);
-    fresh(start);photo=await sh;if(cur&&photo)fotoAdd(cur,"a",[photo]).catch(()=>{});$("in").value=blocks.join("\n\n");ocrText=$("in").value;
-    o.textContent="Text erkannt. Bitte lies ihn kurz durch. Unter „Erkannte Textblöcke prüfen“ kannst du Blöcke verschieben, löschen oder verbessern. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
-    rvShow(blocks,await sh);
-    run();inAuf(true);$("rv").scrollIntoView({behavior:"smooth",block:"start"});
-  }catch{o.textContent="Texterkennung fehlgeschlagen. Bitte tippe den Text ab oder probiere ein schärferes Foto."}
-  e.target.value="";
+    const SEP="\n\n\u2063\n\n",neuS=[];
+    for(let i=0;i<fs.length;i++){
+      const vor=fs.length>1?`Seite ${i+1} von ${fs.length}: `:"",f=fs[i];
+      const sh=shrink(f),parts=await ocrPage(f,t=>o.textContent=vor+t,{us:"eng",uk:"eng",fr:"fra",nl:"nld",de:"deu"}[$("mode").value]||"eng+fra+nld");
+      const joined=parts.map(p=>unwrap(p).join("\n").replace(/\n{3,}/g,"\n\n").trim()).filter(Boolean).join(SEP),bl=fixOcr(joined).split(SEP).map(b=>b.trim()).filter(Boolean);
+      const fo=await fotosVon(f),b=await sh;neuS.push({t:parts.join(SEP),bl,b,fo:fo.l,pap:fo.pap,g:0,u:b?URL.createObjectURL(b):""});
+    }
+    const fertig="Text erkannt. Bitte lies ihn kurz durch. Unter „Erkannte Textblöcke prüfen“ kannst du Blöcke verschieben, löschen oder verbessern. Bei kleiner Schrift hilft ein schärferes Foto aus der Nähe. Das Foto bleibt auf deinem Gerät, außer du hängst es bewusst an eine Fehlermeldung.";
+    seStart=start;
+    if(dazu){
+      const alt=$("in").value;SEITEN=[...(SEITEN.length?SEITEN:[{t:alt,bl:[alt],b:seitenB[0]||photo,fo:[],pap:null,u:photo?URL.createObjectURL(photo):""}]),...neuS].map(x=>({...x,g:0}));
+    }else{
+      SEITEN=neuS;const G=gruppieren(neuS);SEITEN=G.flatMap((g,k)=>g.map(i=>({...neuS[i],g:k})));
+    }
+    o.textContent=fertig;
+    if(SEITEN.length>1){zeigSeiten();$("seiten").scrollIntoView({behavior:"smooth",block:"center"});return}
+    seitenRein(start);matAuf(true);inAuf(true);(FT.some(x=>x.a==="?")?$("outS"):$("rv")).scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){console.warn(err);o.textContent="Texterkennung fehlgeschlagen. Bitte tippe den Text ab oder probiere ein schärferes Foto."}
 };
 
 // PDF-Datei: Text direkt aus der Datei lesen (ohne Texterkennung)
@@ -2945,9 +3378,9 @@ function pdfLines(its,H){
   const P=pitch.length?[...pitch].sort((a,b)=>a-b)[pitch.length>>1]:H*1.2,out=[];
   lines.forEach((L,k)=>{
     L.it.sort((a,b)=>a.x-b.x);
-    let t="";L.it.forEach((i,j)=>{if(j){const p=L.it[j-1],gap=i.x-(p.x+p.w);if(gap>H*.2&&!/\s$/.test(t)&&!/^\s/.test(i.s))t+=" "}t+=i.s});
+    let t="";L.it.forEach((i,j)=>{if(j){const p=L.it[j-1],gap=i.x-(p.x+p.w);if(gap>H*1.8)t+="\t";else if(gap>H*.2&&!/\s$/.test(t)&&!/^\s/.test(i.s))t+=" "}t+=i.s});
     if(k&&(lines[k-1].y-L.y)>P*1.5)out.push("");
-    out.push(t.replace(/\s+/g," ").trim());
+    t=t.replace(/ *\t\s*/g,"\t").replace(/ +/g," ").trim();out.push((t.match(/\t/g)||[]).length>=2?t:t.replace(/\s+/g," "));
   });
   return out.join("\n");
 }
@@ -3383,6 +3816,117 @@ function artList(){
 const usedMaschen=()=>projects?dedupe(projects.all().flatMap(p=>p.masche||[])):[];
 const personName=id=>{const p=persons&&persons.all().find(x=>x.id===id);return p?p.name:""};
 
+// ---- Vorschläge aus der Materialliste (werden nie ungefragt übernommen) ----
+const BRU={"¼":.25,"½":.5,"¾":.75,"⅓":.33,"⅔":.67,"⅛":.125,"⅜":.375,"⅝":.625,"⅞":.875};
+const zahlen=t=>t.replace(/[’]/g,"'").replace(/(\d+)?\s?([¼½¾⅓⅔⅛⅜⅝⅞])/g,(m,a,b)=>String((+a||0)+BRU[b])).replace(/(\d+) 1\/2\b/g,"$1.5").replace(/(\d+) 1\/4\b/g,"$1.25").replace(/(\d+) 3\/4\b/g,"$1.75").replace(/(\d),(\d)/g,"$1.$2");
+const WZ={a:1,one:1,two:2,three:3,four:4,five:5,six:6,un:1,une:1,deux:2,trois:3,quatre:4,een:1,twee:2,drie:3,vier:4,ein:1,eine:1,zwei:2,drei:3};
+const DICKE=[[/\b(super[- ](?:chunky|bulky)|jumbo)\b/i,"Super Chunky"],[/\b(chunky|bulky)\b/i,"Chunky"],[/\b(worsted|aran)\b/i,"Worsted / Aran"],[/\b(dk|double knit(?:ting)?)\b/i,"DK"],[/\bsport[- ]?weight|\bsport\b(?= )/i,"Sport"],[/\b(fingering|sock (?:yarn|weight)|4[- ]?(?:ply|fach|fädig|draads)|sockengarn|sokkenwol|chaussettes)\b/i,"Sockengarn (4-fach)"],[/\b(lace[- ]?(?:weight|garn)|cobweb)\b/i,"Lace"]];
+const dickeAus=p=>p>=600?"Lace":p>=370?"Sockengarn (4-fach)":p>=290?"Sport":p>=205?"DK":p>=140?"Worsted / Aran":p>=80?"Chunky":"Super Chunky";
+function laufl(t){
+  let m=/(\d+(?:\.\d+)?)\s*(m|mtr|meters?|m[èe]tres?|yds?|yards?)\b.{0,20}?(\d+)\s*(?:g|gr)\b/i.exec(t);
+  if(m)return{m:+m[1]*(/^y/i.test(m[2])?.9144:1),g:+m[3],s:m[0]};
+  m=/(\d+)\s*(?:g|gr)\b\s*(?:\/|=|-|–|,|:|≈|à)?\s*(?:ca\.?\s*)?(\d+(?:\.\d+)?)\s*(m|mtr|meters?|m[èe]tres?|yds?|yards?)\b/i.exec(t);
+  return m?{m:+m[2]*(/^y/i.test(m[3])?.9144:1),g:+m[1],s:m[0]}:null;
+}
+function matLesen(units,K,cr){
+  const R={opt:[],pg:0,dicke:"",dickeG:false,nd:[],gm:0,gr:0},M=[],G=[],g100=[];let last=null,dick=[];
+  units.forEach((u,i)=>{const x=K[i];if(x.k==="info"&&x.t==="Material")M.push(zahlen(u));else if(x.k==="info"&&x.t==="Maschenprobe")G.push(zahlen(u));else if(x.k==="tab"&&x.first)x.T.r.forEach(r=>{const w=/(?:yarn|garn|garen|fil|laine|wolle)\D*(\d+)\s?g\b/i.exec(r.l);if(w){const kopf=x.T.r[0].c;r.c.forEach((c,k)=>{if(+c)g100.push({l:kopf[k],g:+c*w[1]})})}})});
+  const NW=/needle|nadel|\baig|nld|naald|\bhook|crochet|\bhaak|\bcirc|\bdpn|\bnd\b/i,garne=[],gros=[];
+  M.forEach(t=>{
+    const L=laufl(t),ohne=L?t.replace(L.s," "):t,nd=NW.test(t);
+    const d=DICKE.find(([re])=>re.test(t));if(d&&!dick.includes(d[1])&&(L||/yarn|wool|garn|laine|wol\b|weight/i.test(t)))dick.push(d[1]);
+    let mm;const gr=/(?:^|\b)(?:taille|size|maat|größe)?\s*(\d{2}\/\d{2}|\d?X{0,3}[SL]|M)\s*:\s*(\d+)\s*g\b/i.exec(ohne);
+    if(gr){gros.push({l:gr[1],g:+gr[2]});return}
+    const gg=L?L.g:last&&last.g;let o=null;
+    if(mm=/(\d+)\s*[x×]\s*(\d+)\s*g\b/i.exec(ohne))o=[{g:mm[1]*mm[2]}];
+    else if(mm=/(\d+)\s*\/\s*(\d+)\s*g\b/.exec(ohne))o=[{l:"kleinere Größe",g:+mm[1]},{l:"größere Größe",g:+mm[2]}];
+    else if(gg&&!nd&&(mm=/\b(\d+|one|two|three|four|five|six|a)\s+(?:x\s*)?(?:balls?|skeins?|hanks?|cakes?|cones?|pelotes?|écheveaux?|boll?en|bol|knäuel|str[äa]nge?)\b( each)?/i.exec(ohne))){const f=mm[2]?Math.max(1,(t.match(/\((?:MC|CC\d?|[A-F]|LC|DC)\)/g)||[]).length):1;o=[{g:(+mm[1]||WZ[mm[1].toLowerCase()]||1)*gg*f}]}
+    else if((mm=/(?<![\d.])(\d{2,4})\s*g\b(?!\s*(?:\/|=|ball|per))/.exec(ohne))&&!nd)o=[{g:+mm[1]}];
+    if(L)last=L;
+    if(o)garne.push({o,L:L||last});else if(L)garne.push({o:null,L});
+  });
+  if(last)R.pg=last.m/last.g;
+  const oo=garne.filter(x=>x.o);
+  if(gros.length)R.opt=gros;else if(g100.length)R.opt=g100;
+  else if(oo.length){const n=Math.max(...oo.map(x=>x.o.length));R.opt=Array.from({length:n},(_,k)=>({l:(oo.find(x=>x.o.length===n).o[k]||{}).l,g:oo.reduce((s,x)=>s+(x.o[k]||x.o[0]).g,0)}))}
+  if(new Set(garne.filter(x=>x.L).map(x=>r1(x.L.m/x.L.g))).size>1)R.pg=0;   // verschiedene Garne: Lauflänge nicht zusammenrechnen
+  R.opt=R.opt.map(x=>({...x,m:R.pg?Math.round(x.g*R.pg):""}));
+  if(dick.length===1)R.dicke=dick[0];else if(!dick.length&&R.pg){R.dicke=dickeAus(R.pg*100);R.dickeG=true}
+  // Nadeln
+  const nadel=(t,nur)=>{
+    const c=/\bcirc|circulaire|rondbrei|rundstrick|\bcir\b/i.test(t),d=/double[- ]pointed|\bdpns?\b|2 extr[ée]mit|nadelspiel|sokkennaald/i.test(t),h=/\bhook|\bcrochet\b|haaknaald|häkelnadel/i.test(t)&&!/crochet circul/i.test(t),mmL=[];let m;
+    const re=/(\d+(?:\.\d+)?)\s?-?mm\b(?!\s*(?:buttons?|beads?|knöpfe|knopen|boutons|rings?|eyes))/gi;while(m=re.exec(t))mmL.push(+m[1]);
+    if(!mmL.length){const r2=/(?:n[°ºo]\.?|nr\.?|nº)\s*(\d+(?:\.\d+)?)/gi;while(m=r2.exec(t))mmL.push(+m[1])}
+    if(!mmL.length&&(m=/\bUS\s?(?:size\s?)?(\d+)\b/i.exec(t))){const z=NT.find(x=>x[1]===m[1]);if(z)mmL.push(z[0])}
+    let len="";if(c){const l=/(\d{2,3})\s*-?cm\b/i.exec(t)||null,z=/(\d{2})\s?(?:"|”|-?in(?:ch)?\b)/i.exec(t),v=l?+l[1]:z?z[1]*2.54:0;if(v>=20&&v<=200)len=[30,40,50,60,80,100,120,150].reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a)}
+    const arts=[];if(h)arts.push("Häkelnadel");if(c)arts.push("Rundstricknadel");if(d)arts.push("Nadelspiel (Sockennadeln)");if(!arts.length)arts.push(cr==="k"?"Stricknadel gerade":cr==="t"?"Tunesische Häkelnadel":"Häkelnadel");
+    mmL.filter(x=>x>=1&&x<=25).forEach(x=>arts.forEach(a=>{const n={art:a,mm:x,len:a==="Rundstricknadel"?len:""};if(!R.nd.some(y=>y.art===n.art&&y.mm===n.mm&&y.len===n.len)&&!(nur&&R.nd.length))R.nd.push(n)}));
+  };
+  M.filter(t=>NW.test(t)).forEach(t=>nadel(t));if(!R.nd.length)G.forEach(t=>nadel(t,1));
+  // Maschenprobe auf 10 cm
+  for(const t of G){
+    const a=/(\d+(?:\.\d+)?)\s*(?:sts?|stitches|mailles?|m|M|stn?|steken|Maschen|tr|dc|sc)\b\.?(?!\s*(?:patt|part|reps?))/.exec(t);if(!a||/\breps\b/.test(t))continue;
+    const r=t.slice(a.index+a[0].length),b=/(\d+(?:\.\d+)?)\s*(?:rows?|rnds?|rounds?|rangs?|rgs?|nldn?|naalden|toeren|rijen|Reihen|R|Rd|Runden)\b/.exec(r)||/^\s*[x×]\s*(\d+(?:\.\d+)?)/.exec(r);
+    const c=/(\d+(?:\.\d+)?)\s*(?:[x×]\s*\d+\s*)?-?cm\b/i.exec(t),f=c?10/c[1]:/(?:^|\D)4\s?(?:"|”|in)/.test(t)?1:/(?:^|\D)2\s?(?:"|”|in)/.test(t)?2:1;
+    if(f>0&&f<=5){R.gm=r1(a[1]*f);R.gr=b?r1(b[1]*f):0;break}
+  }
+  return R;
+}
+// Ersatz aus dem eigenen Bestand, wenn die Nadel fehlt
+function ersatz(n){
+  const all=needles.all(),rund=n.art==="Stricknadel gerade"&&all.find(x=>x.art==="Rundstricknadel"&&Math.abs(x.mm-n.mm)<.01);
+  if(rund)return`Geht auch: deine Rundstricknadel ${fmm(rund.mm)} mm${rund.len?" ("+rund.len+" cm)":""}, damit kannst du hin und her stricken.`;
+  const nah=all.filter(x=>x.art===n.art&&Math.abs(x.mm-n.mm)>.01&&Math.abs(x.mm-n.mm)<=.5).sort((a,b)=>Math.abs(a.mm-n.mm)-Math.abs(b.mm-n.mm))[0];
+  return nah?`Am nächsten kommt deine ${fmm(nah.mm)} mm. Stricke damit zuerst eine Maschenprobe.`.replace("Stricke",n.art.includes("Häkel")?"Häkle":"Stricke"):"";
+}
+let VOR=null,vorN=null;
+function zeigVor(){
+  const v=VOR,da=v&&(v.opt.length||v.dicke||v.nd.length||v.gm);
+  $("vor").classList.toggle("hide",!da);if(!da)return;
+  const o=v.opt[0]||{},z=(k,l,h)=>`<div class="vz"><label class="ck"><input type="checkbox" id="v-${k}" checked> ${l}</label><div>${h}</div></div>`;
+  $("vor-f").innerHTML=
+    (v.opt.length?z("g","Garnmenge",`<input type="number" id="v-gw" inputmode="decimal" min="0" value="${o.g}" aria-label="Garnmenge in Gramm"> g${v.pg?` <input type="number" id="v-mw" inputmode="decimal" min="0" value="${o.m}" aria-label="Lauflänge in Meter"> m`:""}${v.opt.length>1?`<div class="vg">${v.opt.map((x,i)=>`<button type="button" class="ghost${i?"":" on"}" data-o="${i}">${esc(x.l||"Größe "+(i+1))}: ${x.g} g</button>`).join("")}</div>`:""}`):"")
+    +(v.dicke?z("d","Garndicke",`<select id="v-dw" aria-label="Garndicke">${optHtml(GDICKE,v.dicke)}</select>${v.dickeG?'<small class="hint">Aus der Lauflänge geschätzt, bitte prüfen.</small>':""}`):"")
+    +v.nd.map((n,i)=>{const c=needleCheck(n),e=c.ok?"":ersatz(n);return z("n"+i,"Nadel",`<b>${esc(ndLabel(n))}</b><small class="hint">${esc(c.txt.charAt(0).toUpperCase()+c.txt.slice(1))}.${e?" "+esc(e):""}</small>`)}).join("")
+    +(v.gm?z("p","Maschenprobe",`<b>${fmm(v.gm)} Maschen${v.gr?` und ${fmm(v.gr)} Reihen`:""}</b> auf 10 cm<small class="hint">Kommt unten in „Maschenprobe umrechnen“.</small>`):"");
+}
+$("vor-f").onclick=e=>{const b=e.target.closest("button[data-o]");if(!b)return;const o=VOR.opt[+b.dataset.o];$("v-gw").value=o.g;if($("v-mw"))$("v-mw").value=o.m;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
+$("vor-ok").onclick=()=>{
+  const an=k=>$("v-"+k)&&$("v-"+k).checked,w=k=>{const v=parseFloat($(k)&&$(k).value);return v>0?v:""};
+  const d={gm:an("p")?VOR.gm:0,gr:an("p")?VOR.gr:0,nadeln:VOR.nd.filter((n,i)=>an("n"+i))};
+  if(an("g")){d.g=w("v-gw");d.m=w("v-mw")}if(an("d"))d.garn=$("v-dw").value;
+  if(cur)vorRein(d);else{vorN=d;askTitle()}
+};
+function vorRein(d){
+  const p=curProj();if(!p)return;const alt=p,neuP={...p},was=[];
+  if(d.g){neuP.g=d.g;was.push(`${fmm(d.g)} g`)}if(d.m){neuP.m=d.m;was.push(`${fmm(d.m)} m`)}if(d.garn){neuP.garn=d.garn;was.push(d.garn)}
+  const nd=d.nadeln.filter(n=>!(p.nadeln||[]).some(x=>x.art===n.art&&x.mm===n.mm&&(x.len||"")===(n.len||"")));if(nd.length){neuP.nadeln=[...(p.nadeln||[]),...nd];was.push(nd.map(ndLabel).join(", "))}
+  const G=["gm","gr"].map(i=>$(i).value);if(d.gm){$("gm").value=d.gm;$("gr").value=d.gr||"";onGauge();was.push(`Maschenprobe ${fmm(d.gm)} M${d.gr?` × ${fmm(d.gr)} R`:""}`)}
+  if(!was.length){sag("Es ist nichts angehakt.");return}
+  neuP.log=[...(p.log||[]),{d:todayISO(),t:"Aus der Anleitung übernommen: "+was.join(", ")}];
+  projects.update(x=>x.id===p.id?neuP:x);if(curP&&curP.id===p.id)projects.neuLaden&&projects.neuLaden();stamp();
+  $("vor").open=false;sag("Ins Projekt übernommen.",()=>{projects.update(x=>x.id===p.id?alt:x);[$("gm").value,$("gr").value]=G;onGauge();stamp()});
+}
+// Alles Material da: Projekt ist startbereit
+let matDa=false;
+$("mat").onchange=e=>{
+  matDa=e.target.checked;save();const p=curProj();if(!p)return;
+  const neuS=matDa&&["Idee","Geplant"].includes(p.status)?"Startbereit":!matDa&&p.status==="Startbereit"?"Geplant":"";if(!neuS)return;
+  projects.update(x=>x.id===cur?{...x,status:neuS,log:[...(x.log||[]),{d:todayISO(),t:`Status: ${p.status} → ${neuS}`}]}:x);
+  if(curP&&curP.id===cur){curP=curProj();if($("p-status").value===p.status)$("p-status").value=neuS}
+  stamp();renderBar();if(matDa)sag((p.tech||[]).length&&!(p.tech||[]).includes("k")?"Bereit zum Loshäkeln.":"Bereit zum Losstricken.");
+};
+// Infoblock zeichnen
+let TITEL="";
+function zeigInfo(info,units,K,cr){
+  const tb=t=>/<table/.test(info[t].join("")),S=IORD.filter(t=>info[t]).sort((a,b)=>{const p=t=>tb(t)&&t==="Größen"?2.5:IORD.indexOf(t);return p(a)-p(b)});TITEL=titelVon(units);
+  $("info").innerHTML=S.map(t=>{const h=info[t].join("").replace(/<\/li>(?!<li>)/g,"</li></ul>").replace(/(^|<\/div>|<\/ul>)<li>/g,"$1<ul><li>");return`<div class="ib${tb(t)?" tb":""}"><h3>${t}${t==="Beschreibung"?" (Originaltext)":""}</h3>${h}</div>`}).join("");
+  $("matz").classList.toggle("hide",!S.length||!rowsNow().length);$("matz").textContent=S.length>1?S.slice(0,-1).join(", ")+" und "+S[S.length-1]:S[0]||"";
+  $("infoB").classList.toggle("hide",!S.length);if(S.length&&!rowsNow().length)matAuf(true);
+  $("matL").classList.toggle("hide",!info.Material);$("mat").checked=matDa;
+  VOR=info.Material||info.Maschenprobe||K.some(x=>x.k==="tab")?matLesen(units,K,cr):null;zeigVor();
+}
+
 // Personen
 $("pe-grid").innerHTML=MASSE.map(([k,l])=>`<div><label for="pe-${k}">${l} (cm)</label><input id="pe-${k}" type="number" min="0" max="300" step="0.5" inputmode="decimal"></div>`).join("");
 persons=Catalog({
@@ -3498,7 +4042,7 @@ projects=Catalog({
     $("p-count").textContent=items.length?`${items.length} ${items.length===1?"Projekt":"Projekte"}${rows.length!==items.length?` · ${rows.length} passen zum Filter`:""} · ${items.filter(x=>x.status==="In Arbeit").length} in Arbeit`:"Noch keine Projekte. Öffne oben „Projekt anlegen“ oder lade Beispieldaten zum Ausprobieren.";
     return SORDER.map(s=>{const g=rows.filter(x=>x.status===s).sort((a,b)=>byDe(a.title,b.title));return g.length?`<h3 class="gh2">${s} (${g.length})</h3>`+g.map(projCard).join(""):""}).join("");
   },
-  act(a,id){if(a==="work")openP(id);else if(a==="foto-r"||a==="foto-a")fotoPick(id,a.slice(5));else if(a.startsWith("foto:"))fotoShow(id,a.slice(5))},gone:goneP,
+  act(a,id){if(a==="work")openP(id);else if(a==="foto-r"||a==="foto-a"||a==="foto-d")fotoPick(id,a.slice(5));else if(a.startsWith("foto:"))fotoShow(id,a.slice(5))},gone:goneP,
   after(items){fillArtSel();mtTags&&mtTags.redraw();renderBar();popen.forEach(fotoDraw)}
 });
 function projCard(x){
@@ -3593,11 +4137,11 @@ const fSet=l=>fTx("readwrite",o=>{o.clear();l.forEach(x=>o.put(x))});
 const fMsg=(p,t)=>{const e=[...document.querySelectorAll("[data-fm]")].find(x=>x.dataset.fm===p);if(e)e.textContent=t};
 const isPic=b=>b&&b.type==="image/jpeg";
 async function fotoAdd(p,a,blobs){
-  const have=await fOf(p),old=have.filter(x=>x.a===a),max=a==="r"?1:FMAX,take=blobs.slice(0,a==="r"?1:Math.max(0,max-old.length)),recs=[];
+  const have=await fOf(p),old=have.filter(x=>x.a===a),max=a==="r"?1:a==="d"?8:FMAX,take=blobs.slice(0,a==="r"?1:Math.max(0,max-old.length)),recs=[];
   for(const b of take)recs.push({id:mkId(),p,a,at:Date.now()+recs.length,ty:b.type||"image/jpeg",b:await b.arrayBuffer()});
   if(!projects.all().some(x=>x.id===p))return 0;
   if(recs.length)await fTx("readwrite",o=>{if(a==="r")old.forEach(x=>o.delete(x.id));recs.forEach(x=>o.put(x))});
-  stamp();fotoDraw(p);return blobs.length-take.length;
+  stamp();fotoDraw(p);if(p===cur&&a!=="a")ftLaden();return blobs.length-take.length;
 }
 const fUrl=new Map();
 async function fotoDraw(p){
@@ -3606,11 +4150,11 @@ async function fotoDraw(p){
   const e=box();if(!e)return;
   (fUrl.get(p)||[]).forEach(u=>URL.revokeObjectURL(u));const us=[];fUrl.set(p,us);
   const th=x=>{const u=URL.createObjectURL(new Blob([x.b],{type:x.ty}));us.push(u);return`<button type="button" class="th" data-a="foto:${esc(x.id)}" data-id="${esc(p)}" aria-label="Foto groß ansehen"><img src="${u}" alt=""></button>`};
-  const R=l.filter(x=>x.a==="r"),A=l.filter(x=>x.a==="a"),b=(k,t)=>`<button type="button" class="ghost" data-a="foto-${k}" data-id="${esc(p)}">${t}</button>`;
-  e.innerHTML=`<div><small class="hint">Fertiges Stück</small><div class="fo" style="margin:4px 0 0">${R.map(th).join("")}${b("r",R.length?"Ersetzen":"Foto hinzufügen")}</div></div><div><small class="hint">Anleitung (${A.length} von ${FMAX})</small><div class="fo" style="margin:4px 0 0">${A.map(th).join("")}${A.length<FMAX?b("a","Foto hinzufügen"):""}</div></div>`;
+  const R=l.filter(x=>x.a==="r"),A=l.filter(x=>x.a==="a"),D=l.filter(x=>x.a==="d"||x.a==="s"),b=(k,t)=>`<button type="button" class="ghost" data-a="foto-${k}" data-id="${esc(p)}">${t}</button>`;
+  e.innerHTML=`<div><small class="hint">Fertiges Stück</small><div class="fo" style="margin:4px 0 0">${R.map(th).join("")}${b("r",R.length?"Ersetzen":"Foto hinzufügen")}</div></div><div><small class="hint">Anleitung (${A.length} von ${FMAX})</small><div class="fo" style="margin:4px 0 0">${A.map(th).join("")}${A.length<FMAX?b("a","Foto hinzufügen"):""}</div></div><div><small class="hint">Nahaufnahmen und Skizzen</small><div class="fo" style="margin:4px 0 0">${D.map(th).join("")}${D.length<8?b("d","Foto hinzufügen"):""}</div></div>`;
 }
 let foT=null,fvT=null;
-function fotoPick(p,a){foT={p,a};$("fo-in").multiple=a==="a";$("fo-in").value="";$("fo-in").click()}
+function fotoPick(p,a){foT={p,a};$("fo-in").multiple=a!=="r";$("fo-in").value="";$("fo-in").click()}
 $("fo-in").onchange=async e=>{
   const fs=[...e.target.files],t=foT;e.target.value="";if(!t||!fs.length)return;
   fMsg(t.p,"Foto wird gespeichert …");
@@ -3622,14 +4166,14 @@ $("fo-in").onchange=async e=>{
 };
 async function fotoShow(p,id){
   const x=(await fOf(p).catch(()=>[])).find(z=>z.id===id);if(!x)return;
-  fvClose();fvT={p,id,u:URL.createObjectURL(new Blob([x.b],{type:x.ty}))};$("fv-i").src=fvT.u;$("fv-d").textContent="Foto löschen";
+  fvClose();fvT={p,id,u:URL.createObjectURL(new Blob([x.b],{type:x.ty}))};$("fv-i").src=fvT.u;$("fv-d").textContent="Foto löschen";$("fv-d").classList.remove("hide");
   $("fv").showModal?$("fv").showModal():$("fv").setAttribute("open","");
 }
 function fvClose(){if(fvT){URL.revokeObjectURL(fvT.u);fvT=null}$("fv-i").removeAttribute("src");if($("fv").open)$("fv").close?$("fv").close():$("fv").removeAttribute("open")}
 $("fv-x").onclick=fvClose;$("fv").onclick=e=>{if(e.target===$("fv"))fvClose()};$("fv").addEventListener("close",()=>{if(fvT)fvClose()});
 $("fv-d").onclick=async()=>{
   if($("fv-d").textContent!=="Wirklich löschen?"){$("fv-d").textContent="Wirklich löschen?";return}
-  const {p,id}=fvT;fvClose();try{await fTx("readwrite",o=>{o.delete(id)});stamp()}catch{fMsg(p,"Das Foto konnte nicht gelöscht werden.")}fotoDraw(p);
+  const {p,id}=fvT;fvClose();try{await fTx("readwrite",o=>{o.delete(id)});stamp()}catch{fMsg(p,"Das Foto konnte nicht gelöscht werden.")}fotoDraw(p);if(p===cur)ftLaden();
 };
 
 // -- Sicherung
@@ -3641,7 +4185,7 @@ async function makeBackup(){
   leave();
   let F=[],ohne=false;try{F=await fAll()}catch{ohne=typeof indexedDB!=="undefined"}
   const head=JSON.stringify({app:"maschen-uebersetzer",version:VERSION,date:new Date().toISOString(),data:mData()}),parts=[head.slice(0,-1),',"photos":['];
-  for(let i=0;i<F.length;i++){const x=F[i];parts.push(new Blob([(i?",":"")+JSON.stringify({id:x.id,p:x.p,a:x.a,at:x.at,d:await b64(x)})]))}   // Stück für Stück, schont den Arbeitsspeicher
+  for(let i=0;i<F.length;i++){const x=F[i];parts.push(new Blob([(i?",":"")+JSON.stringify({id:x.id,p:x.p,a:x.a,at:x.at,z:x.z,d:await b64(x)})]))}   // Stück für Stück, schont den Arbeitsspeicher
   parts.push("]}");
   return{blob:new Blob(parts,{type:"application/json"}),n:F.length,ohne};
 }
@@ -3669,7 +4213,7 @@ $("bk-file").onchange=async e=>{
   try{
     const j=JSON.parse(await f.text());if(j.app!=="maschen-uebersetzer"||!j.data||typeof j.data!=="object")throw 0;
     if(j.photos&&j.photos.some(x=>!/^[a-z0-9]+$/i.test(x.id)))throw 0;
-    const F=j.photos?j.photos.map(x=>({id:String(x.id),p:String(x.p),a:x.a==="r"?"r":"a",at:+x.at||0,...unb64(x.d)})):null;
+    const F=j.photos?j.photos.map(x=>({id:String(x.id),p:String(x.p),a:["r","d","s"].includes(x.a)?x.a:"a",at:+x.at||0,...(x.z&&typeof x.z.s==="string"?{z:{i:+x.z.i||0,s:x.z.s}}:{}),...unb64(x.d)})):null;
     let np=0;try{np=JSON.parse(j.data.maschen5proj||"[]").length}catch{}
     pendingRestore={date:j.date,data:j.data,F};
     $("bk-msg").innerHTML=`Sicherung vom ${new Date(j.date).toLocaleDateString("de-DE")} gefunden: ${pl(np,"Projekt","Projekte")}, ${F?pl(F.length,"Foto","Fotos"):"noch ohne Fotos"}. Deine aktuellen Daten werden dabei ersetzt. <button type="button" id="bk-yes">Ja, einspielen</button> <button type="button" class="ghost" id="bk-no">Abbrechen</button>`;
