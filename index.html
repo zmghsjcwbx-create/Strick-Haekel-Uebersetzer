@@ -561,6 +561,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
 
 <script>
 const CHANGES=[
+["5.11","25.12.2026","PDF einlesen: Zwei- und mehrspaltige Seiten werden jetzt auch dann in richtiger Reihenfolge gelesen, wenn rechts ein breiter leerer Rand ist."],
 ["5.10","25.12.2026","Neuer Reiter „Projekte“: Projekte mit Status, Projektart (auch eigene), Technik, Maschenart, Garndicke, Person, Frist, Komplexität (1 bis 3 Knäuel), Dauer, Lauflänge, Garnmenge, Anleitung und Notizen. Zu jedem Projekt gibt es ein Änderungsprotokoll mit Datum und einen Abgleich der benötigten Nadeln mit deinem Nadelkatalog. Dazu eine Personenliste mit Maßen und Beispieldaten zum Ausprobieren. Außerdem: Material, Größen und Maschenprobe stehen übersetzt oben und ohne Haken. Nach einem Foto gibt es eine Prüfansicht für die erkannten Textblöcke. PDF-Dateien lassen sich direkt einlesen. Zeilen mit vielen Zahlen gehen bei der Foto-Erkennung nicht mehr verloren. Mehrere Fehler im Wörterbuch behoben."],
 ["5.9","25.12.2026","Eigene Begriffe lassen sich selbst ins Wörterbuch eintragen (versteckt im Bereich „Fehlt ein Begriff?“). Sie gelten sofort, bleiben bei Updates erhalten und lassen sich als Datei dauerhaft ins Repo übernehmen."],
 ["5.8","25.12.2026","Wörterbuch: Schreibvarianten werden jetzt in der Liste angezeigt („auch: selvage …“) und lassen sich suchen. „Selvage“ und „selvage stitch“ ergeben Randmasche."],
@@ -2647,18 +2648,20 @@ function pdfBlocks(items,W){
   const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]};
   const H=med(it.map(i=>i.h))||10,wide=i=>i.w>=W*.55,body=it.filter(i=>!wide(i));
   let gut=[];
+  const big=body.filter(i=>i.w>=W*.12);   // kurze Elemente (Tabellenzellen, Zahlen) bestimmen keine Spalten
   if(body.length>=12&&body.filter(i=>i.w>=W*.2).length>=8){
-    // Wo ist (fast) nichts? Einzelne Tabellenzellen im Zwischenraum stören nicht.
     const N=Math.ceil(W),dc=new Int32Array(N+2);
-    body.forEach(i=>{dc[Math.max(0,Math.floor(i.x))]++;dc[Math.min(N,Math.ceil(i.x+i.w))]--});
-    const thr=Math.max(1,Math.floor(body.length*.06)),gaps=[];let c=0,run=-1;
+    big.forEach(i=>{dc[Math.max(0,Math.floor(i.x))]++;dc[Math.min(N,Math.ceil(i.x+i.w))]--});
+    const thr=Math.max(1,Math.floor(big.length*.06)),gaps=[];
+    const xmin=Math.min(...big.map(i=>i.x)),xmax=Math.max(...big.map(i=>i.x+i.w));   // nur Lücken zwischen Textspalten, nicht die Ränder
+    let c=0,run=-1;
     for(let x=0;x<=N;x++){
-      c+=dc[x];const ok=x>=W*.1&&x<=W*.9&&c<=thr;
+      c+=dc[x];const ok=x>xmin&&x<xmax&&c<=thr;
       if(ok&&run<0)run=x;
       if((!ok||x===N)&&run>=0){if(x-run>=W*.025)gaps.push([run,x]);run=-1}
     }
     const cuts=[-1e9,...gaps.map(g=>(g[0]+g[1])/2),1e9],cnt=[];
-    for(let k=0;k<cuts.length-1;k++)cnt.push(body.filter(i=>{const cx=i.x+i.w/2;return cx>=cuts[k]&&cx<cuts[k+1]}).length);
+    for(let k=0;k<cuts.length-1;k++)cnt.push(big.filter(i=>{const cx=i.x+i.w/2;return cx>=cuts[k]&&cx<cuts[k+1]}).length);
     if(gaps.length&&gaps.length<=3&&cnt.every(n=>n>=5))gut=gaps;
   }
   const colOf=i=>{const cx=i.x+i.w/2;let c=0;while(c<gut.length&&cx>=(gut[c][0]+gut[c][1])/2)c++;return c},crosses=i=>gut.some(g=>{const cx=i.x+i.w/2,t=W*.015;return(cx>g[0]-t&&cx<g[1]+t)||(i.x<g[0]&&i.x+i.w>g[1])});
