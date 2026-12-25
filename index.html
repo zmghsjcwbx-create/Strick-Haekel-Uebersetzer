@@ -561,6 +561,7 @@ ol li.plain.info{background:#fbf7fd;border-left:3px solid #d9c9f0;border-radius:
 
 <script>
 const CHANGES=[
+["5.13","25.12.2026","Foto: Bei mehrspaltigen Seiten wird jetzt auch der obere Teil mit Titel und Material gelesen. Übersetzung: „herhaal vanaf *“ und „loosely“ werden jetzt richtig übersetzt, und nach „wdh.“ steht kein doppelter Punkt mehr."],
 ["5.12","25.12.2026","Foto: Seiten mit wenig Text werden nicht mehr mitten im Satz zerteilt. Mehrspaltige Seiten werden weiterhin Spalte für Spalte gelesen."],
 ["5.11","25.12.2026","PDF einlesen: Zwei- und mehrspaltige Seiten werden jetzt auch dann in richtiger Reihenfolge gelesen, wenn rechts ein breiter leerer Rand ist."],
 ["5.10","25.12.2026","Neuer Reiter „Projekte“: Projekte mit Status, Projektart (auch eigene), Technik, Maschenart, Garndicke, Person, Frist, Komplexität (1 bis 3 Knäuel), Dauer, Lauflänge, Garnmenge, Anleitung und Notizen. Zu jedem Projekt gibt es ein Änderungsprotokoll mit Datum und einen Abgleich der benötigten Nadeln mit deinem Nadelkatalog. Dazu eine Personenliste mit Maßen und Beispieldaten zum Ausprobieren. Außerdem: Material, Größen und Maschenprobe stehen übersetzt oben und ohne Haken. Nach einem Foto gibt es eine Prüfansicht für die erkannten Textblöcke. PDF-Dateien lassen sich direkt einlesen. Zeilen mit vielen Zahlen gehen bei der Foto-Erkennung nicht mehr verloren. Mehrere Fehler im Wörterbuch behoben."],
@@ -1350,6 +1351,8 @@ const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Absch
 ["(?:leaving|leave) (?:the )?remaining (?:sts?|stitches) unworked","restliche M unbearbeitet lassen","leaving remaining sts unworked","Restliche Maschen nicht bearbeiten","en"],
 ["\\(?not counted as (?:a )?(?:st|stitch)\\)?","(zählt nicht als M)","not counted as a st","Zählt nicht als Masche","en"],
 ["(?:in )?a continuous spiral","in fortlaufender Spirale","continuous spiral","In Spiralrunden arbeiten (ohne Rundenschluss)","en"],
+["(?:bind off|cast off|bo) (?:all )?(?:(?:remaining|rem) )?(?:(?:sts?|stitches) )?loosely|loosely (?:bind off|cast off|bo)(?: (?:all )?(?:sts?|stitches))?","alle M locker abketten","bo all sts loosely","Alle Maschen locker abketten","en"],
+["loosely","locker","loosely","Locker, nicht fest","en"],
 ["evenly","gleichmäßig verteilt","evenly","Gleichmäßig verteilt","en"],
 ["centre|center","Mitte","centre","Mitte","en"],
 
@@ -1526,14 +1529,15 @@ const V=[...GEN,...FV.map(([p,d,g,x,t,c,w])=>[p,d,g,"Aus der Vokabelliste (Absch
 ["(?:op )?(?:de )?teruggaande naald|terugronde|terugnaald","Rückr.","teruggaande naald","Rückreihe (linke Seite)","nl"],
 ["rechte kant|goede kant|goede zijde|voorkant","rechte Seite (Hinr.)","rechte kant","Rechte Seite der Arbeit","nl"],
 ["verkeerde kant|averechte kant|achterkant|verkeerde zijde","linke Seite (Rückr.)","verkeerde kant","Linke Seite der Arbeit","nl"],
-["herhaal van \\* tot (?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|herhaal \\* tot (?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|herhaal van \\* tot einde",m=>/ronde|toer/i.test(m[0])?"ab * bis Rundenende wdh.":"ab * bis Reihenende wdh.","herhaal van * tot einde","Ab * bis zum Ende wiederholen","nl"],
-["herhaal van \\* tot (?:de )?laatste (\\d+) st(?:eken)?|herhaal van \\* tot (\\d+) st(?:eken)? voor (?:het )?(?:einde|eind)",m=>`ab * wdh. bis ${m[1]||m[2]} M vor Reihenende`,"herhaal van * tot n st voor einde","Wiederholen, n Maschen vor Ende stoppen","nl"],
-["herhaal van \\* tot (?:aan )?(?:de )?markeerder","ab * wdh. bis zum Markierer","herhaal van * tot markeerder","Wiederholen bis zum Markierer","nl"],
-["herhaal tussen \\* en \\*|herhaal tussen de \\*|herhaal van \\* tot \\*","zwischen den * wiederholen","herhaal tussen * en *","Zwischen den Sternchen wiederholen","nl"],
-["herhaal van \\*","ab * wdh.","herhaal van *","Ab dem Sternchen wiederholen","nl"],
+["herhaal van(?:af)? \\* tot (?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|herhaal \\* tot (?:het )?(?:einde|eind)(?: (?:van de )?(?:naald|rij|nld|ronde|toer))?|herhaal van(?:af)? \\* tot einde",m=>/ronde|toer/i.test(m[0])?"ab * bis Rundenende wdh.":"ab * bis Reihenende wdh.","herhaal van * tot einde","Ab * bis zum Ende wiederholen","nl"],
+["herhaal van(?:af)? \\* tot (?:de )?laatste (\\d+) st(?:eken)?|herhaal van(?:af)? \\* tot (\\d+) st(?:eken)? voor (?:het )?(?:einde|eind)",m=>`ab * wdh. bis ${m[1]||m[2]} M vor Reihenende`,"herhaal van * tot n st voor einde","Wiederholen, n Maschen vor Ende stoppen","nl"],
+["herhaal van(?:af)? \\* tot (?:aan )?(?:de )?markeerder","ab * wdh. bis zum Markierer","herhaal van * tot markeerder","Wiederholen bis zum Markierer","nl"],
+["herhaal tussen \\* en \\*|herhaal tussen de \\*|herhaal van(?:af)? \\* tot \\*","zwischen den * wiederholen","herhaal tussen * en *","Zwischen den Sternchen wiederholen","nl"],
+["herhaal van(?:af)? \\*","ab * wdh.","herhaal van *","Ab dem Sternchen wiederholen","nl"],
 ["herhaal (?:wat )?tussen (?:de )?haakjes|herhaal tussen \\[ ?\\]","Klammerinhalt wiederholen","herhaal tussen haakjes","Anweisung in Klammern wiederholen","nl"],
 ["herhaal (rij|naald|nld|toer|ronde)(?:en)? (\\d+) ?(t/m|tot en met|tot|-|–|en) ?(\\d+)",m=>`${/toer|rond/i.test(m[1])?"Runden":"Reihen"} ${m[2]}${/^en$/i.test(m[3])?" und ":"–"}${m[4]} wiederholen`,"herhaal naald n t/m m","Reihen/Runden n bis m wiederholen","nl"],
 ["(?:nog )?(\\d+) (?:keer|maal|x) herhalen|herhaal (?:nog )?(\\d+) (?:keer|maal|x)",m=>`${/nog/i.test(m[0])?"noch ":""}${m[1]||m[2]}-mal wiederholen`,"herhaal n keer","n-mal wiederholen","nl"],
+["vanaf","ab","vanaf","Ab einer bestimmten Stelle","nl","",1],
 ["herhaal|herh\\.?|herhalen|herhaling","wiederholen","herhaal","Wiederholen","nl"],
 ["(\\d+) (?:keer|maal)|(\\d+) ?x",m=>`${m[1]||m[2]}-mal`,"2 keer","n-mal","nl"],
 ["tweemaal|twee keer|dubbel","2-mal","tweemaal","Zweimal","nl"],
@@ -2266,6 +2270,7 @@ function tr(text,lang,used,cr,stt){
       if(stt){const hw=(hit.m[0].match(/[\p{L}\d]+/gu)||[]).length;stt.w+=hw;stt.h+=hit.e.wk?0:hit.e.c?2*hw:(hw>1||/\d/.test(hit.m[0])?hw:.5)}
       if(!used.has(hit.e.g))used.set(hit.e.g,{k:hit.e.g+"|"+(hit.e.t||""),orig:text.substr(i,hit.m[0].length),de,e:hit.e.e});
       i+=hit.m[0].length;
+      if(/\.$/.test(de)&&text[i]==="."&&text[i+1]!==".")i++;   // kein doppelter Punkt nach „wdh.“
     }else{
       const w=text.slice(i).match(/^[\p{L}\d]+/u)[0];
       if(stt&&/^\p{L}{2,}$/u.test(w)&&!STOP.has(w.toLowerCase()))stt.w++;
@@ -2539,6 +2544,17 @@ function findStrips(g,W,H){
   }
   return out;
 }
+// Wo endet der Kopf der Seite (Titel, Material über die ganze Breite)? Letzte Zeile, die quer über eine Spaltenlücke läuft
+function headEnd(g,W,H,strips){
+  const gaps=strips.slice(1).map((s,i)=>[strips[i][1]+1,s[0]-1]);
+  const edges=(y,a,b)=>{let c=0;for(let x=Math.max(1,a);x<b;x++)if(Math.abs(g[y*W+x]-g[y*W+x-1])>40)c++;return c};
+  let y=Math.floor(H*.3);
+  while(y>=0&&!gaps.some(([a,b])=>edges(y,a,b)>1))y--;
+  if(y<0)return 0;
+  let best=y+1,min=1/0;                          // knapp darunter an der leersten Stelle trennen
+  for(let j=y+1;j<=Math.min(H-1,y+Math.ceil(H*.02));j++){const c=edges(j,0,W);if(c<min){min=c;best=j}if(!c)break}
+  return best;
+}
 // Ausschnitt vergrößern, Graustufen, Kontrast spreizen
 function prep(img,sx,sy,sw,sh,k){
   const c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
@@ -2560,9 +2576,14 @@ async function ocrPage(f,say,langs){
   const strips=findStrips(g,cw,ch),wk=await Tesseract.createWorker(langs||"eng+fra+nld"),parts=[];
   if(strips.length>=2){
     await wk.setParameters({tessedit_pageseg_mode:"4"});
+    const top=headEnd(g,cw,ch,strips)/k;
+    if(top>H0*.01){
+      say("Lese den oberen Teil …");
+      parts.push((await wk.recognize(await prep(img,0,0,W0,top,Math.max(1,Math.min(2.5,2400/Math.max(W0,H0)))))).data.text);
+    }
     for(let i=0;i<strips.length;i++){
       say(`Lese Spalte ${i+1} von ${strips.length} …`);
-      const [a,b]=strips[i],sx=a/k,sw=(b-a)/k,top=H0*.25;
+      const [a,b]=strips[i],sx=a/k,sw=(b-a)/k;
       parts.push((await wk.recognize(await prep(img,sx,top,sw,H0-top,Math.max(1,Math.min(4,900/sw))))).data.text);
     }
   }else{
