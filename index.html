@@ -114,7 +114,9 @@ label{font-size:.95rem;font-weight:700;color:var(--mut);display:block;margin-bot
 #out li.cur .lb small{color:var(--wolle)}
 #out li.cur input{border-color:var(--wolle);background-color:transparent}
 .unk{border-bottom:2px dotted #d0742a}
-#out li.plain{display:block;min-height:0;font-size:1rem;color:var(--mut);padding:6px 14px;cursor:auto}
+#out li.aus{display:none}.gz{color:var(--acc)}#out li.cur .gz{color:var(--wolle)}
+#out li.plain:not(.aus){display:block}
+#out li.plain{min-height:0;font-size:1rem;color:var(--mut);padding:6px 14px;cursor:auto}
 #out li.plain.hd{font-weight:800;font-size:1.0625rem;color:var(--plum);padding-top:18px}
 /* Infoblock vor der Anleitung */
 .grb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:4px 14px 12px}.grb.hide{display:none}.grb label{margin:0}.grb small{flex-basis:100%;margin:0}.grb small:empty{display:none}
@@ -617,7 +619,7 @@ footer b{color:var(--acc)}
     <details><summary>Wo stehen Material, Größen und Maschenprobe?</summary>
       <p>Wenn deine Anleitung Abschnitte wie „Materials“, „Sizes“ oder „Gauge“ hat (oder „Materiaal“, „Maten“, „Stekenproef“, „Fournitures“, „Tailles“, „Échantillon“), übersetzt die Seite sie und zeigt sie ganz oben, ohne Haken. Tippe dort auf „Zeigen“. Haken gibt es nur bei den Reihen und Runden der Anleitung.</p></details>
     <details><summary>Wie stelle ich meine Größe ein?</summary>
-      <p>Hat die Anleitung mehrere Größen, steht über der Anleitung das Feld „Deine Größe“. Wähle dort deine aus. Dann siehst du statt „80 (84: 88: 92)“ nur noch deine Zahl. Mit „Alle zeigen“ kommen die anderen Größen zurück. Haken und Zähler bleiben erhalten.</p></details>
+      <p>Hat die Anleitung mehrere Größen, steht über der Anleitung das Feld „Deine Größe“. Wähle dort deine aus. Dann siehst du statt „80 (84: 88: 92)“ nur noch deine Zahl. Zeilen, die nur für andere Größen gelten, verschwinden. Mit „Alle zeigen“ kommt alles zurück. Haken und Zähler bleiben erhalten.</p></details>
     <details><summary>Was passiert mit Text, der keine Anleitung ist?</summary>
       <p>Materiallisten, Hinweise und andere Texte bleiben unverändert stehen. Übersetzt werden nur die Anweisungen, die Reihen mit Haken erscheinen an der passenden Stelle. Den Beginn erkennt die Seite an Überschriften wie „Pattern“ oder „Anleitung“.</p>
       <p>Ist sie unsicher, fragt sie nach: Tippe auf den Absatz, mit dem die Anleitung beginnt, und danach auf den, mit dem sie endet. Das geht auch jederzeit über „Mehr“ und „Anleitung festlegen“.</p></details>
@@ -714,6 +716,7 @@ footer b{color:var(--acc)}
 
 <script>
 const CHANGES=[
+["5.22","26.12.2026","„Deine Größe“ gilt jetzt auch für ganze Anweisungen. Steht in der Anleitung zum Beispiel „Sizes M and L only: …“, siehst du die Zeile nur bei M und L. Mit „Alle zeigen“ sind alle Zeilen wieder da, deine Haken bleiben erhalten."],
 ["5.21","26.12.2026","„Maschenprobe umrechnen“ hat jetzt ein festes Ergebnisfeld und vergleicht deine Probe mit der Anleitung. Ein Haken an einer einzelnen Reihe zählt den Reihenzähler gleich mit. Auf Wunsch gibt es bis zu zwei weitere Zähler, zum Beispiel für den Mustersatz. Teile, die laut Anleitung doppelt gestrickt werden, stehen zweimal da und lassen sich einzeln abhaken."],
 ["5.20","25.12.2026","Neu: „Deine Größe“. Hat eine Anleitung mehrere Größen, zum Beispiel „80 (84: 88: 92)“, wählst du deine einmal aus. Danach stehen in der Anleitung nur noch deine Zahlen. Die Wahl bleibt beim Projekt gespeichert, „Alle zeigen“ holt die anderen Größen zurück."],
 ["5.19","25.12.2026","Falsche und fehlende Übersetzungen behoben, gefunden mit vollständigen Heftseiten. Zum Beispiel: „do not fasten off“ heißt jetzt „den Faden nicht abschneiden“, französisch „côté“ ist die Seite und nicht mehr das Rippenmuster, niederländisch „meerder“ wird mit „zunehmen“ übersetzt. Reihen bekommen keine erfundenen Nummern mehr, wenn die Seite gar keine Anleitung enthält."],
@@ -1430,6 +1433,8 @@ const N18=[
 const DOR={dern:"letzten",dernieres:"letzten",prem:"ersten",premieres:"ersten"},NAHT={right:"rechten",left:"linken"};
 const N19=[
 // Englisch
+["work (?:for )?(?:another )?(\\d+(?: ?[(\\[][\\d:,;/ ]+[)\\]])?) (?:more )?(row|round|rnd)(s?)(?=\\s*(?:[.,;]|$))",m=>`${/more|another/i.test(m[0])?"noch ":""}${m[1]} ${m[2].toLowerCase()==="row"?"Reihe":"Runde"}${m[3]?"n":""} arbeiten`,"work n more rows","Weitere Reihen arbeiten","en"],
+["(\\d+) more (row|round|rnd)(s?)",m=>`noch ${m[1]} ${m[2].toLowerCase()==="row"?"Reihe":"Runde"}${m[3]?"n":""}`,"n more rows","Weitere Reihen","en"],
 ["(?:but )?do not fasten off","aber den Faden nicht abschneiden","do not fasten off","Faden NICHT abschneiden, er wird noch gebraucht","en"],["(?:but )?do not (?:break|cut) (?:the )?yarn","aber den Faden nicht abschneiden","do not break yarn","Faden NICHT abschneiden","en"],["(?:but )?do not turn","nicht wenden","do not turn","Arbeit nicht wenden","en"],["(?:but )?do not join","nicht zur Runde schließen","do not join","Nicht verbinden","en"],
 ["(?:this|the) yarn will be used to (?:cont(?:inue)?|continue) working (?:the )?front","mit diesem Faden geht es beim Vorderteil weiter","yarn will be used to continue","Faden wird weiter gebraucht","en"],
 ["work as for (?:the )?(left|right) (shoulder|sleeve|front)",m=>`wie ${{shoulder:"die ",sleeve:"den ",front:"das "}[m[2].toLowerCase()]}${{left:{shoulder:"linke",sleeve:"linken",front:"linke"},right:{shoulder:"rechte",sleeve:"rechten",front:"rechte"}}[m[1].toLowerCase()][m[2].toLowerCase()]} ${{shoulder:"Schulter",sleeve:"Ärmel",front:"Vorderteil"}[m[2].toLowerCase()]} arbeiten`,"work as for left shoulder","Wie das andere Teil arbeiten","en"],
@@ -2614,7 +2619,7 @@ const EINZ=/^(?:\d+\. ?(?:Reihe|Runde|R|Rd|Rnd)\.?|(?:Reihe|Runde|R|Rd|Rnd)\.? ?
 const lbVon=li=>{const b=li.querySelector(".lb");return b?b.firstChild.textContent.trim():""};
 const mehrere=li=>/^(?:Reihen|Runden)\b/i.test(lbVon(li))||MEHRR.some(re=>re.test(li.dataset.src));
 // Zweifarbiges Patent: „1. Runde (LC)“ und „1. Runde (DC)“ sind zusammen eine Runde, erst die zweite zählt
-const einzeln=li=>{const n=li.nextElementSibling;return EINZ.test(lbVon(li))&&!mehrere(li)&&!(n&&lbVon(n)===lbVon(li))};
+const einzeln=li=>{let n=li.nextElementSibling;while(n&&n.classList.contains("aus"))n=n.nextElementSibling;return EINZ.test(lbVon(li))&&!mehrere(li)&&!(n&&lbVon(n)===lbVon(li)&&n.dataset.gr===li.dataset.gr)};
 function mitZaehlen(li,an){
   if(an&&einzeln(li)){li.dataset.z="1";setC(zc+1)}
   else if(!an&&li.dataset.z){delete li.dataset.z;setC(zc-1)}
@@ -2713,6 +2718,7 @@ function gliedern(units,lang,cr,rg){
     if(K[i]){return}
     if(rg&&inRg(i)){cur=null;K[i]={k:caps(i)||part(i)||HEADZ.test(nn[i])?"head":"ins"};return}
     if(i&&u.length<=50&&/\((?:continued|cont'd|fortsetzung|vervolg|suite)\)/i.test(u)){K[i]={k:"weg"};return}
+    if(begun&&grZeile(u)){cur=null;K[i]={k:"ins"};return}
     const h=ih(i);
     if(h&&(u.length<=40||/^\p{Lu}/u.test(u)&&u.length<=48)){cur=h;cnt=0;anyInfo=true;K[i]={k:"ihead",t:h};return}
     const im=u.match(/^([A-Za-zÀ-ÿß' ]{3,28})\s*(?::|[–-](?=\s))\s*\S/);
@@ -2822,6 +2828,44 @@ const gZahl=t=>parseFloat(t.replace(",","."))+({"¼":.25,"½":.5,"¾":.75}[t.sli
 const gZoll=x=>{const q=gZahl(x[1])/gZahl(x[0]);return Math.abs(q-2.54)<.1||Math.abs(1/q-2.54)<.1};
 const gPasst=(g,n)=>{const e=g.e.find(e=>e.n===n);return e&&!(n===2&&gZoll(g.x))?e:null};
 const GSL=/(?<![\d\/])\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)+(?=\s*(?:cm|nldn?|naalden|stn?|steken|toeren|bollen|rijen|g|sts?|rows?|rnds?|m|rgs?|M|R)\b)/g;
+// ---- Anweisungen nur für bestimmte Größen: „Sizes M and L only: …“ ----
+const GRW="(?:sizes?|tailles?|maten|maat|gr(?:ö|oe)(?:ß|ss)en?)",GRE="[\\p{L}\\d][\\p{L}\\d/+½¼¾]{0,7}(?:-[\\p{L}\\d]{1,3})?",GRT="\\s*(?:,\\s*(?:and|et|en|und)?|&|\\+|(?:and|et|en|und|or|ou|of|oder|to|à|t/m|tot|bis)(?=\\s)|[-–])\\s*",GRL="("+GRE+"(?:"+GRT+"(?:"+GRW+"\\s+)?"+GRE+")*?)";
+const GRN="\\s+(?:only|seulement|uniquement|alleen|nur)",GRF="(?:for|pour|voor|für)\\s+(?:the\\s+|les\\s+|de\\s+|die\\s+)?",GRX="\\d{0,2}X{0,4}[SML]";
+// Vier Schreibweisen: „Size S only:“, „Size S:“, „For size S, …“, „S only:“
+const GRV=["(?:"+GRF+"|(?:only|nur|alleen|uniquement|seulement)\\s+)?"+GRW+"\\s+"+GRL+"(?:"+GRN+")?\\s*:",GRF+GRW+"\\s+"+GRL+"(?:"+GRN+")?\\s*,",GRW+"\\s+"+GRL+GRN+"\\s*(?:[,.–-]|$)","("+GRX+"(?:"+GRT+GRX+")*)"+GRN+"\\s*[:,]"];
+const GRA="(?:"+GRF+")?(?:all sizes|toutes(?: les)? tailles|alle maten|alle größen)\\s*[:,]",GRALLE=new RegExp("^\\s*"+GRA+"\\s*","iu"),GRR=GRV.map((v,i)=>new RegExp("^\\s*"+v+"\\s*",i===3?"u":"iu"));
+const GRTEIL=new RegExp("(?<=[.;!)])\\s+(?="+[GRA,...GRV].map(v=>"(?:"+v+")").join("|").replace(/\((?!\?)/g,"(?:")+")","iu"),GRKL=new RegExp("^([^:(]{1,24}?)\\s*\\(\\s*(?:"+GRF+")?"+GRW+"\\s+"+GRL+"(?:"+GRN+")?\\s*\\)","iu");
+const grZeile=u=>GRALLE.test(u)||GRR.some(re=>re.test(u));
+// Namen in „M and L“ oder „M–XL“ den Größen der Anleitung zuordnen; unklare Namen: null
+function grListe(t,l){
+  const N=l.map((x,i)=>({x:x.replace(/\s(?:cm|Zoll)$/,"").toLowerCase(),i})).sort((a,b)=>b.x.length-a.x.length),A=new Set(),tr=new RegExp("^"+GRT,"iu");
+  let r=t.trim().toLowerCase(),vor=null,von=false;
+  while(r){
+    r=r.replace(new RegExp("^"+GRW+"\\s+","iu"),"");
+    const n=N.find(n=>r.startsWith(n.x)&&!/^[\p{L}\d/]/u.test(r.slice(n.x.length)));if(!n)return null;
+    if(von){if(n.i<vor)return null;for(let q=vor;q<=n.i;q++)A.add(q)}else A.add(n.i);
+    r=r.slice(n.x.length);if(!r)break;
+    const m=tr.exec(r);if(!m)return null;von=/^\s*(?:[-–]|to\b|à|t\/m|tot\b|bis\b)/i.test(m[0]);vor=n.i;r=r.slice(m[0].length);if(!r)return null;
+  }
+  return A.size?[...A].sort((a,b)=>a-b):null}
+// {g: Größen, u: Text ohne die Größenangabe} oder {alle, u} oder null
+function grVon(u,l){
+  let m=GRALLE.exec(u);if(m)return{alle:true,u:u.slice(m[0].length)};
+  const lab=(LABS.test(u)&&/^[^:]{1,40}:\s*/.exec(u)||[""])[0],v=u.slice(lab.length);
+  m=GRKL.exec(u);if(m&&LABS.test(u)){const g=grListe(m[2],l);if(g)return{g,u:m[1]+u.slice(m[0].length)}}
+  for(const re of GRR)if(m=re.exec(v)){const g=grListe(m[1],l);if(g)return{g,u:lab+v.slice(m[0].length)}}
+  return null}
+const grText=g=>{const n=g.map(i=>GW.l[i]);return(n.length>1?n.slice(0,-1).join(", ")+" und ":"")+n[n.length-1]};
+let gT=null;   // Größen, für die die Zeile gilt, die gerade übersetzt wird
+// Überschrift „Nur Größe S:“ ohne Text gilt für die Zeilen darunter, aber nur, wenn ihr Ende klar ist. Danach ausblenden
+function grAus(els){
+  els.forEach((li,a)=>{
+    if(!li.dataset.grb)return;let b=a+1;while(b<els.length&&!els[b].dataset.gr&&!els[b].dataset.gra&&!els[b].dataset.hd)b++;
+    if(b<els.length&&!els[b].dataset.hd)for(let q=a+1;q<b;q++)els[q].dataset.gr=li.dataset.gr;
+    else if(gw){if(!li.dataset.gr.split(",").includes(String(gw.i)))gwO++;delete li.dataset.gr}
+  });
+  if(gw)els.forEach(li=>{if(li.dataset.gr&&(li.dataset.grb||!li.dataset.gr.split(",").includes(String(gw.i)))||li.dataset.gra==="2")li.classList.add("aus")});
+  return els}
 function groessen(units,K,T){
   const ins=units.filter((u,i)=>K[i].k==="ins"),GG=ins.flatMap(gGruppen),halt=n=>GG.filter(g=>gPasst(g,n)).length,sl=n=>ins.flatMap(u=>u.match(GSL)||[]).filter(x=>x.split("/").length===n).length;
   const L=[],kopf=/\b(sizes?|tailles?|maten|maat|gr(?:ö|oe)(?:ß|ss)en?|to fit|width|breite|chest|bust|circumference)\b\s*:?\s*/i;
@@ -2832,13 +2876,17 @@ function groessen(units,K,T){
     const b=u.replace(new RegExp("^.*?"+kopf.source,"i"),""),c=b.replace(/[()[\]]/g,"|").split(/\s*(?:[|:;,]|\s[-–\/]\s)\s*/).map(x=>x.replace(/\.$/,"").trim()).filter(Boolean);
     [c,...(c.length===1?[c[0].split("/"),c[0].split("-")]:[])].forEach(c=>{if(c.length>1&&c.every(x=>x.length<=16&&/^[\p{L}\d][\p{L}\d\-\/ .+½¼¾]*$/u.test(x)))L.push(c)});
   });
-  let b=null;L.forEach(l=>{const h=halt(l.length);if(h&&(!b||h>b.h))b={n:l.length,l,h}});
+  const nurG=ins.flatMap(u=>u.split(GRTEIL)).filter(grZeile);
+  let b=null;L.forEach(l=>{const h=halt(l.length)+nurG.filter(u=>{const x=grVon(u,l);return x&&x.g}).length;if(h&&(!b||h>b.h))b={n:l.length,l,h}});
   if(!b)L.forEach(l=>{const h=sl(l.length);if(!b&&h>1&&!GG.length)b={n:l.length,l,h,sl:true}});
   // Keine Größenangabe gefunden: erst ab drei Größen und drei gleichen Stellen
   if(!b)for(const g of GG){const n=g.x.length,h=halt(n);if(n>2&&h>2&&(!b||h>b.h))b={n,l:g.x.map((_,i)=>`${i+1}. Größe${i?i===n-1?" (letzte)":"":" (erste)"}`),h}}
   return b&&{...b,k:b.n+"|"+b.l.join("|")}}
 function gKurz(s){
-  if(!gw||!GW)return s;const{n,sl}=GW,i=gw.i;
+  if(!gw||!GW)return s;let{n,sl}=GW,i=gw.i;
+  if(gT){   // „Sizes M and L only: k4 (6)“: hier stehen nur zwei Zahlen
+    if(!gT.includes(i))return s;
+    if(gT.length>1&&gT.length<n&&gGruppen(s).some(g=>gPasst(g,gT.length))){n=gT.length;i=gT.indexOf(i)}}
   if(sl)return s.replace(GSL,x=>{const t=x.split("/");return t.length===n?t[i]:x});
   // „1 fs 5 m. et 3 fs 4 m. [1 fs 6 m. et 3 fs 5 m.]“: gleicher Wortlaut, nur andere Zahlen
   if(n===2)s=s.replace(/\s*[([]([^()[\]]*\p{L}[^()[\]]*)[)\]]/gu,(x,t,p,g)=>{
@@ -2860,7 +2908,7 @@ function build(units,lang,cr,used,rg){
   const add=(t,h)=>(info[t]=info[t]||[]).push(h);
   const NONROW=/^(?:cast on|bind off|cast off|fasten off|weave in|break yarn|cut yarn|block|finish|monter|rabattre|arr[êe]ter|rentrer|couper|opzetten|opz|zet \d+|afkanten|afk|kant|draad afknippen|knip|hecht|afhechten|draden|werk af|afwerken|naai|spannen|stomen|vul|co|bo|fo)\b/i;
   const anyLab=units.some((u,i)=>kinds[i]==="ins"&&(LABS.test(u)||chunks(u).length>1));
-  const cand=units.map((u,i)=>kinds[i]==="ins"&&!NONROW.test(u));
+  const cand=units.map((u,i)=>kinds[i]==="ins"&&!NONROW.test(u)&&!grZeile(u));
   // Fehlende Nummern nur ergänzen, wenn wirklich jede Zeile eine Reihe ist
   const auto=lang!=="de"&&!anyLab&&!K.some(x=>x.alt)&&cand.filter(Boolean).length>=2&&units.every((u,i)=>!cand[i]||(u.length<=130&&!/\b\d+(?:[.,]\d+)?\s?cm\b|["”]|\buntil\b|\bmeasures\b|jusqu'à \d+ cm/i.test(u)&&!/^(?:with|using|work|change|place|when|make|sew|pin|mark|join)\b/i.test(u)))&&!kinds.includes("head");
   const rd=/(\brnds?\b|\brounds?\b|magic (?:ring|loop|circle)|in (?:the )?ring|to join|\baround\b|\btours?\b|anneau magique|cercle magique|fermer en rond|\bronden?\b|\btoeren?\b|magische ring|toverring|in de ring|sluit|kring|spiraal)/i.test(units.join(" "));
@@ -2873,6 +2921,20 @@ function build(units,lang,cr,used,rg){
     if(k==="desc"){if(!(i===0&&titelVon(units)))add("Beschreibung",`<li>${esc(ohneP(u))}</li>`);return}
     if(k==="head"){kopf(u);return}
     if(k!=="ins"){els.push(plain(u));return}
+    const G=GW&&u.split(GRTEIL).map(t=>({t,g:grVon(t,GW.l)}));
+    if(G&&G.some(x=>x.g)){G.forEach(({t,g},q)=>{
+      const ab=els.length;
+      if(g&&!g.u.trim()){const li=plain(g.alle?"Alle Größen":"Nur Größe "+grText(g.g),true);if(g.alle)li.dataset.gra="2";else{li.dataset.gr=g.g.join();li.dataset.grb="1"}els.push(li);return}
+      gT=g&&g.g||null;const v=g?g.u:t;
+      if(isLab(v,lang)||v.length<=150)zeile(v);else satz(v).forEach(zeile);
+      gT=null;if(!g)return;
+      // Mehrere Sätze ohne klares Ende: lieber stehen lassen als etwas verstecken
+      const weit=!g.alle&&q===G.length-1&&satz(v).length>2;if(weit&&gw&&!g.g.includes(gw.i))gwO++;
+      els.slice(ab).forEach((li,z)=>{
+        li.dataset.src=(t.slice(0,60)+" | "+li.dataset.src).slice(0,240);
+        if(g.alle){li.dataset.gra="1";return}
+        if(!weit)li.dataset.gr=g.g.join();
+        if(!z&&(!gw||weit))li.querySelector(".st").insertAdjacentHTML("afterbegin",`<b class="gz">Nur Größe ${esc(grText(g.g))}:</b> `)})});return}
     if(/^\((?:multiple|\p{L}+ of \d)/u.test(u)){const li=plain(u);li.firstChild.innerHTML=tr(u,lang,used,cr);els.push(li);return}
     if(auto&&cand[i]){n++;zeile((rd?"Rnd ":"Row ")+n+": "+u);return}
     chunks(u).forEach(c=>{
@@ -2881,7 +2943,7 @@ function build(units,lang,cr,used,rg){
       if(isLab(c,lang)||c.length<=150)zeile(c);else satz(c).forEach(zeile);
     });
   });
-  return{els:doppelt(els),info,unc,K};
+  return{els:doppelt(grAus(els)),info,unc,K};
 }
 // ---- Teile, die mehrmals gestrickt werden, stehen so oft da, wie die Anleitung es sagt ----
 const ZWORT={two:2,deux:2,twee:2,zwei:2,three:3,trois:3,drie:3,drei:3,four:4,quatre:4,vier:4},ZN="([2-4]|"+Object.keys(ZWORT).join("|")+")",TUW="(?:make|knit|work|crochet|brei|haak|maak|en faire|faire|tricoter|tric\\.?|crocheter|stricken|häkeln)";
@@ -3035,10 +3097,11 @@ let zx=[];
 let zc=0,cur=null,loading=false,noSave=false,ranT="",lastCr="k",pend=null,afterSp=null;
 const readW=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
 const rowsNow=()=>[...$("out").children].filter(li=>li.dataset.src!==undefined);
+const sicht=()=>rowsNow().filter(li=>!li.classList.contains("aus"));   // ohne Zeilen für andere Größen
 const tick=(li,z)=>{li.classList.add("done");li.firstChild.checked=true;if(z===true)li.dataset.z="1"};   // z: Haken hat den Zähler weitergezählt
 function workState(){
   const L=rowsNow(),t=$("in").value;
-  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?(li.dataset.z?[i,li.dataset.src,1]:[i,li.dataset.src]):0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,gw:gw||undefined,zx:zx.length?zx:undefined,at:Date.now()};
+  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:sicht().length,f:sicht().filter(li=>li.classList.contains("done")).length,k:L.map((li,i)=>li.classList.contains("done")?(li.dataset.z?[i,li.dataset.src,1]:[i,li.dataset.src]):0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,gw:gw||undefined,zx:zx.length?zx:undefined,at:Date.now()};
 }
 function save(){
   if(loading||noSave)return;
@@ -3160,11 +3223,11 @@ $("in").addEventListener("paste",e=>{
   if(cur||!t||!v.trim()||EXS.includes(v)||x.selectionStart>0||x.selectionEnd<v.length)return;
   e.preventDefault();neu(()=>{fresh(null);$("in").value=t;run()});
 });
-function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur");$("cv-h").textContent=f&&mehrere(f)?"Diese Zeile umfasst mehrere Reihen. Zähle hier selbst mit +.":"";strick()}
+function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain")&&!li.classList.contains("aus"));if(f)f.classList.add("cur");$("cv-h").textContent=f&&mehrere(f)?"Diese Zeile umfasst mehrere Reihen. Zähle hier selbst mit +.":"";strick()}
 function zeigCur(){const c=$("out").querySelector("li.cur");if(c)c.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 // Fortschritt als wachsendes Gestrick: bis 14 Zeilen entspricht jede Maschenreihe einem Haken, darüber anteilig
 function strick(){
-  const L=rowsNow(),n=L.length,f=L.filter(x=>x.classList.contains("done")).length;
+  const L=sicht(),n=L.length,f=L.filter(x=>x.classList.contains("done")).length;
   $("alles").classList.toggle("hide",!n||f<n);$("gst").classList.toggle("hide",!n);if(!n)return;
   const R=Math.min(n,14),d=f===n?R:f?Math.max(1,Math.floor(f/n*R)):0,H=R*12+18,y0=H-6-d*12-5,k=lastCr==="k";let s="";
   for(let r=0;r<R;r++){const y=H-6-(r+1)*12,c=r<d?(r===d-1?"#a63a63":"#d983a1"):"#e4dbe8";
@@ -4272,7 +4335,7 @@ function projCard(x){
     (x.apt||x.apd||x.apl)?`Anleitung: ${esc(x.apt||"")}${x.apd?" von "+esc(x.apd):""}${/^https?:\/\//i.test(x.apl||"")?` · <a href="${esc(x.apl)}" target="_blank" rel="noopener">Link öffnen</a>`:x.apl?" · "+esc(x.apl):""}`:""
   ].filter(Boolean);
   return`<details class="pc" data-id="${esc(x.id)}"${popen.has(x.id)?" open":""}><summary><span class="pc-t">${esc(x.title)}${x.mock?' <small style="color:var(--mut);font-weight:400">(Beispiel)</small>':""}</span><span class="sb sb-${SCLS[x.status]||"idee"}">${esc(x.status)}</span><span class="pc-m">${[esc(x.art||""),x.person?"für "+esc(personName(x.person)||"?"):"",x.cx?"🧶".repeat(x.cx):"",od?"⏰ "+fd(x.due):""].filter(Boolean).join(" · ")}</span></summary><div class="pc-b">`
-  +`<div class="row" style="margin:0 0 12px"><button type="button"${hasW?"":' class="ghost"'} data-a="work" data-id="${esc(x.id)}">${hasW?goLabel(x):"Anleitung einfügen"}</button>${hasW?`<span class="hint">${(w.k||[]).length} von ${w.n||0} Reihen abgehakt · Zähler: ${w.c||0}</span>`:""}</div>`
+  +`<div class="row" style="margin:0 0 12px"><button type="button"${hasW?"":' class="ghost"'} data-a="work" data-id="${esc(x.id)}">${hasW?goLabel(x):"Anleitung einfügen"}</button>${hasW?`<span class="hint">${w.f??(w.k||[]).length} von ${w.n||0} Reihen abgehakt · Zähler: ${w.c||0}</span>`:""}</div>`
   +(tiles.length?`<div class="ov">${tiles.map(t=>`<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join("")}</div>`:'<p class="hint" style="margin:0 0 10px">Noch keine Angaben zu Lauflänge, Garnmenge, Dauer oder Komplexität.</p>')
   +(nd.length?`<h4 class="gh3">Benötigte Nadeln: ${have} von ${nd.length} vorhanden</h4>`+nd.map(z=>`<div class="ndc ${z.c.ok?"ok":"warn"}">${z.c.ok?"✓":"⚠"} <b>${esc(ndLabel(z.n))}</b>: ${esc(z.c.txt)}</div>`).join(""):"")
   +(info.length?`<p class="pinfo">${info.join(" · ")}</p>`:"")+((x.masche&&x.masche.length)?tagChips(x.masche):"")
