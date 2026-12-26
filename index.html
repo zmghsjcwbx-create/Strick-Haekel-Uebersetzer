@@ -33,7 +33,8 @@ main{max-width:1112px;margin:0 auto;padding:16px 24px 8px}
 body[data-tab=u] main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto auto 1fr;gap:0 24px;align-items:start}
 body[data-tab=u] main>section{grid-column:1}
 #pbS{grid-row:1}#outS{grid-row:2}#inS{grid-row:3}#szS{grid-row:4}   /* feste Plätze, auch wenn etwas ausgeblendet ist */
-#szS .grid{grid-template-columns:1fr 1fr}
+#szS .grid{grid-template-columns:1fr 1fr}#szS .g3{grid-template-columns:1fr 1fr 1fr}
+.ergf{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:16px}.ergf h3{margin:0 0 4px;font:800 1.0625rem/1.3 Nunito,system-ui,sans-serif;color:var(--plum)}.ergf p{margin:6px 0 0;font-size:1.125rem;line-height:1.45}
 section{background:#fff;border-radius:18px;padding:6px 22px;margin:0 0 14px;min-width:0}
 h2{font:800 1.125rem/1.3 Nunito,system-ui,sans-serif;margin:0;color:var(--plum);display:flex;align-items:center;position:relative}
 section>details>summary{position:relative;list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:50px}
@@ -171,7 +172,13 @@ select.offen{border-color:var(--acc);border-width:2px}
 #cv-cm:empty::before{content:"\00a0"}
 .tasten{display:grid;grid-template-columns:76px 1fr;gap:10px}
 .tasten button{height:92px;padding:0;border-radius:16px;font-size:2.6rem;line-height:1;user-select:none;-webkit-user-select:none}
-#cz{margin-top:6px}
+.zr{display:flex;justify-content:center;margin-top:6px}.zr button{padding:8px 9px;white-space:nowrap}
+.zx{display:grid;grid-template-columns:minmax(0,1fr) 48px 42px 48px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.zx>.still{padding:8px 0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zx>.ghost{padding:0;font-size:1.5rem;line-height:1}.zx>b{font-size:1.375rem;font-variant-numeric:lining-nums tabular-nums;color:var(--plum)}
+.zxe{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;padding-top:6px}
+#zxL:not(:empty){margin-bottom:-8px}
+#cntS.mehrz .tasten button{height:68px}#cntS.mehrz #cv{font-size:4.5rem}
 .gestrick{border-top:1px solid var(--line);margin:8px -18px 0;padding:14px 18px 0}
 .gestrick svg{display:block;width:100%;height:auto}
 .gestrick p{margin:10px 0 0;font-weight:700}
@@ -389,7 +396,9 @@ footer b{color:var(--acc)}
   <span id="cv" role="status">0</span>
   <p id="cv-cm"></p>
   <div class="tasten"><button class="ghost" id="cm" aria-label="Eine Reihe zurück">−</button><button id="cplus" aria-label="Eine Reihe weiter">+</button></div>
-  <button class="still" id="cz">Auf 0 setzen</button>
+  <p class="hint" id="cv-h"></p>
+  <div class="zr"><button class="still" id="cz">Auf 0 setzen</button><button class="still" id="zx-n">Weiterer Zähler</button></div>
+  <div id="zxL"></div>
   <div class="gestrick hide" id="gst"><div id="gst-b"></div><p id="gst-t"></p></div>
 </section>
 
@@ -456,33 +465,25 @@ footer b{color:var(--acc)}
 
 <section class="noprint" id="szS">
   <h2>Maschenprobe umrechnen</h2>
-  <p class="hint lead" style="margin-top:0">Trage ein, was du weißt. Die Seite rechnet den Rest aus, in beide Richtungen.</p>
-  <h3 class="gh2">1. Maschenproben (Maschen und Reihen auf 10 cm)</h3>
+  <h3 class="gh2">1. Maschenproben auf 10 cm</h3>
   <div class="grid">
-    <div><label for="gm">Anleitung: Maschen</label><input id="gm" type="number" min="1" step="any" inputmode="decimal"></div>
-    <div><label for="gr">Anleitung: Reihen</label><input id="gr" type="number" min="1" step="any" inputmode="decimal"></div>
-    <div><label for="mm">Meine Probe: Maschen</label><input id="mm" type="number" min="1" step="any" inputmode="decimal"></div>
-    <div><label for="mr">Meine Probe: Reihen</label><input id="mr" type="number" min="1" step="any" inputmode="decimal"></div>
+    <div><label for="gm">Anleitung: Maschen</label><input id="gm" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="gr">Anleitung: Reihen</label><input id="gr" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="mm">Meine Probe: Maschen</label><input id="mm" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="mr">Meine Probe: Reihen</label><input id="mr" type="text" autocomplete="off" inputmode="decimal"></div>
   </div>
-  <h3 class="gh2">2. Zentimeter und Maschen</h3>
-  <div class="row" style="margin-top:0"><label for="c-basis" style="margin:0">Rechnen mit</label><select id="c-basis"><option value="own">meiner Maschenprobe</option><option value="guide">der Maschenprobe der Anleitung</option></select></div>
-  <div class="grid" style="margin-top:10px">
-    <div><label for="c-w">Breite in cm</label><input id="c-w" type="number" min="0" step="any" inputmode="decimal"></div>
-    <div><label for="c-m">Maschen</label><input id="c-m" type="number" min="0" step="1" inputmode="numeric"></div>
-    <div><label for="c-h">Höhe in cm</label><input id="c-h" type="number" min="0" step="any" inputmode="decimal"></div>
-    <div><label for="c-r">Reihen</label><input id="c-r" type="number" min="0" step="1" inputmode="numeric"></div>
+  <h3 class="gh2">2. Umrechnen</h3>
+  <p class="hint" style="margin:0 0 8px">Fülle in jeder Zeile nur ein Feld aus, egal welches.</p>
+  <div class="grid g3">
+    <div><label for="c-w">Breite in cm</label><input id="c-w" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="nm">Maschen der Anleitung</label><input id="nm" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="nm2">Meine Maschen</label><input id="nm2" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="c-h">Höhe in cm</label><input id="c-h" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="nr">Reihen der Anleitung</label><input id="nr" type="text" autocomplete="off" inputmode="decimal"></div>
+    <div><label for="nr2">Meine Reihen</label><input id="nr2" type="text" autocomplete="off" inputmode="decimal"></div>
   </div>
-  <p class="hint" id="c-msg"></p>
-  <h3 class="gh2">3. Zahlen der Anleitung und meine Zahlen</h3>
-  <div class="grid">
-    <div><label for="nm">Maschen laut Anleitung</label><input id="nm" type="number" min="0" inputmode="numeric"></div>
-    <div><label for="nm2">Meine Maschen</label><input id="nm2" type="number" min="0" inputmode="numeric"></div>
-    <div><label for="nr">Reihen laut Anleitung</label><input id="nr" type="number" min="0" inputmode="numeric"></div>
-    <div><label for="nr2">Meine Reihen</label><input id="nr2" type="number" min="0" inputmode="numeric"></div>
-  </div>
-  <div class="res" id="sz" style="font-size:1rem"></div>
-  <div class="row"><button type="button" class="ghost" id="sz-clear">Felder leeren</button></div>
-  <p class="hint">Fülle von jedem Paar nur das Feld aus, das du kennst. Das andere wird berechnet. Deine Maschenprobe bleibt gespeichert. Bei Mustersätzen bitte auf den Rapport runden.</p>
+  <div class="ergf"><h3>Ergebnis</h3><div id="sz" role="status"></div></div>
+  <div class="row"><button type="button" class="ghost" id="sz-clear">Umrechnung leeren</button></div>
 </section>
 <section class="noprint" id="pjS">
   <h2>Meine Projekte</h2>
@@ -649,9 +650,11 @@ footer b{color:var(--acc)}
     <details><summary>Was passiert mit Wörtern, die die Seite nicht kennt?</summary>
       <p>Die Seite sammelt solche Wörter anonym, damit das Wörterbuch wächst. Gesendet werden nur das Wort und ein kurzes Stück Text drumherum, ohne Namen, Fotos oder die ganze Anleitung. Jedes Wort wird nur einmal gemeldet. Wenn du das nicht möchtest, nimm unter dem Wörterbuch den Haken bei „Wörter … anonym melden“ heraus.</p></details>
     <details><summary>Wofür ist der Reihenzähler?</summary>
-      <p>Mit + und − zählst du Reihen oder Runden mit, zum Beispiel bei langen Mustern. Der Stand bleibt gespeichert.</p></details>
+      <p>Hakst du eine einzelne Reihe oder Runde ab, zählt er von selbst eins weiter. Nimmst du den Haken weg, geht er wieder eins zurück. Steht in einer Zeile etwas für mehrere Reihen, zum Beispiel „Reihen 5–20“ oder „bis 35 cm“, zählst du selbst mit + und hakst die Zeile am Ende ab. Mit „Weiterer Zähler“ kommen bis zu zwei kleine Zähler dazu, zum Beispiel für den Mustersatz. Tippe auf den Namen, um ihn zu ändern oder den Zähler zu entfernen. Alles bleibt gespeichert.</p></details>
+    <details><summary>Was ist mit Teilen, die ich zweimal stricke?</summary>
+      <p>Steht in der Anleitung zum Beispiel „Sleeves (make 2)“ oder „zweite Socke genauso“, zeigt die Seite die Schritte zweimal: „Ärmel, 1. von 2“ und „Ärmel, 2. von 2“. So hakst du jedes Teil für sich ab.</p></details>
     <details><summary>Wie funktioniert „Maschenprobe umrechnen“?</summary>
-      <p><b>1.</b> Trage die Maschen und Reihen auf 10 cm ein: die Maschenprobe der Anleitung und deine eigene. <b>2.</b> Unter „Zentimeter und Maschen“ rechnest du in beide Richtungen: Gib eine Breite in cm ein und du siehst die Maschen, oder gib Maschen ein und du siehst die Breite. Mit Höhe und Reihen geht es genauso. Du kannst wählen, ob mit deiner Maschenprobe oder mit der der Anleitung gerechnet wird. <b>3.</b> Unter „Zahlen der Anleitung und meine Zahlen“ gibst du eine Zahl der Anleitung ein und siehst deine, oder umgekehrt. Fülle jeweils nur das Feld aus, das du kennst. Deine Maschenprobe bleibt gespeichert, und der Zähler zeigt dir die Höhe in cm. Bei Mustersätzen runde bitte auf den nächsten Rapport.</p></details>
+      <p><b>1.</b> Trage die Maschen und Reihen auf 10 cm ein: die Maschenprobe der Anleitung und deine eigene. <b>2.</b> Fülle darunter in jeder Zeile ein Feld aus: Zentimeter, Zahl der Anleitung oder deine Zahl. Die anderen Felder werden berechnet, das Ergebnis steht unten im Feld „Ergebnis“. Deine Maschenprobe bleibt gespeichert. Bei Mustersätzen runde bitte auf den nächsten ganzen Mustersatz.</p></details>
     <details><summary>Nadelstärken umrechnen</summary>
       <p>Wähle deine Nadelstärke in Millimeter, US oder UK. Die Seite zeigt dir die passenden Werte in den anderen Systemen. Die Tabelle gilt für Stricknadeln.</p></details>
     <details><summary>Leeren, Rückgängig, Haken zurücksetzen, Drucken</summary>
@@ -711,6 +714,7 @@ footer b{color:var(--acc)}
 
 <script>
 const CHANGES=[
+["5.21","26.12.2026","„Maschenprobe umrechnen“ hat jetzt ein festes Ergebnisfeld und vergleicht deine Probe mit der Anleitung. Ein Haken an einer einzelnen Reihe zählt den Reihenzähler gleich mit. Auf Wunsch gibt es bis zu zwei weitere Zähler, zum Beispiel für den Mustersatz. Teile, die laut Anleitung doppelt gestrickt werden, stehen zweimal da und lassen sich einzeln abhaken."],
 ["5.20","25.12.2026","Neu: „Deine Größe“. Hat eine Anleitung mehrere Größen, zum Beispiel „80 (84: 88: 92)“, wählst du deine einmal aus. Danach stehen in der Anleitung nur noch deine Zahlen. Die Wahl bleibt beim Projekt gespeichert, „Alle zeigen“ holt die anderen Größen zurück."],
 ["5.19","25.12.2026","Falsche und fehlende Übersetzungen behoben, gefunden mit vollständigen Heftseiten. Zum Beispiel: „do not fasten off“ heißt jetzt „den Faden nicht abschneiden“, französisch „côté“ ist die Seite und nicht mehr das Rippenmuster, niederländisch „meerder“ wird mit „zunehmen“ übersetzt. Reihen bekommen keine erfundenen Nummern mehr, wenn die Seite gar keine Anleitung enthält."],
 ["5.18","25.12.2026","Bessere Übersetzung, vor allem beim Häkeln: Lm-Bögen, Fächer, Kanten und Nähte lesen sich flüssiger, Kommazahlen stehen mit Komma. Tabellen in PDF-Dateien bleiben ganz, auch wenn sie über mehrere Textspalten reichen. Beim Einlesen von Fotos und PDF-Dateien gehen Zeilen mit vielen Zahlen, zum Beispiel Anschlag oder Größen, nicht mehr verloren."],
@@ -1450,7 +1454,7 @@ const N19=[
 ["pour l'épaule","für die Schulter","pour l'épaule","","fr"],["pour l'arrondi","für die Rundung","pour l'arrondi","Armkugel","fr"],["pour l'encolure","für den Halsausschnitt","pour l'encolure","","fr"],["pour l'ouverture du pouce","für die Daumenöffnung","pour l'ouverture du pouce","","fr"],["pour les dim\\.?","für die Abnahmen","pour les dim.","Abnahmen","fr"],
 ["en augm\\.?","dabei zunehmen","en augm.","en augmentant: dabei zunehmen","fr"],["en tric\\.?","dabei stricken:","en tric.","en tricotant","fr","k"],["altern\\.? ts les (\\d+) et (\\d+) rgs",m=>`abwechselnd in jeder ${m[1]}. und ${m[2]}. R`,"altern. ts les 2 et 4 rgs","Abwechselnd","fr"],["\\(faire 1 s\\. dble\\)","(dabei 1 doppelten Überzug arbeiten)","faire 1 s. dble","Surjet double","fr","k"],["faire 1 s\\. dble","dabei 1 doppelten Überzug arbeiten","faire 1 s. dble","Surjet double","fr","k"],
 ["rab\\.? les (\\d+) m\\.? rest\\.?",m=>`die restlichen ${m[1]} M abketten`,"rab. les n m. rest.","Restliche Maschen","fr","k"],["rab\\.? la m\\.? du milieu","die mittlere M abketten","rab. la m. du milieu","Mittlere Masche","fr","k"],["rab\\.? ces (\\d+) m\\.? en les tric\\.? à l'env\\.?",m=>`diese ${m[1]} M links abketten`,"rab. ces n m.","Links abketten","fr","k"],["les (\\d+) (dern|prem)\\.? m\\.? de la (\\d+)(?:e|re|ere) aig\\.?",m=>`die ${DOR[m[2].toLowerCase()]} ${m[1]} M der ${m[3]}. Nadel`,"les 4 dern. m. de la 4e aig.","","fr","k"],["term(?:iner|\\.)? le tour","die Runde beenden","term. le tour","","fr"],["au tour suiv\\.?","in der folgenden Runde","au tour suiv.","","fr"],["cont\\.? en jersey en rond sur les m\\.? rest\\.?","über die restlichen M glatt rechts in Runden weiterstricken","cont. en jersey en rond","","fr","k"],
-["commencer comme la manche droite","wie den rechten Ärmel beginnen","commencer comme la manche droite","","fr"],["fermer le haut de la manche gauche","den oberen Rand des linken Ärmels schließen","fermer le haut de la manche","","fr"],["fermer la manche (droite|gauche)",m=>`den ${m[1].toLowerCase()==="droite"?"rechten":"linken"} Ärmel schließen`,"fermer la manche","Ärmelnaht schließen","fr"],["du haut de la manche","vom oberen Rand des Ärmels","du haut de la manche","","fr"],["la partie droite","den geraden Teil","la partie droite","droite: gerade oder rechts, hier der gerade Teil","fr"],
+["commencer comme la manche droite","wie den rechten Ärmel beginnen","commencer comme la manche droite","","fr"],["fermer le haut de la manche gauche","den oberen Rand des linken Ärmels schließen","fermer le haut de la manche","","fr"],["fermer la manche (droite|gauche)",m=>`den ${m[1].toLowerCase()==="droite"?"rechten":"linken"} Ärmel schließen`,"fermer la manche","Ärmelnaht schließen","fr"],["du haut de la manche","vom oberen Rand des Ärmels","du haut de la manche","","fr"],["la partie droite","den rechten Teil","la partie droite","Rechter Teil","fr"],
 // Niederländisch
 ["meerder(?:en)?","zunehmen","meerder","Zunehmen","nl"],["voor de mouwvorming","für die Ärmelform","voor de mouwvorming","Ärmelform","nl"],["zet vervolgens","schlage dann an:","zet vervolgens","Neue Maschen anschlagen","nl","k"],["(\\d+) nieuwe stn op",m=>`${m[1]} neue M`,"n nieuwe stn op","Neu angeschlagene Maschen","nl","k"],["nog","noch","nog","Noch","nl"],["(\\d+) x (\\d+) st(?:n)? af",m=>`${m[1]}-mal ${m[2]} M`,"1 x 1 st af","Abnehmen","nl","k"],["alle stn losjes af(?: in patroon)?",m=>/patroon/i.test(m[0])?"alle M locker im Muster":"alle M locker","alle stn losjes af","Locker abketten","nl","k"],["kant vervolgens alle stn losjes af in patroon","dann alle M locker im Muster abketten","kant vervolgens alle stn af","Abketten","nl","k"],["kant vervolgens alle stn (?:losjes )?af","dann alle M locker abketten","kant vervolgens alle stn af","Abketten","nl","k"],
 ["zorg er daarbij voor dat de middelste steek in de punt van de v-hals van het voor- en rugpand recht wordt gebreid","dabei die mittlere M in der Spitze des V-Ausschnitts an Vorder- und Rückenteil immer rechts stricken","middelste steek recht","Mittelmasche","nl","k"],["\\(ook in de afkanttoer\\)","(auch in der Abkettrunde)","ook in de afkanttoer","","nl"],["middenvoor en middenachter","vorn und hinten in der Mitte","middenvoor en middenachter","","nl"],["in de punt van de v-hals","in der Spitze des V-Ausschnitts","in de punt van de V-hals","","nl"],["als volgt","wie folgt","als volgt","Wie folgt","nl"],["brei tot (\\d+) st(?:n)? voor de middelste st",m=>`stricken bis ${m[1]} M vor der mittleren M`,"brei tot 1 st voor de middelste st","","nl","k"],["centrale dubbele mindering","doppelte Abnahme mit Mittelmasche","centrale dubbele mindering","Zwei Maschen abnehmen, die mittlere liegt oben","nl","k"],["(\\d+) stn samen r afhalen",m=>`${m[1]} M zusammen rechts abheben`,"2 stn samen r afhalen","Zusammen abheben","nl","k"],["de afgehaalde stn overhalen","die abgehobenen M überziehen","de afgehaalde stn overhalen","Überziehen","nl","k"],
@@ -2595,9 +2599,25 @@ function row(line,lang,used,cr){
   if(!lb)li.className="nolb";
   li.dataset.src=line.slice(0,240);
   li.innerHTML=`<input type="checkbox" aria-label="erledigt">${lb?`<span class="lb">${lb}</span>`:""}<span class="st">${tr(rest.trim(),lang,used,cr)}</span>`;
-  li.firstChild.onchange=e=>{li.classList.toggle("done",e.target.checked);updCur();save();if(e.target.checked){working();zeigCur()}};
+  return haken(li);
+}
+function haken(li){
+  li.firstChild.onchange=e=>{const an=e.target.checked;li.classList.toggle("done",an);mitZaehlen(li,an);updCur();save();if(an){working();zeigCur()}};
   li.onclick=e=>{if(e.target!==li.firstChild&&!e.target.closest(".df")&&String(getSelection())==="")li.firstChild.click()};
   return li;
+}
+// Eine einzelne Reihe zählt beim Abhaken mit. Zeilen für mehrere Reihen („Reihen 5–20“, „bis 35 cm“) zählt man selbst
+const RW="rows|rnds|rounds|rangs|rgs|tours|naalden|rijen|toeren|reihen|runden",RE1="row|rnd|round|rang|rg|tour|naald|nld|rij|toer|reihe|runde",WDH="(?:rep(?:eat)?|r[ée]p(?:[ée]ter|[ée]tez)?|herhaal|herh|wiederhole?n?|wdh)";
+const MEHRR=[new RegExp("\\b"+WDH+"\\b[^;]{0,40}\\b(?:"+RW+")\\b","i"),new RegExp("\\b"+WDH+"\\b[^;]{0,30}\\b(?:"+RE1+")\\b[^;]{0,40}(?:\\b(?:until|times|twice|fois|jusqu|tot|bis|keer|mal)\\b|\\d ?x\\b)","i"),
+  /(?:^|\s)(?:until|for|measures?|jusqu\S*|pendant|sur|tot|bis|gedurende)\s[^;]{0,60}\d\s?(?:cm\b|in(?:ch(?:es)?)?\b|["”″])/i,new RegExp("\\b(?:and|et|en|und)\\s+(?:all|every|each|tous|toutes|alle|jede)\\b[^:;]{0,30}\\b(?:"+RW+"|"+RE1+")\\b","i")];
+const EINZ=/^(?:\d+\. ?(?:Reihe|Runde|R|Rd|Rnd)\.?|(?:Reihe|Runde|R|Rd|Rnd)\.? ?\d+\.?|(?:Nächste|Letzte) (?:\d+\. )?(?:Reihe|Runde))\s*(?:\(.*\))?$/i;
+const lbVon=li=>{const b=li.querySelector(".lb");return b?b.firstChild.textContent.trim():""};
+const mehrere=li=>/^(?:Reihen|Runden)\b/i.test(lbVon(li))||MEHRR.some(re=>re.test(li.dataset.src));
+// Zweifarbiges Patent: „1. Runde (LC)“ und „1. Runde (DC)“ sind zusammen eine Runde, erst die zweite zählt
+const einzeln=li=>{const n=li.nextElementSibling;return EINZ.test(lbVon(li))&&!mehrere(li)&&!(n&&lbVon(n)===lbVon(li))};
+function mitZaehlen(li,an){
+  if(an&&einzeln(li)){li.dataset.z="1";setC(zc+1)}
+  else if(!an&&li.dataset.z){delete li.dataset.z;setC(zc-1)}
 }
 
 const LABS=/^\s*(?:rows?|rnds?|rounds?|rangs?|rg|tours?|rij(?:en)?|naald(?:en)?|nld|ronden?|toer(?:en)?)\.?\s*\d/i;
@@ -2844,7 +2864,7 @@ function build(units,lang,cr,used,rg){
   // Fehlende Nummern nur ergänzen, wenn wirklich jede Zeile eine Reihe ist
   const auto=lang!=="de"&&!anyLab&&!K.some(x=>x.alt)&&cand.filter(Boolean).length>=2&&units.every((u,i)=>!cand[i]||(u.length<=130&&!/\b\d+(?:[.,]\d+)?\s?cm\b|["”]|\buntil\b|\bmeasures\b|jusqu'à \d+ cm/i.test(u)&&!/^(?:with|using|work|change|place|when|make|sew|pin|mark|join)\b/i.test(u)))&&!kinds.includes("head");
   const rd=/(\brnds?\b|\brounds?\b|magic (?:ring|loop|circle)|in (?:the )?ring|to join|\baround\b|\btours?\b|anneau magique|cercle magique|fermer en rond|\bronden?\b|\btoeren?\b|magische ring|toverring|in de ring|sluit|kring|spiraal)/i.test(units.join(" "));
-  let n=0;const zeile=u=>els.push(row(u,lang,used,cr)),kopf=u=>els.push(plain(hdTxt(u,lang,cr),true));
+  let n=0;const zeile=u=>els.push(row(u,lang,used,cr)),kopf=u=>{const li=plain(hdTxt(u,lang,cr),true);li.dataset.hd=u;els.push(li)};
   units.forEach((u,i)=>{
     const x=K[i],k=x.k;
     if(k==="ihead"||k==="weg")return;
@@ -2861,7 +2881,45 @@ function build(units,lang,cr,used,rg){
       if(isLab(c,lang)||c.length<=150)zeile(c);else satz(c).forEach(zeile);
     });
   });
-  return{els,info,unc,K};
+  return{els:doppelt(els),info,unc,K};
+}
+// ---- Teile, die mehrmals gestrickt werden, stehen so oft da, wie die Anleitung es sagt ----
+const ZWORT={two:2,deux:2,twee:2,zwei:2,three:3,trois:3,drie:3,drei:3,four:4,quatre:4,vier:4},ZN="([2-4]|"+Object.keys(ZWORT).join("|")+")",TUW="(?:make|knit|work|crochet|brei|haak|maak|en faire|faire|tricoter|tric\\.?|crocheter|stricken|häkeln)";
+const MALK=[new RegExp("\\((?:"+TUW+"\\s*|[x×]\\s*)?"+ZN+"\\s*(?:[x×]|-?\\s?mal|fois|keer|times)?(?:\\s*(?:alike|the same|gleich|identiques?|pareil\\S*|stricken|häkeln|arbeiten|breien|haken|maken|pieces?|stück|stuks))?\\)","i"),new RegExp("[,:–-]\\s*"+TUW+"\\s+"+ZN+"\\.?$","i")];
+const MALZ=[new RegExp("^"+TUW+"\\s+"+ZN+"(?:\\s+(?:alike|the same|of these|pieces?|sleeves?|identiques?|pareil\\S*|gelijke?|stuks|mouwen|manches))*\\.?$","i"),new RegExp("^"+ZN+"\\s?(?:[x×]|-?mal)\\s*(?:stricken|häkeln|arbeiten|anfertigen|breien|haken)?\\.?$","i")];
+const zahlW=x=>+x||ZWORT[x.toLowerCase()]||1,malVon=(u,L)=>{for(const re of L){const m=re.exec(u);if(m)return zahlW(m[1])}return 1};
+const TEILW="sleeves?|manches?|mouw(?:en)?|ärmel",GANZW="socks?|mittens?|mitts?|gloves?|slippers?|booties?|leg ?warmers?|mitaines?|moufles?|gants?|chaussettes?|chaussons?|sok(?:ken)?|want(?:en)?|handschoen(?:en)?|slof(?:fen)?|socken?|handschuhe?|fäustlinge?|stulpen?";
+const ZWEIT=/(?<!\p{L})(?:second|another|other|2nd|deuxième|2e|autre|tweede|andere|zweite[nrs]?)(?!\p{L})/iu,GENAU=/(?<!\p{L})(?:same|alike|identical(?:ly)?|to match|semblable|pareil(?:le)?|identique(?:ment)?|même|hetzelfde|dezelfde|zelfde|gelijk|idem|ebenso|genauso|gleich)(?!\p{L})/iu,KURZZ=new RegExp("^(?:make|knit|work|crochet)\\s+(?:a |the |one )?(?:second|another|other)\\s+(?:"+TEILW+"|"+GANZW+")\\.?$","i"),SPIEGEL=/revers|mirror|invers|vis-[àa]-vis|symétri|spiegel|gegengleich/i;
+const UNTER=/^(?:shap|begin|continue|cuff|cap|sleeve ?(?:cap|top)|top|rib|thumb|heel|toe|foot|leg|gusset|hand|palm|talon|pied|pouce|hiel|voet|teen|duim|boord|bündchen|ferse|fuß|spitze|daumen|schaft|form)/i;
+function doppelt(els){
+  const kop=(li,k)=>{const c=li.cloneNode(true);if(c.dataset.src!==undefined){c.dataset.src+=` (${k})`;haken(c)}return c},hd=li=>li.dataset.hd;
+  // „Zweite Socke genauso“: die Zeile wird durch die Schritte selbst ersetzt
+  for(let i=0;i<els.length;i++){
+    const u=hd(els[i])?"":els[i].dataset.src||els[i].textContent;if(!u||u.length>90||SPIEGEL.test(u)||!(ZWEIT.test(u)&&GENAU.test(u)||KURZZ.test(u)))continue;
+    const m=new RegExp("(?<!\\p{L})(?:("+TEILW+")|("+GANZW+"))(?!\\p{L})","iu").exec(u);if(!m)continue;
+    let a=-1;
+    if(m[1]){for(let q=i-1;q>=0;q--)if(hd(els[q])&&new RegExp(TEILW,"i").test(hd(els[q]))){a=q;break}}
+    else{let v=0;for(let q=i-1;q>0;q--)if(hd(els[q])&&HEADZ.test(nn(hd(els[q])))){v=q;break}
+      a=els.findIndex((x,q)=>q>=v&&x.dataset.src!==undefined);if(a>0&&hd(els[a-1])&&PARTH.test(nn(hd(els[a-1]))))a--}
+    if(a<0||a>=i||els.slice(a,i).filter(x=>x.dataset.src!==undefined).length<2||m[1]&&malVon(hd(els[a]),MALK)>1)continue;
+    const S=els.slice(a,i),k=t=>{const li=plain(t,true);li.dataset.hd=t;return li};
+    if(m[1]){const t=S[0].textContent;S[0].firstChild.textContent=t+", 1. von 2";const C=S.map(x=>kop(x,2));C[0].firstChild.textContent=t+", 2. von 2";els.splice(i,1,...C);i=a+2*S.length-1}
+    else{els.splice(a,i-a+1,k("Erstes Teil"),...S,k("Zweites Teil"),...S.map(x=>kop(x,2)));i=a+2*S.length+1}
+  }
+  // „Ärmel (2-mal)“ in der Überschrift oder „2-mal stricken“ gleich darunter
+  for(let i=0;i<els.length;i++){
+    if(!hd(els[i]))continue;
+    let n=malVon(hd(els[i]),MALK),w=0;if(n<2&&els[i+1]&&!hd(els[i+1])){n=malVon(els[i+1].dataset.src||els[i+1].textContent,MALZ);w=n>1?1:0}
+    if(n<2)continue;
+    let e=i+1+w;while(e<els.length&&!(hd(els[e])&&!UNTER.test(hd(els[e]))))e++;
+    if(!els.slice(i+1+w,e).some(x=>x.dataset.src!==undefined))continue;
+    if(w){els.splice(i+1,1);e--}
+    const S=els.slice(i,e),t=S[0].textContent.replace(/ \(\d-mal\)$/,"").replace(MALK[0],"").trim(),A=[];
+    S[0].firstChild.textContent=`${t}, 1. von ${n}`;
+    for(let k=2;k<=n;k++){const C=S.map(x=>kop(x,k));C[0].firstChild.textContent=`${t}, ${k}. von ${n}`;A.push(...C)}
+    els.splice(e,0,...A);i=e+A.length-1;
+  }
+  return els;
 }
 
 function run(){
@@ -2873,7 +2931,7 @@ function run(){
   $("det").textContent=!raw.trim()?"Die Seite erkennt Sprache und Stricken oder Häkeln meistens selbst. Nur wenn sie falsch liegt, stelle es unter „Sprache“ selbst ein."
     :`${manual?"Eingestellt":"Erkannt"}: ${names[lang]}, ${cn[cr]}`+(!manual&&d.none?" (unsicher, bitte prüfen)":"")+(!manual&&d.amb&&(lang==="us"||lang==="uk")&&cr==="h"?" · dc/tr unterscheiden sich zwischen US und UK, US angenommen":"");
   resetRb();still();
-  const used=new Map(),out=$("out"),old=rowsNow().map(li=>({s:li.dataset.src,d:li.classList.contains("done")}));
+  const used=new Map(),out=$("out"),old=rowsNow().map(li=>({s:li.dataset.src,d:li.classList.contains("done"),z:!!li.dataset.z}));
   out.innerHTML="";
   const units=raw.split("\n").map(l=>l.trim().replace(/\b(\d+)\s?(?:e|ste|de|er|re|[èe]re|[èe]me)\s+(naald|nld|rij|ronde|toer|rang|tour)\b(?=\s*[:.\-–])/gi,"$2 $1")).filter(Boolean);
   UNITS=units;if(rng&&rngN!==units.length)rng=null;
@@ -2973,13 +3031,14 @@ $("ri").onclick=async()=>{
 // ---- Speichern, Zähler, Foto, Nadeln, App ----
 const KEY="maschen4",CURKEY="maschen5cur",WK=id=>"maschen5w_"+id;
 // cur = geöffnetes Projekt, sonst null (Entwurf). Entwurf liegt unter KEY, jede Projekt-Anleitung unter WK(id).
+let zx=[];
 let zc=0,cur=null,loading=false,noSave=false,ranT="",lastCr="k",pend=null,afterSp=null;
 const readW=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
 const rowsNow=()=>[...$("out").children].filter(li=>li.dataset.src!==undefined);
-const tick=li=>{li.classList.add("done");li.firstChild.checked=true};
+const tick=(li,z)=>{li.classList.add("done");li.firstChild.checked=true;if(z===true)li.dataset.z="1"};   // z: Haken hat den Zähler weitergezählt
 function workState(){
   const L=rowsNow(),t=$("in").value;
-  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?[i,li.dataset.src]:0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,gw:gw||undefined,at:Date.now()};
+  return{t,rt:ranT!==t?ranT:undefined,c:zc,n:L.length,k:L.map((li,i)=>li.classList.contains("done")?(li.dataset.z?[i,li.dataset.src,1]:[i,li.dataset.src]):0).filter(Boolean),mode:$("mode").value,craft:$("craft").value,rng,rngN,mat:matDa||undefined,gw:gw||undefined,zx:zx.length?zx:undefined,at:Date.now()};
 }
 function save(){
   if(loading||noSave)return;
@@ -2992,20 +3051,20 @@ function keepTicks(old){
   if(!old.some(o=>o.d))return;
   const L=rowsNow(),n=L.length,m=old.length,eq=(i,j)=>old[i].s===L[j].dataset.src;
   const nr=x=>(x.match(/^\s*\S+\s*\d+\w*/)||[""])[0].toLowerCase(),like=(i,j)=>eq(i,j)||(nr(old[i].s)&&nr(old[i].s)===nr(L[j].dataset.src));
-  if(n===m){let same=0;for(let i=0;i<n;i++)same+=eq(i,i);if(same*2>=n-1){old.forEach((o,i)=>{if(o.d)tick(L[i])});return}}
+  if(n===m){let same=0;for(let i=0;i<n;i++)same+=eq(i,i);if(same*2>=n-1){old.forEach((o,i)=>{if(o.d)tick(L[i],o.z)});return}}
   let p=0,q=0;while(p<n&&p<m&&eq(p,p))p++;
   while(q<n-p&&q<m-p&&eq(m-1-q,n-1-q))q++;
-  old.forEach((o,i)=>{if(!o.d)return;if(i<p)tick(L[i]);else if(i>=m-q)tick(L[n-m+i])});
-  let j=p;for(let i=p;i<m-q;i++){let k=j;while(k<n-q&&!like(i,k))k++;if(k<n-q){if(old[i].d)tick(L[k]);j=k+1}}
+  old.forEach((o,i)=>{if(!o.d)return;if(i<p)tick(L[i],o.z);else if(i>=m-q)tick(L[n-m+i],o.z)});
+  let j=p;for(let i=p;i<m-q;i++){let k=j;while(k<n-q&&!like(i,k))k++;if(k<n-q){if(old[i].d)tick(L[k],old[i].z);j=k+1}}
 }
 function applyW(w){
   loading=true;still();
   try{
     snap=null;photo=null;ocrText="";pend=null;afterSp=null;["un","rv","dfA","spS","repS"].forEach(i=>$(i).classList.add("hide"));$("ocr").textContent="";
-    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;matDa=!!w.mat;gw=w.gw||null;seitenB=[];SEITEN=[];["seiten","fotoS","zwei"].forEach(i=>$(i).classList.add("hide"));zahl();
+    $("mode").value=w.mode||"auto";$("craft").value=w.craft||"auto";rng=w.rng||null;rngN=w.rngN||0;zc=w.c||0;zx=w.zx||[];zxA=-1;zeigZx();matDa=!!w.mat;gw=w.gw||null;seitenB=[];SEITEN=[];["seiten","fotoS","zwei"].forEach(i=>$(i).classList.add("hide"));zahl();
     $("out").innerHTML="";$("in").value=w.rt!=null?w.rt:w.t||"";run();
     const L=rowsNow();
-    if(w.k)w.k.forEach(([i,src])=>{const li=L[i]&&L[i].dataset.src===src?L[i]:L.find(x=>x.dataset.src===src&&!x.classList.contains("done"));if(li)tick(li)});
+    if(w.k)w.k.forEach(([i,src,z])=>{const li=L[i]&&L[i].dataset.src===src?L[i]:L.find(x=>x.dataset.src===src&&!x.classList.contains("done"));if(li)tick(li,!!z)});
     else(w.d||[]).forEach((v,i)=>{const li=$("out").children[i];if(v&&li&&li.dataset.src!==undefined)tick(li)});   // Stand vor 5.14
     if(w.rt!=null)$("in").value=w.t||"";
     updCur();inAuf(!UNITS.length||w.rt!=null);matAuf(nixFertig());
@@ -3041,7 +3100,7 @@ $("df-s").onclick=()=>{const f=pend;pend=null;$("dfA").classList.add("hide");if(
 // Neuer Text ohne alte Haken; start = Projekt (oder Entwurf), für das er gedacht ist
 function fresh(start){
   if(cur!==start){if(start&&projects.all().some(x=>x.id===start))openP(start,true);else closeP()}
-  $("out").innerHTML="";rng=null;zc=0;matDa=false;gw=null;zahl();updCm();still();
+  $("out").innerHTML="";rng=null;zc=0;zx=[];zxA=-1;zeigZx();matDa=false;gw=null;zahl();updCm();still();
 }
 function askTitle(f){
   afterSp=f||null;
@@ -3101,7 +3160,7 @@ $("in").addEventListener("paste",e=>{
   if(cur||!t||!v.trim()||EXS.includes(v)||x.selectionStart>0||x.selectionEnd<v.length)return;
   e.preventDefault();neu(()=>{fresh(null);$("in").value=t;run()});
 });
-function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur");strick()}
+function updCur(){const L=[...$("out").children];L.forEach(li=>li.classList.remove("cur"));const f=L.find(li=>!li.classList.contains("done")&&!li.classList.contains("plain"));if(f)f.classList.add("cur");$("cv-h").textContent=f&&mehrere(f)?"Diese Zeile umfasst mehrere Reihen. Zähle hier selbst mit +.":"";strick()}
 function zeigCur(){const c=$("out").querySelector("li.cur");if(c)c.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 // Fortschritt als wachsendes Gestrick: bis 14 Zeilen entspricht jede Maschenreihe einem Haken, darüber anteilig
 function strick(){
@@ -3115,11 +3174,28 @@ function strick(){
 }
 function zahl(){$("cv").textContent=zc;$("cv").classList.toggle("lang",zc>999)}
 function setC(n){zc=Math.max(0,n);zahl();updCm();save()}
-$("cplus").onclick=()=>{setC(zc+1);working()};$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>{const a=zc;if(!a)return;setC(0);sag("Der Zähler steht auf 0.",()=>setC(a))};
+$("cplus").onclick=()=>{setC(zc+1);working()};$("cm").onclick=()=>setC(zc-1);$("cz").onclick=()=>{const a=zc,Z=rowsNow().filter(li=>li.dataset.z);if(!a)return;Z.forEach(li=>delete li.dataset.z);setC(0);sag("Der Zähler steht auf 0.",()=>{Z.forEach(li=>li.dataset.z="1");setC(a)})};
+// Weitere Zähler, auf Wunsch: höchstens zwei, je Projekt gespeichert {n: Name, c: Stand}
+let zxA=-1;
+function zeigZx(){
+  $("zxL").innerHTML=zx.map((z,i)=>`<div class="zx" data-i="${i}"><button type="button" class="still" data-z="n" aria-expanded="${zxA===i}" aria-label="${esc(z.n)} ändern">${esc(z.n)}</button><button type="button" class="ghost" data-z="m" aria-label="${esc(z.n)}: eins zurück">−</button><b role="status">${z.c}</b><button type="button" class="ghost" data-z="p" aria-label="${esc(z.n)}: eins weiter">+</button>${zxA===i?`<div class="zxe"><input type="text" maxlength="16" value="${esc(z.n)}" aria-label="Name des Zählers"><button type="button" class="still" data-z="0">Auf 0 setzen</button><button type="button" class="still" data-z="x">Entfernen</button></div>`:""}</div>`).join("");
+  $("zx-n").classList.toggle("hide",zx.length>1);$("cntS").classList.toggle("mehrz",zx.length>0);
+}
+$("zx-n").onclick=()=>{zx=[...zx,{n:zx.some(z=>z.n==="Mustersatz")?"Zunahmen":"Mustersatz",c:0}];zxA=-1;zeigZx();save()};
+$("zxL").onclick=e=>{
+  const b=e.target.closest("button[data-z]");if(!b)return;const i=+b.closest(".zx").dataset.i,a=b.dataset.z,alt=zx,set=c=>{zx=zx.map((z,k)=>k===i?{...z,c:Math.max(0,c)}:z)};
+  const zur=()=>{zx=alt;zeigZx();save()};
+  if(a==="n")zxA=zxA===i?-1:i;
+  else if(a==="p")set(zx[i].c+1);else if(a==="m")set(zx[i].c-1);
+  else if(a==="0"){set(0);sag(`${zx[i].n} steht auf 0.`,zur)}
+  else{zx=zx.filter((_,k)=>k!==i);zxA=-1;sag("Der Zähler ist entfernt.",zur)}
+  zeigZx();save();if(a==="p")working();
+};
+$("zxL").oninput=e=>{const d=e.target.closest(".zx"),i=+d.dataset.i,n=e.target.value.trim()||"Zähler";zx=zx.map((z,k)=>k===i?{...z,n}:z);d.firstChild.textContent=n;save()};
 $("rk").onclick=()=>{
-  const L=rowsNow(),a=L.filter(li=>li.classList.contains("done"));if(!a.length)return;
-  L.forEach(li=>{li.classList.remove("done");li.firstChild.checked=false});updCur();save();
-  sag("Alle Haken sind entfernt.",()=>{a.forEach(tick);updCur();save()});
+  const L=rowsNow(),a=L.filter(li=>li.classList.contains("done")),Z=a.filter(li=>li.dataset.z),c=zc;if(!a.length)return;
+  L.forEach(li=>{li.classList.remove("done");li.firstChild.checked=false;delete li.dataset.z});updCur();setC(zc-Z.length);
+  sag("Alle Haken sind entfernt.",()=>{a.forEach(li=>tick(li,Z.includes(li)));updCur();setC(c)});
 };
 $("in").oninput=()=>{save();if($("in").value.trim())$("un").classList.add("hide")};
 function shrink(f){return new Promise(res=>{
@@ -3131,15 +3207,15 @@ function shrink(f){return new Promise(res=>{
 let snap=null;
 function clearAll(){
   const t=$("in").value;if(!t&&!$("out").children.length)return;
-  snap={t,c:zc,p:photo,m:matDa,g:gw,r:[rng,rngN],d:[...$("out").children].map(li=>+li.classList.contains("done"))};photo=null;rng=null;
-  $("in").value="";run();setC(0);oben();$("un").classList.remove("hide");
+  snap={t,c:zc,p:photo,m:matDa,g:gw,r:[rng,rngN],zx,d:[...$("out").children].map(li=>li.classList.contains("done")?(li.dataset.z?2:1):0)};photo=null;rng=null;
+  $("in").value="";run();zx=[];zeigZx();setC(0);oben();$("un").classList.remove("hide");
 }
 $("cl").onclick=$("cl2").onclick=()=>neu(clearAll);
 $("un").onclick=()=>{
   if(!snap)return;
   $("in").value=snap.t;photo=snap.p||null;matDa=!!snap.m;gw=snap.g||null;[rng,rngN]=snap.r||[null,0];run();
-  snap.d.forEach((v,i)=>{const li=$("out").children[i];if(v&&li){li.classList.add("done");li.firstChild.checked=true}});
-  updCur();setC(snap.c||0);snap=null;$("un").classList.add("hide");
+  snap.d.forEach((v,i)=>{const li=$("out").children[i];if(v&&li)tick(li,v===2)});
+  zx=snap.zx||[];zeigZx();updCur();setC(snap.c||0);snap=null;$("un").classList.add("hide");
 };
 
 $("ph").onclick=()=>{anhang=false;neu(()=>$("pf").click());$("df-p").classList.toggle("hide",$("dfA").classList.contains("hide"))};
@@ -4039,7 +4115,7 @@ function vorRein(d){
   const p=curProj();if(!p)return;const alt=p,neuP={...p},was=[];
   if(d.g){neuP.g=d.g;was.push(`${fmm(d.g)} g`)}if(d.m){neuP.m=d.m;was.push(`${fmm(d.m)} m`)}if(d.garn){neuP.garn=d.garn;was.push(d.garn)}
   const nd=d.nadeln.filter(n=>!(p.nadeln||[]).some(x=>x.art===n.art&&x.mm===n.mm&&(x.len||"")===(n.len||"")));if(nd.length){neuP.nadeln=[...(p.nadeln||[]),...nd];was.push(nd.map(ndLabel).join(", "))}
-  const G=["gm","gr"].map(i=>$(i).value);if(d.gm){$("gm").value=d.gm;$("gr").value=d.gr||"";onGauge();was.push(`Maschenprobe ${fmm(d.gm)} M${d.gr?` × ${fmm(d.gr)} R`:""}`)}
+  const G=["gm","gr"].map(i=>$(i).value);if(d.gm){setv("gm",d.gm);setv("gr",d.gr);onGauge();was.push(`Maschenprobe ${fmm(d.gm)} M${d.gr?` × ${fmm(d.gr)} R`:""}`)}
   if(!was.length){sag("Es ist nichts angehakt.");return}
   neuP.log=[...(p.log||[]),{d:todayISO(),t:"Aus der Anleitung übernommen: "+was.join(", ")}];
   projects.update(x=>x.id===p.id?neuP:x);if(curP&&curP.id===p.id)projects.neuLaden&&projects.neuLaden();stamp();
@@ -4507,9 +4583,9 @@ const Q=[
 const HELP={
  inS:"Hier fängt alles an: Füge den Text deiner Anleitung ein (Englisch, Französisch oder Niederländisch). Schreibe jede Reihe in eine eigene Zeile. Statt zu tippen kannst du auch ein Foto der Anleitung auswählen. Danach tippst du auf „Übersetzen“.",
  outS:"Hier steht deine Anleitung auf Deutsch. Material, Größen und Maschenprobe stehen oben auf Deutsch ohne Haken. Tippe auf eine Reihe, wenn sie fertig ist. Die nächste Reihe ist groß und dunkel hervorgehoben. Andere Texte, die keine Anweisungen sind, bleiben unverändert. Stimmt etwas nicht, findest du unter „Mehr“ den Punkt „Fehler melden“.",
- cntS:"Ein Zähler, damit du dich nicht verzählst. Mit + zählst du eine Reihe oder Runde weiter, mit − eine zurück. Der Stand bleibt gespeichert, bei jedem Projekt ein eigener. Das kleine Gestrick darunter zeigt, wie viele Haken du schon gesetzt hast. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
+ cntS:"Ein Zähler, damit du dich nicht verzählst. Ein Haken an einer einzelnen Reihe zählt von selbst weiter. Bei Zeilen für mehrere Reihen zählst du mit + und −. Der Stand bleibt gespeichert, bei jedem Projekt ein eigener. Das kleine Gestrick darunter zeigt, wie viele Haken du schon gesetzt hast. Hast du unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm eingetragen, zeigt der Zähler auch die Höhe in cm.",
  glS:"Das ist dein Wörterbuch. „Diese Übersetzung“ zeigt nur die Wörter aus deiner Anleitung, „Gesamtglossar“ alle Wörter, die die Seite kennt. Mit dem Stern merkst du dir Begriffe und findest sie unter „Meine Begriffe“. Unter „Filter und Sortierung“ wählst du Stricken oder Häkeln, die Sprache und das Thema. Fehlt ein Wort, kannst du es melden.",
- szS:"Hier rechnest du in beide Richtungen: Zentimeter in Maschen und Reihen und zurück, und die Zahlen der Anleitung auf deine Maschenprobe. Trage zuerst oben die Maschenproben ein (Maschen und Reihen auf 10 cm) und dann nur das, was du weißt. Der Rest wird berechnet.",
+ szS:"Trage oben die Maschenproben ein, also Maschen und Reihen auf 10 cm. Darunter reicht je Zeile ein Feld: Zentimeter, Zahl der Anleitung oder deine Zahl. Den Rest rechnet die Seite aus. Das Ergebnis steht unten.",
  ndS:"Rechnet Nadelstärken um: Millimeter, amerikanische und britische Größen. Praktisch, wenn die Anleitung eine andere Angabe nutzt als deine Nadeln.",
  wsS:"Dir fehlt etwas auf der Seite oder du hast eine Idee? Schreibe es hier auf und sende es ab. Die Betreiberin der Seite bekommt deine Nachricht.",
  pjS:"Hier behältst du den Überblick über deine Projekte: was du planst, gerade arbeitest, pausiert hast oder schon fertig ist. Zu jedem Projekt siehst du oben eine kleine Übersicht (Lauflänge, Garn, Dauer, Komplexität), die benötigten Nadeln mit einem Abgleich mit deinen Nadeln und ein Änderungsprotokoll mit Datum, zum Beispiel wann du etwas verschenkt hast.",
@@ -4557,45 +4633,40 @@ const GKEY="maschen5gauge";
 function num(id){const v=parseFloat(String($(id).value).replace(",","."));return v>0?v:null}
 function r1(x){return Math.round(x*10)/10}
 function fcm(x){return String(r1(x)).replace(".",",")}
-function setv(id,v){$(id).value=v==null||v===""?"":String(v)}
-const lastDim={w:"w",h:"h"},lastConv={m:"nm",r:"nr"};
-function gSave(){try{localStorage.setItem(GKEY,JSON.stringify({gm:$("gm").value,gr:$("gr").value,mm:$("mm").value,mr:$("mr").value,basis:$("c-basis").value}))}catch{}}
-function gLoad(){try{const g=JSON.parse(localStorage.getItem(GKEY)||"null");if(g){["gm","gr","mm","mr"].forEach(i=>$(i).value=g[i]||"");if(g.basis)$("c-basis").value=g.basis}}catch{}}
+function setv(id,v){$(id).value=v==null||v===""?"":String(v).replace(".",",")}
+function gSave(){try{localStorage.setItem(GKEY,JSON.stringify({gm:$("gm").value,gr:$("gr").value,mm:$("mm").value,mr:$("mr").value}))}catch{}}
+function gLoad(){try{const g=JSON.parse(localStorage.getItem(GKEY)||"null");if(g)["gm","gr","mm","mr"].forEach(i=>setv(i,g[i]))}catch{}}
 function updCm(){
   const r=num("mr"),el=$("cv-cm");if(!el)return;
   el.textContent=r?(zc>0?`etwa ${fcm(zc/r*10)} cm hoch`:""):"Höhe in cm: Trage links unter „Maschenprobe umrechnen“ deine Reihen auf 10 cm ein.";
 }
-function dim(src){
-  const g=$("c-basis").value==="guide",gm=g?num("gm"):num("mm"),gr=g?num("gr"):num("mr"),msg=$("c-msg"),who=g?"die Maschenprobe der Anleitung":"deine Maschenprobe";
-  msg.textContent="";
-  const horiz=src==="w"||src==="m",A=horiz?"c-w":"c-h",B=horiz?"c-m":"c-r",gauge=horiz?gm:gr,fromA=src==="w"||src==="h";
-  lastDim[horiz?"w":"h"]=src;
-  const from=fromA?A:B,to=fromA?B:A;
-  if(num(from)==null){setv(to,"");return}
-  if(!gauge){msg.textContent=`Trage oben ${who} ein (${horiz?"Maschen":"Reihen"} auf 10 cm).`;return}
-  setv(to,fromA?Math.round(num(from)*gauge/10):r1(num(from)/gauge*10));
+// Je Zeile ein Maß in drei Schreibweisen: cm, Maschen der Anleitung, eigene Maschen. Das zuletzt ausgefüllte Feld gilt
+const ACHSE={b:["c-w","nm","nm2","gm","mm"],h:["c-h","nr","nr2","gr","mr"]},letzt={b:"c-w",h:"c-h"};
+function achse(a){
+  const [c,g,m,pg,pm]=ACHSE[a],q=letzt[a],v=num(q),G=num(pg),M=num(pm);
+  [c,g,m].forEach(i=>{if(i!==q)setv(i,"")});
+  const cm=v==null?null:q===c?v:q===g?(G?v/G*10:null):M?v/M*10:null;if(cm==null)return;
+  if(q!==c)setv(c,r1(cm));if(q!==g&&G)setv(g,Math.round(cm*G/10));if(q!==m&&M)setv(m,Math.round(cm*M/10));
 }
-function sumUp(){
-  const gm=num("gm"),gr=num("gr"),mm=num("mm"),mr=num("mr"),nm=num("nm"),nm2=num("nm2"),nr=num("nr"),nr2=num("nr2"),p=[],el=$("sz");
-  if(((nm||nm2)&&!(gm&&mm))||((nr||nr2)&&!(gr&&mr))){el.textContent="Trage oben die Maschenprobe der Anleitung und deine eigene ein, dann kann ich umrechnen.";return}
-  if(nm&&nm2)p.push(`Breite: ${nm} M der Anleitung sind etwa ${fcm(nm/gm*10)} cm. Mit deiner Maschenprobe sind das ${nm2} M (etwa ${fcm(nm2/mm*10)} cm).`);
-  if(nr&&nr2)p.push(`Höhe: ${nr} R der Anleitung sind etwa ${fcm(nr/gr*10)} cm. Mit deiner Maschenprobe sind das ${nr2} R (etwa ${fcm(nr2/mr*10)} cm).`);
-  el.innerHTML=p.join("<br>");
+function ergebnis(){
+  const z=[],y=[],gm=num("gm"),gr=num("gr"),mm=num("mm"),mr=num("mr"),w=(n,e,p)=>`${fcm(n)} ${n===1?e:p}`;
+  if(gm&&mm){const d=r1(mm-gm);z.push(!d?"Deine Maschen sind genauso breit wie in der Anleitung.":`Du hast auf 10 cm <b>${w(Math.abs(d),"Masche","Maschen")} ${d<0?"weniger":"mehr"}</b> als die Anleitung. Mit gleicher Maschenzahl wird dein Stück ${d<0?"breiter. Eine dünnere":"schmaler. Eine dickere"} Nadel kann das ausgleichen.`)}
+  if(gr&&mr){const d=r1(mr-gr);z.push(!d?"Deine Reihen sind genauso hoch wie in der Anleitung.":`Du hast auf 10 cm <b>${w(Math.abs(d),"Reihe","Reihen")} ${d<0?"weniger":"mehr"}</b>. Mit gleicher Reihenzahl wird dein Stück ${d<0?"höher":"niedriger"}.`)}
+  [["b","breit","Masche","Maschen"],["h","hoch","Reihe","Reihen"]].forEach(([a,wie,e,p])=>{
+    const [c,g,m]=ACHSE[a];if(num(letzt[a])==null)return;
+    const C=num(c),A=num(g),E=num(m),t=[];
+    if(C&&E)t.push(`<b>${w(E,e,p)}</b> mit deiner Probe`);if(C&&A)t.push(`${E?"":"<b>"}${w(A,e,p)}${E?"":"</b>"} nach der Anleitung`);
+    if(t.length)y.push(`<b>${fcm(C)} cm ${wie}:</b> ${t.join(", ")}.`);
+    if(!num(ACHSE[a][4]))y.push(`Für deine ${p} trage oben „Meine Probe: ${p}“ ein.`);
+    else if(!C)y.push(`Dafür fehlt oben noch „Anleitung: ${p}“.`);
+  });
+  $("sz").innerHTML=(y.length||z.length?[...y,...z]:[mm||mr||gm||gr?"Trage die zweite Maschenprobe ein, dann siehst du den Vergleich. Oder rechne gleich eine Breite oder Höhe um.":"Trage oben eine Maschenprobe ein, dann steht hier das Ergebnis."]).map(x=>`<p>${x}</p>`).join("");
 }
-function conv(src){
-  const gm=num("gm"),gr=num("gr"),mm=num("mm"),mr=num("mr"),horiz=src==="nm"||src==="nm2",g=horiz?gm:gr,m=horiz?mm:mr,toOwn=src==="nm"||src==="nr";
-  lastConv[horiz?"m":"r"]=src;
-  const tgt=horiz?(toOwn?"nm2":"nm"):(toOwn?"nr2":"nr");
-  if(num(src)==null||!(g&&m))setv(tgt,"");else setv(tgt,Math.round(toOwn?num(src)*m/g:num(src)*g/m));
-  sumUp();
-}
-function onGauge(){gSave();updCm();dim(lastDim.w);dim(lastDim.h);conv(lastConv.m);conv(lastConv.r)}
+function onGauge(){gSave();updCm();achse("b");achse("h");ergebnis()}
 ["gm","gr","mm","mr"].forEach(id=>$(id).oninput=onGauge);
-$("c-basis").onchange=()=>{gSave();dim(lastDim.w);dim(lastDim.h)};
-[["c-w","w"],["c-m","m"],["c-h","h"],["c-r","r"]].forEach(([id,k])=>$(id).oninput=()=>dim(k));
-["nm","nm2","nr","nr2"].forEach(id=>$(id).oninput=()=>conv(id));
-$("sz-clear").onclick=()=>{["c-w","c-m","c-h","c-r","nm","nm2","nr","nr2"].forEach(id=>$(id).value="");$("c-msg").textContent="";$("sz").textContent=""};
-gLoad();updCm();
+["b","h"].forEach(a=>ACHSE[a].slice(0,3).forEach(id=>$(id).oninput=()=>{letzt[a]=id;achse(a);ergebnis()}));
+$("sz-clear").onclick=()=>{["c-w","c-h","nm","nm2","nr","nr2"].forEach(id=>$(id).value="");ergebnis()};
+gLoad();updCm();ergebnis();
 
 // Beim nächsten Öffnen wieder an derselben Stelle weitermachen
 {const PK="maschen5pos";let tm=null,moved=false;
