@@ -1,0 +1,22 @@
+# Schlüssel und Zugänge: nie hochladen
+schluessel
+schluessel.*
+*.key
+*.pem
+.env
+.env.*
+authkey*
+
+# Daten aus dem laufenden Container (/data) und Tailscale-Anmeldung
+/data/
+/server/data/
+/server/tailscale/
+/server/versionen/
+tailscaled.state*
+tailscaled.log*
+stand.json
+
+# Sonstiges
+.DS_Store
+__pycache__/
+*.pyc

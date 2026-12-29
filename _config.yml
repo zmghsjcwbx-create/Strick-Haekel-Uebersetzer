@@ -1,0 +1,3 @@
+# GitHub Pages: Der Server-Teil gehört nicht zur Webseite
+exclude:
+  - server

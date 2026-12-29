@@ -1,0 +1,98 @@
+<style>
+#prS{padding:16px 22px 22px}
+#prS .kpf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#prS .kpf p{margin:0;flex:1;color:var(--mut)}
+#prW{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;margin-top:16px;align-items:start}
+#prF{position:sticky;top:calc(var(--kopf) + 14px);max-height:calc(100vh - var(--kopf) - 30px);overflow:auto;border-radius:12px;background:var(--soft)}
+#prF img{display:block;width:100%;cursor:zoom-in}#prF.gross img{width:230%;cursor:zoom-out}
+#prL{list-style:none;margin:0;padding:0}
+#prL li{border-bottom:1px solid var(--line)}
+#prL .z{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;border-radius:0;color:var(--fg);font-weight:400;padding:9px 12px;min-height:44px}
+#prL .z:hover{background:var(--soft)}
+#prL .d{display:block;font-size:1.0625rem;line-height:1.4}#prL .o{display:block;white-space:pre-line;color:var(--mut);font-size:.95rem;line-height:1.4;margin-top:2px}
+#prL .kz .d{font-weight:800;color:var(--plum);font-size:1.2rem}#prL .kz{padding-top:14px}#prL .kz .o{display:inline;margin-left:0}
+#prU{margin:0 0 4px;font:600 1.8rem/1.2 Fraunces,Georgia,serif;color:var(--plum)}#prO{margin:0 0 10px;color:var(--mut)}#prU:empty,#prO:empty{display:none}
+#prL .of .z{border-left-color:#e0a400}
+#prL .bw{border:0;background:var(--soft)}#prL .bw .z{min-height:0;padding:5px 14px}#prL .bw .d{font-size:.95rem;font-weight:400;color:var(--mut)}#prL .bw .d:has(small:only-child){display:none}#prL .bw.bw1{margin-top:12px;border-radius:12px 12px 0 0;padding-top:8px}#prL .bw.bw1::before{content:"Nicht übersetzt";display:block;padding:0 18px;font-weight:800;color:var(--mut)}
+#prL li.f .z{border-left-color:var(--acc);background:#fbeef3}
+#prL .w{padding:4px 12px 14px 16px;background:#fbeef3}#prL .w .row{margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}#prL .w .row button{padding:8px 10px}#prL .w .still{margin-top:6px;padding-left:0}
+#prL .kw{font-weight:800;color:var(--acc)}
+</style>
+<section class="noprint tab-off" id="prS">
+  <div class="kpf"><h2>Übersetzung prüfen</h2><p id="prT" role="status">Screenshot auswählen oder hierher ziehen. Danach falsche Zeilen antippen.<span> Bild und Anmerkungen werden für Jan gespeichert.</span></p>
+    <button type="button" class="ghost hide" id="prE">Fertig geprüft</button><button type="button" id="prA">Screenshot auswählen</button>
+    <input type="file" id="prD" accept="image/*" class="hide" aria-label="Screenshot auswählen"></div>
+  <div id="prW" class="hide"><div id="prF"><img alt="Dein Bild" id="prB"></div><div><h3 id="prU"></h3><p id="prO"></p><div id="prK" class="pk hide" role="status"></div><ol id="prL"></ol></div></div>
+</section>
+<script>
+(()=>{
+TABOF.prS="t";document.querySelector("main").prepend($("prS"));
+const S=$("prT"),L=$("prL");let Z=[],akt=null,nr=0,tm=null;
+const ART={lesen:"Falsch gelesen",deutsch:"Falsch übersetzt",werbung:"Werbung"};
+const stand=x=>{const f=Z.filter(z=>z.art||z.teile).length;S.textContent=`${Z.length} Zeilen, ${f===1?"1 Fehler":f+" Fehler"} markiert`+(x?`. ${x}`:"")};
+const post=(w,k,b)=>fetch(w,{method:"POST",headers:{"X-Pruefen":"1",...k},body:b});
+async function sichern(fertig){
+  const a=akt;if(!a||!a.voll)return;if(fertig)a.fertig=true;
+  try{const r=await post("/speichern",{"Content-Type":"application/json"},JSON.stringify({id:a.id,name:a.name,sprache:a.lang,technik:a.cr,sekunden:a.sek,fertig:!!a.fertig,text:a.text,zeilen:Z.map(({o,d,art,richtig,teile})=>({o,d,...(art?{art,richtig:richtig||""}:{}),...(teile?{verbunden:teile.map(t=>t.o)}:{})})),...(a.bildDa?{}:{bild:a.bild})}));
+    if(!r.ok)throw 0;a.bildDa=true;if(a===akt)stand(a.fertig?"Geprüft und gespeichert.":"Gespeichert.")}
+  catch{if(a===akt)stand("Speichern hat nicht geklappt.")}}
+const bald=()=>{clearTimeout(tm);tm=setTimeout(()=>sichern(),500)};
+// Zeilen und Übersetzung kommen aus derselben Funktion wie nach „Foto einlesen“ (stuecke in der Webseite)
+const flach=x=>{const e=document.createElement("div");e.innerHTML=x.replace(/<\/(?:th|td|tr)>/g," $&");return e.textContent.replace(/\s+/g," ").trim()};
+const setze=(z,l)=>{z.h=l.map(x=>x.h).join(" ");z.k=l.every(x=>x.k);z.b=l.every(x=>x.b);z.d=flach(z.h);return z};
+const male=()=>{L.replaceChildren(...Z.map(zeile));Z.forEach((z,i)=>L.children[i].classList.toggle("bw1",!!z.b&&!(i&&Z[i-1].b)))};
+// Neuer gelesener Teil: alles neu übersetzen, Markiertes und Verbundenes bleibt erhalten
+function dazu(){
+  const s=stuecke(akt.text),alt=Z;akt.lang=s.lang;akt.cr=s.cr;$("prU").textContent=s.titel||"";$("prO").textContent=s.orig?`Im Original: „${s.orig}“`:"";Z=s.sp.map(x=>setze({o:x.o},[x]));let ab=0;
+  for(const a of alt){if(!a.art&&!a.teile&&!a.auf&&!a.richtig)continue;
+    const t=a.teile?a.teile.map(x=>x.o):[a.o],i=Z.findIndex((_,i)=>i>=ab&&t.every((o,q)=>Z[i+q]&&Z[i+q].o===o));
+    if(i<0){Z.splice(ab,0,a);ab++}else{Z.splice(i,t.length,a.teile?a:Object.assign(Z[i],{art:a.art,richtig:a.richtig,auf:a.auf}));ab=i+1}}
+  const f=document.activeElement,da=f&&f.matches("#prL input")&&[f.selectionStart,f.selectionEnd];male();
+  if(da){const n=L.querySelector("input");if(n){n.focus({preventScroll:true});n.setSelectionRange(...da)}}}
+// Eine verbundene Zeile so übersetzen, als hätte sie schon richtig im Text gestanden
+function neuUebersetzen(z){let n=0,a=0,b=0;Z.forEach(x=>{const l=x.o.split("\n").length;if(x===z){a=n;b=n+l}n+=l});
+  return setze(z,stuecke(Z.map(x=>x.o).join("\n"),{lang:akt.lang,craft:akt.cr}).sp.filter(x=>x.n>=a&&x.n<b))}
+function verbinde(z,r){
+  const i=Z.indexOf(z),a=Z[Math.min(i,i+r)],b=Z[Math.max(i,i+r)];if(!a||!b)return;
+  const n={o:/\p{L}-$/u.test(a.o)&&/^\p{Ll}/u.test(b.o)?a.o.slice(0,-1)+b.o:a.o+" "+b.o,teile:[a,b].flatMap(x=>x.teile||[{o:x.o,h:x.h,k:x.k,d:x.d,art:x.art,richtig:x.richtig}])};
+  const m=a.art?a:b.art?b:null;if(m){n.art=m.art;n.richtig=m.richtig}
+  Z.splice(Z.indexOf(a),2,n);neuUebersetzen(n);male();stand();bald()}
+function trenne(z){Z.splice(Z.indexOf(z),1,...z.teile.map(t=>({...t})));male();stand();bald()}
+function zeile(z){
+  const li=document.createElement("li");li.className=(z.k?"kz ":"")+(z.b?"bw ":"")+(!z.art&&/class="unk"/.test(z.h)?"of ":"")+(z.art||z.teile?"f":"");if(z.art==="werbung")li.classList.add("bw");
+  const kw=[z.art&&ART[z.art],z.teile&&"Verbunden"].filter(Boolean).join(", ");
+  li.innerHTML=`<button type="button" class="z" aria-expanded="${!!z.auf}"><span class="d">${kw?`<span class="kw">${kw}: </span>`:""}${z.art==="deutsch"&&z.richtig?esc(z.richtig):z.h}</span>${z.d===z.o.replace(/\s+/g," ").trim()&&!z.art?"":`<span class="o">${esc(z.art==="lesen"&&z.richtig?z.richtig:z.o)}</span>`}</button>`;
+  const neu=()=>{const n=zeile(z);li.replaceWith(n);return n};
+  li.firstChild.onclick=()=>{const zu=z.auf;Z.forEach(x=>x.auf=false);z.auf=!zu;const y=li.getBoundingClientRect().top;male();const n=L.children[Z.indexOf(z)];scrollBy(0,n.getBoundingClientRect().top-y);
+    if(z.auf&&matchMedia("(pointer:fine)").matches)n.querySelector("input").focus({preventScroll:true})};
+  if(z.auf){const i=Z.indexOf(z),w=document.createElement("div");w.className="w";
+    w.innerHTML=`<div class="row"><button type="button" class="ghost" data-v="-1"${i?"":" disabled"}>Gehört zur Zeile davor</button><button type="button" class="ghost" data-v="1"${i<Z.length-1?"":" disabled"}>Gehört zur Zeile danach</button></div><div class="row">${Object.entries(ART).map(([k,t])=>`<button type="button" class="ghost tg${z.art===k?" on":""}" data-a="${k}" aria-pressed="${z.art===k}">${t}</button>`).join("")}</div><input type="text">${z.teile?`<button type="button" class="still" data-t>Wieder trennen</button>`:""}`;
+    const f=w.querySelector("input");f.hidden=z.art==="werbung";f.placeholder=z.art==="lesen"?"So steht es im Original":"Richtige Übersetzung eintippen";f.setAttribute("aria-label",f.placeholder);f.value=z.richtig||"";
+    w.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.v)return verbinde(z,+b.dataset.v);if("t" in b.dataset)return trenne(z);
+      z.art=z.art===b.dataset.a?null:b.dataset.a;if(!z.art||z.art==="werbung")z.richtig="";neu();stand();bald()};
+    // Wer nur tippt, meint eine falsche Übersetzung: kein zusätzlicher Klick nötig
+    f.oninput=()=>{z.richtig=f.value;if(!z.art&&f.value.trim()){z.art="deutsch";w.querySelector("[data-a=deutsch]").classList.add("on");li.classList.add("f")}stand();bald()};
+    f.onkeydown=e=>{if(e.key==="Enter"){z.auf=false;neu()}};
+    li.append(w)}
+  return li}
+async function lies(f){
+  if(!f)return;clearTimeout(tm);await sichern();const n=++nr;Z=[];L.replaceChildren();$("prU").textContent=$("prO").textContent="";$("prE").classList.add("hide");$("prK").classList.add("hide");S.textContent="Bild wird vorbereitet …";
+  let c;try{c=await fotoBild(f)}catch{S.textContent="Dieses Bild lässt sich nicht öffnen. Bitte als JPG oder PNG speichern.";return}
+  if(n!==nr)return;
+  const a=akt={id:neueNr(),name:f.name||"Foto",text:"",bild:c.toDataURL("image/jpeg",.92)};$("prB").src=a.bild;$("prF").classList.remove("gross");$("prW").classList.remove("hide");window.scrollTo(0,0);
+  S.textContent="Wird gelesen …";
+  try{
+    const e=await leseGenau(c,t=>S.textContent=t,T=>{a.text=absaetze(T,true).join("\n\n");dazu()},()=>n!==nr);if(!e||n!==nr)return;
+    a.sek=e.sek;a.voll=true;stand(`Gelesen in ${Math.round(e.sek)} Sekunden.`+(e.hin?" "+e.hin:""));$("prE").classList.toggle("hide",!Z.length);
+    // Dieselbe Kontrolle wie nach „Foto einlesen“
+    kontrolle(c,e.teile,()=>n!==nr).then(l=>{if(l&&n===nr)fehltKasten($("prK"),l,m=>{a.text=einfuegen(a.text,m);dazu();stand("Der Absatz ist jetzt dabei.");bald()})}).catch(x=>console.warn(x))
+  }catch(e){if(n===nr)S.textContent=e.message}}
+$("prA").onclick=()=>$("prD").click();$("prD").onchange=e=>{lies(e.target.files[0]);e.target.value=""};
+$("prE").onclick=()=>{clearTimeout(tm);sichern(true)};
+$("prB").onclick=e=>{const f=$("prF"),b=$("prB").getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;if(f.classList.toggle("gross")){f.scrollLeft=x*f.scrollWidth-f.clientWidth/2;f.scrollTop=y*f.scrollHeight-f.clientHeight/2}};
+addEventListener("dragover",e=>{if(document.body.dataset.tab==="t")e.preventDefault()});
+addEventListener("drop",e=>{if(document.body.dataset.tab==="t"){e.preventDefault();lies(e.dataTransfer.files[0])}});
+addEventListener("paste",e=>{const f=document.body.dataset.tab==="t"&&[...e.clipboardData.files][0];if(f){e.preventDefault();lies(f)}});
+if(document.body.dataset.tab==="t")showTab("t");
+})();
+</script>

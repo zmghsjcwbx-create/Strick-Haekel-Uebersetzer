@@ -1,0 +1,11 @@
+# Nur das Nötige kommt ins Image
+*
+!verwalter.py
+!start
+**/schluessel*
+**/.env*
+**/*.key
+**/*.pem
+**/tailscaled.*
+**/.DS_Store
+**/__pycache__
